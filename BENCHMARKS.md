@@ -1,26 +1,70 @@
 # Benchmarks
 
-Use the current results below for balanced-mode comparisons. The historical tables later in this document describe the first PADT v1 release.
+## Current scalar build
 
-## Current balanced results
+Go 1.27.4 is the selected toolchain. The paired comparison below ran PADT v2 balanced with one worker on all 12 Silesia files, with three repetitions per file and build on one pinned Intel Xeon Platinum 8573C CPU.
+
+| Go toolchain | Stored bytes | Stored ratio | Encode MiB/s | Decode MiB/s | Peak encode RSS | Peak decode RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| Go 1.25.5 scalar | 62,509,424 | 29.49% | 36.28 | 234.83 | 13.3 MiB | 8.7 MiB |
+| Go 1.27.4 scalar | 62,509,424 | 29.49% | 37.44 | 249.24 | 13.7 MiB | 8.7 MiB |
+
+Encoding improved 3.2% and decoding improved 6.1% in this paired comparison. Silesia archives were byte-identical. In the 42-file held-out run, two fixtures used different lane encodings under Go 1.27.4, adding 33 stored bytes in total. Every decoded output matched its source. The SIMD experiments use separate benchmark builds. [Silesia CSV](results/simd/silesia-go127-scalar.csv) · [Silesia JSON](results/simd/silesia-go127-scalar.json) · [Held-out JSON](results/simd/heldout-go127-scalar.json) · [Method and reproduction](results/simd/README.md)
+
+## PADT version 2 architecture comparison on Go 1.25.5
+
+The primary comparison uses one worker, one Go scheduler processor, one file job, seed 42, and three repetitions per file and setting on one pinned Intel Xeon Platinum 8573C CPU. Results cover all 12 Silesia files. Native Zstandard's serial cases use one thread for I/O and compression. The pure-Go reference uses klauspost/compress v1.18.2 with low-memory options.
 
 | Silesia, one worker | Stored | Encode MiB/s | Decode MiB/s | Peak encode RSS | Peak decode RSS |
 |---|---:|---:|---:|---:|---:|
-| Frozen control, paired rerun | 29.61% | 33.97 | 200.25 | 21.6 MiB | 10.2 MiB |
-| Padat balanced | **29.61%** | **37.14** | **225.20** | **16.9 MiB** | **10.2 MiB** |
-| Zstandard 6, constrained 1 MiB window | 29.92% | 64.72 | 577.59 | 23.5 MiB | 10.2 MiB |
-| Zstandard 8, constrained 1 MiB window | 29.52% | 51.74 | 606.65 | 24.6 MiB | 10.2 MiB |
-| klauspost Zstandard, better, 1 MiB window | 31.01% | 85.87 | 462.82 | 10.9 MiB | 10.2 MiB |
+| Frozen control, paired | 29.61% | 39.74 | 228.13 | 16.9 MiB | 8.4 MiB |
+| Padat balanced | 29.49% | 38.89 | 255.80 | 13.3 MiB | 8.4 MiB |
+| Zstandard 6, 512 KiB, serial | 30.66% | 73.31 | 574.82 | 8.4 MiB | 8.4 MiB |
+| Zstandard 6, 1 MiB, serial | 29.96% | 73.72 | 619.14 | 8.4 MiB | 8.4 MiB |
+| Zstandard 8, 1 MiB, serial | 29.57% | 54.72 | 647.10 | 8.4 MiB | 8.4 MiB |
+| klauspost Zstandard, better, 1 MiB | 31.01% | 90.99 | 558.62 | 10.9 MiB | 8.4 MiB |
+| Brotli 6, 128 KiB | 29.37% | 36.86 | 285.41 | 8.4 MiB | 8.4 MiB |
+| XZ 2, 16 MiB workspace limit | 26.95% | 11.87 | 97.03 | 9.4 MiB | 8.4 MiB |
 
-Padat stored the same 62,746,953 bytes as the paired control. It encoded 9.3% faster and decoded 12.5% faster, with about 22% lower peak encode RSS. Both peak RSS targets were met, including the stretch encode RSS target. The throughput and density targets remain open. The latest paired run used three measurements per file and codec, with one pinned CPU. [Silesia report](results/optimization/final-silesia.md) · [CSV](results/optimization/final-silesia.csv) · [JSON and individual repetitions](results/optimization/final-silesia.json)
+The new encoder stored 62,509,424 bytes compared with 62,746,953 for the paired control. That is 237,529 fewer bytes, or 0.11 percentage points. Encoding throughput fell 2.1% and decoding throughput rose 12.1%. Peak encoding RSS fell 21.0%. Padat is on the measured three- and five-dimensional Silesia frontiers. [Full Silesia report](results/redesign/selected-silesia.md) · [CSV](results/redesign/selected-silesia.csv) · [JSON and all timing samples](results/redesign/selected-silesia.json) · [Per-file comparisons and frontiers](results/redesign/selected-silesia-per-file.md) · [Pareto visualization](results/redesign/selected-silesia-pareto.png)
 
-A separate serial Zstandard comparison constrained the same process to one I/O and compression thread. With a 1 MiB window at level 8 it stored 29.57%, encoded at 50.30 MiB/s, decoded at 604.78 MiB/s, and peaked at 9.7 MiB RSS in both directions. This setting dominates Padat on aggregate Silesia in the five measured dimensions. Padat remains on the per-file frontier for `mr`, `sao`, and `x-ray`. [Serial reference run](results/optimization/serial-zstd.md) · [Per-file comparisons](results/optimization/per-file.md) · [Pareto plots](OPTIMIZATION.md#competitive-comparison)
+| Target | Measured | Required | Status | Stretch status |
+|---|---:|---:|---|---|
+| Stored size | 29.49% | <27% | Open | Open |
+| Encoding | 38.89 MiB/s | >50 MiB/s | Open | Open |
+| Decoding | 255.80 MiB/s | >300 MiB/s | Open | Open |
+| Peak encode RSS | 13.30 MiB | <20 MiB | Met | Open |
+| Peak decode RSS | 8.36 MiB | <12 MiB | Met | Open |
 
-Held-out archive sizes were unchanged across the individual files in this run. The report covers Canterbury, independently sourced text and C code, real-world files, synthetic inputs, and generated floating-point, CSV, and NDJSON telemetry. Some small groups showed little timing change. [Held-out report](results/optimization/final-heldout.md) · [Earlier study](HEADROOM.md) · [Current experiments and reproduction](OPTIMIZATION.md)
+### Variability and resources
 
-## Reproduce the current study
+Throughput sums the per-file median wall times. As a descriptive spread, summing like-numbered repetitions gives Padat encoding from 38.07 to 39.22 MiB/s and decoding from 236.62 to 260.53 MiB/s. The control ranges are 38.79–40.25 and 140.38–238.21 MiB/s. These descriptive ranges reflect repeated case timings. Padat's mean process CPU times summed across files were 5.196 s for encoding and 0.813 s for decoding. Peak RSS is the maximum across all processes and repetitions for a setting. Very small cases share a launcher and runtime RSS floor.
 
-The [optimization guide](OPTIMIZATION.md#reproduce) covers the frozen checkout, the optional pure-Go reference executable, input generation, and the isolated commands. Each verified result includes original and stored bytes, elapsed and CPU time, peak encode and decode RSS, and input SHA-256. Wall time includes process startup and file I/O. Each setting reports per-file median wall time, mean CPU time, and maximum RSS across repetitions. Corpus throughput uses total bytes divided by the sum of per-file median times. The per-repetition process measurements are in the JSON file.
+### Independent and structured data
+
+The broad evaluation includes five groups. The high-entropy screening ablation used seven fixtures from the synthetic group. The separate toolchain inputs were reserved after selecting the final implementation.
+
+| Group | Control stored | Padat stored | Control / Padat encode MiB/s | Control / Padat decode MiB/s |
+|---|---:|---:|---:|---:|
+| canterbury | 22.77% | 22.14% | 22.76 / 20.58 | 85.13 / 87.41 |
+| independent | 24.29% | 24.18% | 40.11 / 38.45 | 191.00 / 220.37 |
+| real-world | 39.47% | 39.22% | 12.63 / 10.84 | 36.27 / 37.51 |
+| synthetic | 29.59% | 29.64% | 37.24 / 33.96 | 111.44 / 109.58 |
+| telemetry | 17.33% | 17.51% | 45.21 / 40.10 | 209.00 / 231.01 |
+
+The reserved toolchain group comprises Go 1.25.5 source, CSV, ELF, and PNG inputs. Padat stored 28.75% versus 28.65% for the control and 27.56% for serial Zstandard 8 at 1 MiB. Padat measured 21.79 MiB/s encoding and 86.72 MiB/s decoding. Include startup costs when interpreting the smaller files. [Grouped evaluation](results/redesign/selected-heldout.md) · [Held-out per-file comparisons](results/redesign/selected-heldout-per-file.md) · [Reserved toolchain evaluation](results/redesign/selected-toolchain.md) · [Toolchain per-file comparisons](results/redesign/selected-toolchain-per-file.md)
+
+### Streaming
+
+All stream probes checked exact bytes and SHA-256. The 2 GiB stream peaked at 16.2 MiB during encoding and 16.2 MiB during decoding. The pipe benchmark includes verification and I/O traffic in wall time. Linux can retain a launcher high-water mark across process startup, which may affect this RSS result. A 64 MiB stream produced a first encoder byte after 1.3 ms and a first decoded byte after 1.4 ms in median. The encoder's first byte belongs to the member header. The 128 MiB scaling test measured 231.7 / 218.8 / 201.6 MiB/s with one, two, and four workers. The dispatcher serializes match discovery and parallelizes later frame work. [Stream latency](results/redesign/selected-stream64.json) · [Worker scaling](results/redesign/selected-workers.json) · [2 GiB probe](results/redesign/selected-stream2048.json)
+
+### Reproduce
+
+Run the pinned matrix on a Linux CPU that the process can use. Timed samples include codec startup and file I/O. Input staging, exact restored-byte comparison, independent SHA-256 verification, and archive inspection happen outside those samples. Each native archive is inspected by the executable that produced it. External codecs use their standard integrity checks. Padat's current and paired measurements both include CRC-32C and SHA-256. [Commands, dependencies, methodology, and ablations](REDESIGN.md#reproduce)
+
+## Go 1.27 SIMD experiment
+
+The compiler comparison and experimental AMD64 SIMD patches are recorded separately. The scalar Go 1.27.4 build improved both Silesia throughputs in its paired run. The measured SIMD builds regressed, and a flag-only control reproduced the decoder slowdown in the SHA-NI path on this host. [SIMD results and reproduction](results/simd/README.md)
 
 ## Reproduce the historical competition
 

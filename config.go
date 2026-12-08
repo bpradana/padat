@@ -80,21 +80,14 @@ type Config struct {
 	InterleavedEntropy bool
 	WordEntropy        bool
 	ByteEntropy        bool // Use byte-renormalized lanes in balanced mode.
-	PackedCommands     bool
-	ClassicLanes       bool // Keep the original PADT v1 lane features.
-	FullSearch         bool // Disable automatic block screening and early predictor acceptance.
-	ScreenBlocks       bool
-	AdaptiveDepth      bool
-	ProbePredictor     bool
+	FullSearch         bool // Disable balanced raw screening and standalone entropy pruning.
 	NoTransform        bool
 	LiteralContext     bool
 	NoPredictor        bool
 	HistoryStride      int
 	MatchDepth         int
-	MatchKeyBytes      int
 	MatchHashBits      int
-	rollingHistory     bool
-	adaptiveHash       bool
+	onlineHistory      bool
 }
 
 func (c Config) normalized() (Config, error) {
@@ -129,7 +122,7 @@ func (c Config) normalized() (Config, error) {
 		return c, fmt.Errorf("%w: entropy %q", ErrConfig, c.Entropy)
 	}
 	sizes := map[string]int{"fast": 128 << 10, "balanced": 256 << 10, "high": 512 << 10, "extreme": 1 << 20}
-	windows := map[string]int{"fast": 128 << 10, "balanced": 512 << 10, "high": 1 << 20, "extreme": 1 << 20}
+	windows := map[string]int{"fast": 128 << 10, "balanced": 1 << 20, "high": 1 << 20, "extreme": 1 << 20}
 	if c.BlockSize == 0 {
 		c.BlockSize = 64 << 10
 		if c.usesDictionary() || c.Strategy == BlockSort || c.Strategy == Prediction {
@@ -140,7 +133,7 @@ func (c Config) normalized() (Config, error) {
 		c.WindowSize = windows[c.Mode]
 	}
 	if c.HistoryStride == 0 {
-		c.rollingHistory = c.Mode == "balanced" && c.usesDictionary() && !c.NoHistory && c.SearchTime == 0
+		c.onlineHistory = c.Mode == "balanced" && c.usesDictionary() && !c.NoHistory && c.SearchTime == 0
 		c.HistoryStride = 1
 		switch c.Mode {
 		case "fast":
@@ -184,43 +177,27 @@ func (c Config) normalized() (Config, error) {
 		c.MemoryBudget = defaultMemory
 	}
 	if c.BlockSize < minBlockSize || c.BlockSize > MaxBlockSize || c.WindowSize < 4 || c.WindowSize > MaxWindowSize || c.Population < 2 || c.Population > 64 ||
-		c.MatchHashBits != 0 && (c.MatchHashBits < 17 || c.MatchHashBits > 20) || c.MatchKeyBytes != 0 && (c.MatchKeyBytes < 4 || c.MatchKeyBytes > 6) || c.MatchDepth < 0 || c.MatchDepth > 64 || c.Generations < 1 || c.Generations > 256 || math.IsNaN(c.MutationRate) || c.MutationRate < 0 || c.MutationRate > 1 ||
+		c.MatchHashBits != 0 && (c.MatchHashBits < 17 || c.MatchHashBits > 20) || c.MatchDepth < 0 || c.MatchDepth > 64 || c.Generations < 1 || c.Generations > 256 || math.IsNaN(c.MutationRate) || c.MutationRate < 0 || c.MutationRate > 1 ||
 		c.Workers < 1 || c.Workers > 128 || c.SearchTime < 0 {
 		return c, fmt.Errorf("%w: compression option outside supported range", ErrConfig)
 	}
-	if c.Parser == OptimalParser {
-		c.rollingHistory = false
+	if c.Parser == OptimalParser || c.MatchHashBits != 0 {
+		c.onlineHistory = false
 	}
 	if c.Mode == "balanced" && c.usesDictionary() {
-		if !c.ClassicLanes {
-			c.PackedCommands, c.InterleavedEntropy = true, true
-			if !c.ByteEntropy && (c.Entropy == EntropyANS || c.Entropy == EntropyAuto) {
-				c.WordEntropy = true
-			}
-			if c.rollingHistory && c.MatchKeyBytes == 0 {
-				c.MatchKeyBytes = 5
-			}
-		}
-		if !c.FullSearch && c.Strategy == Adaptive {
-			c.ScreenBlocks, c.ProbePredictor = true, true
+		c.InterleavedEntropy = true
+		if !c.ByteEntropy && (c.Entropy == EntropyANS || c.Entropy == EntropyAuto) {
+			c.WordEntropy = true
 		}
 	}
-
-	if c.WordEntropy && (c.ClassicLanes || c.ByteEntropy) {
-		return c, fmt.Errorf("%w: word entropy conflicts with byte entropy or classic lanes", ErrConfig)
+	if c.WordEntropy && c.ByteEntropy {
+		return c, fmt.Errorf("%w: word entropy conflicts with byte entropy", ErrConfig)
 	}
 
 	// Scratch grows with block size and population. Reduce concurrency first.
 	perWorker := int64(workerMemory + (blockMemoryFactor+c.Population*2)*c.BlockSize)
 	if c.usesDictionary() {
 		perWorker = int64(workerMemory + 38*c.BlockSize + 8*c.WindowSize)
-		if c.rollingHistory && !c.ClassicLanes && c.MatchHashBits == 0 {
-			const largerTable = 19
-			if c.MemoryBudget >= perWorker+int64(4*((1<<largerTable)-(1<<17))) {
-				c.MatchHashBits = largerTable
-				c.adaptiveHash = c.ScreenBlocks
-			}
-		}
 		if c.MatchHashBits > 17 {
 			perWorker += int64(4 * ((1 << c.MatchHashBits) - (1 << 17)))
 		}
@@ -228,9 +205,13 @@ func (c Config) normalized() (Config, error) {
 			perWorker += int64(20 * c.BlockSize)
 		}
 	}
-	workers := c.MemoryBudget / perWorker
+	shared := int64(0)
+	if c.onlineHistory {
+		shared = int64((1 << onlineBucketBits) * (onlineWays + 1) * 4)
+	}
+	workers := (c.MemoryBudget - shared) / perWorker
 	if workers < 1 {
-		return c, fmt.Errorf("%w: budget requires at least %d bytes", ErrConfig, perWorker)
+		return c, fmt.Errorf("%w: budget requires at least %d bytes", ErrConfig, perWorker+shared)
 	}
 	if workers < int64(c.Workers) {
 		c.Workers = int(workers)

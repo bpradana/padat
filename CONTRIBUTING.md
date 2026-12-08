@@ -2,7 +2,7 @@
 
 ## Build and validate
 
-The module uses Go 1.25. The mise configuration pins Go 1.25.5 for reproducible development.
+The module requires Go 1.25 or later. The toolchain directive and mise configuration select Go 1.27.4 for reproducible development.
 
 ```sh
 mise run build

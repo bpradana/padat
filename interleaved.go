@@ -155,28 +155,18 @@ func decodeWordANS(out, in []byte, table *[scale]uint32, states [4]uint32) bool 
 		a, b, c, d = ansAdvance(a, p0), ansAdvance(b, p1), ansAdvance(c, p2), ansAdvance(d, p3)
 		dst := out[i : i+4]
 		dst[0], dst[1], dst[2], dst[3] = byte(p0), byte(p1), byte(p2), byte(p3)
-		pos := 0
 		refill := binary.LittleEndian.Uint64(in)
-		if a < wordANSLower {
-			a = a<<16 | uint32(uint16(refill))
-			refill >>= 16
-			pos = 2
-		}
-		if b < wordANSLower {
-			b = b<<16 | uint32(uint16(refill))
-			refill >>= 16
-			pos += 2
-		}
-		if c < wordANSLower {
-			c = c<<16 | uint32(uint16(refill))
-			refill >>= 16
-			pos += 2
-		}
-		if d < wordANSLower {
-			d = d<<16 | uint32(uint16(refill))
-			pos += 2
-		}
-		in = in[pos:]
+		// Valid transitions stay below 2^31. Unsigned subtraction gives
+		// each state's refill flag without serially shifting the input.
+		pullA, pullB := (a-wordANSLower)>>31, (b-wordANSLower)>>31
+		pullC, pullD := (c-wordANSLower)>>31, (d-wordANSLower)>>31
+		pullAB := pullA + pullB
+		pullABC := pullAB + pullC
+		a = a<<(pullA*16) | uint32(uint16(refill))&(0-pullA)
+		b = b<<(pullB*16) | uint32(uint16(refill>>(pullA*16)))&(0-pullB)
+		c = c<<(pullC*16) | uint32(uint16(refill>>(pullAB*16)))&(0-pullC)
+		d = d<<(pullD*16) | uint32(uint16(refill>>(pullABC*16)))&(0-pullD)
+		in = in[(pullABC+pullD)*2:]
 	}
 	states = [4]uint32{a, b, c, d}
 	for j := range out[i:] {

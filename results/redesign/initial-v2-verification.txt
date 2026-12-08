@@ -1,0 +1,66 @@
+go version go1.25.5 linux/amd64
+ok  	padat	1.270s
+ok  	padat/cmd/padat	0.010s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.005s
+ok  	padat	10.628s
+ok  	padat/cmd/padat	1.032s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	1.013s
+FuzzContainer
+fuzz: elapsed: 0s, gathering baseline coverage: 0/379 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 379/379 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 50869 (16956/sec), new interesting: 10 (total: 389)
+fuzz: elapsed: 6s, execs: 157521 (35489/sec), new interesting: 13 (total: 392)
+fuzz: elapsed: 6s, execs: 157521 (0/sec), new interesting: 13 (total: 392)
+PASS
+ok  	padat	6.237s
+FuzzProgram
+fuzz: elapsed: 0s, gathering baseline coverage: 0/159 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 159/159 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 98653 (32880/sec), new interesting: 1 (total: 160)
+fuzz: elapsed: 6s, execs: 203158 (34819/sec), new interesting: 3 (total: 162)
+fuzz: elapsed: 6s, execs: 203158 (0/sec), new interesting: 3 (total: 162)
+PASS
+ok  	padat	6.087s
+FuzzDictionaryBlock
+fuzz: elapsed: 0s, gathering baseline coverage: 0/160 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 160/160 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 76968 (25651/sec), new interesting: 10 (total: 170)
+fuzz: elapsed: 6s, execs: 163369 (28792/sec), new interesting: 14 (total: 174)
+fuzz: elapsed: 6s, execs: 163369 (0/sec), new interesting: 14 (total: 174)
+PASS
+ok  	padat	6.098s
+FuzzTransforms
+fuzz: elapsed: 0s, gathering baseline coverage: 0/189 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 189/189 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 88950 (29640/sec), new interesting: 11 (total: 200)
+fuzz: elapsed: 6s, execs: 176826 (29290/sec), new interesting: 14 (total: 203)
+fuzz: elapsed: 6s, execs: 176826 (0/sec), new interesting: 14 (total: 203)
+PASS
+ok  	padat	6.050s
+FuzzPackedDictionary
+fuzz: elapsed: 0s, gathering baseline coverage: 0/119 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 119/119 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 72578 (24191/sec), new interesting: 9 (total: 128)
+fuzz: elapsed: 6s, execs: 154191 (27200/sec), new interesting: 21 (total: 140)
+fuzz: elapsed: 6s, execs: 154191 (0/sec), new interesting: 21 (total: 140)
+PASS
+ok  	padat	6.091s
+FuzzWordEntropy
+fuzz: elapsed: 0s, gathering baseline coverage: 0/70 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 70/70 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 101159 (33711/sec), new interesting: 6 (total: 76)
+fuzz: elapsed: 6s, execs: 206609 (35151/sec), new interesting: 22 (total: 92)
+fuzz: elapsed: 6s, execs: 206609 (0/sec), new interesting: 22 (total: 92)
+PASS
+ok  	padat	6.127s
+Worker counts 1 and 4 produce identical archives
+PASS
+a2541371a6e12b1d5262a0dc94630c182488159d2bc83833f517e2caccbc77e4  /tmp/padat-redesign/output-arm64
+PASS
+a2541371a6e12b1d5262a0dc94630c182488159d2bc83833f517e2caccbc77e4  /tmp/padat-redesign/output-386
+a2541371a6e12b1d5262a0dc94630c182488159d2bc83833f517e2caccbc77e4  /tmp/padat-headroom-base/profile.bin
+padat: invalid format: unsupported magic, version or flags
+verified
+Current version verified and version 1 development archive rejected

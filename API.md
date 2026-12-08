@@ -33,7 +33,7 @@ func Decode(ctx context.Context, dst io.Writer, archive io.Reader) error {
 }
 ```
 
-Readers and writers are owned by the caller. The encoder and decoder do not close them. Both APIs accept non-seekable streams. Cancellation is cooperative and requires the underlying reader and writer to return. Zero-valued configuration fields select defaults.
+Readers and writers are owned by the caller. The encoder and decoder do not close them. Both APIs accept non-seekable streams. The encoder produces PADT version 2 and the decoder requires that version. Cancellation is cooperative and requires the underlying reader and writer to return. Zero-valued configuration fields select defaults.
 
 `CompressWithStats` returns encode counters for the same operation. `Inspect` reconstructs and verifies an archive without saving the decoded stream, and returns byte accounting and codec statistics. `Analyze` walks raw input and summarizes byte frequencies.
 
@@ -52,6 +52,6 @@ Reader and writer failures and context errors can also be returned. An error may
 
 ## Resource planning
 
-`DecodeOptions.MaxOutput` and `MaxBlock` bound restored bytes. Their defaults are 64 GiB and 1 MiB. The decoder verifies each frame's CRC-32C before exposing that frame and verifies the stream digest at the end. `Config.MemoryBudget` constrains planned encoder workspaces and worker admission. For process-level quotas, account separately for the Go runtime, filesystem buffers, and concurrent calls.
+`DecodeOptions.MaxOutput` and `MaxBlock` bound restored bytes. Their defaults are 64 GiB and 1 MiB. The decoder verifies each frame's CRC-32C before exposing that frame and verifies the stream digest at the end. `Config.MemoryBudget` constrains planned encoder workspaces, the shared match index, and worker admission. For process-level quotas, account separately for the Go runtime, filesystem buffers, and concurrent calls.
 
 An unset search deadline uses deterministic work limits. A nonzero `SearchTime` can change which candidates finish before the deadline. Include the exact configuration and build revision when comparing archives for reproducibility.

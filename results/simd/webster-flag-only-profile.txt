@@ -1,0 +1,30 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       3	 389033180 ns/op	 106.57 MB/s	 1901808 B/op	     347 allocs/op
+PASS
+File: flag-only.test
+Build ID: dc36e5ac7fa6eaea6368117bdfa113e32a172b82
+Type: cpu
+Time: 2026-12-08 13:54:11 UTC
+Duration: 1.54s, Total samples = 1.53s (99.45%)
+Showing nodes accounting for 1.53s, 100% of 1.53s total
+Showing top 16 nodes out of 58
+      flat  flat%   sum%        cum   cum%
+     0.87s 56.86% 56.86%      0.87s 56.86%  crypto/internal/fips140/sha256.blockSHANI
+     0.27s 17.65% 74.51%      0.63s 41.18%  padat.(*decodeWorkspace).decodeLZ
+     0.09s  5.88% 80.39%      0.15s  9.80%  padat.copyMatch (inline)
+     0.08s  5.23% 85.62%      0.11s  7.19%  padat.decodeWordANS
+     0.07s  4.58% 90.20%      0.07s  4.58%  runtime.memmove
+     0.03s  1.96% 92.16%      0.03s  1.96%  padat.(*bitLane).get
+     0.02s  1.31% 93.46%      0.03s  1.96%  padat.ansAdvance (inline)
+     0.02s  1.31% 94.77%      0.02s  1.31%  padat.takePackedCommand
+     0.01s  0.65% 95.42%      0.01s  0.65%  encoding/binary.littleEndian.PutUint64 (inline)
+     0.01s  0.65% 96.08%      0.01s  0.65%  encoding/binary.littleEndian.Uint64 (inline)
+     0.01s  0.65% 96.73%      0.01s  0.65%  internal/runtime/syscall/linux.Syscall6
+     0.01s  0.65% 97.39%      0.01s  0.65%  padat.(*recentOffsets).push (inline)
+     0.01s  0.65% 98.04%      0.14s  9.15%  padat.decodeANSFour
+     0.01s  0.65% 98.69%      0.01s  0.65%  padat.readModel
+     0.01s  0.65% 99.35%      0.01s  0.65%  runtime.(*mspan).init
+     0.01s  0.65%   100%      0.01s  0.65%  runtime.asyncPreempt

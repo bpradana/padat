@@ -1,0 +1,10 @@
+go version go1.25.5 linux/amd64
+ok  	padat	0.749s
+ok  	padat/cmd/padat	0.005s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.002s
+go version go1.27.4 linux/amd64
+ok  	padat	0.708s
+ok  	padat/cmd/padat	0.007s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.003s

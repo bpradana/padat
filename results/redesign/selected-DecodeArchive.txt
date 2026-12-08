@@ -1,0 +1,60 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       6	 134444098 ns/op	 243.67 MB/s	 2736784 B/op	     280 allocs/op
+BenchmarkDecodeArchive 	       7	 128887052 ns/op	 254.18 MB/s	 2739136 B/op	     279 allocs/op
+BenchmarkDecodeArchive 	       7	 125252730 ns/op	 261.55 MB/s	 2736096 B/op	     279 allocs/op
+PASS
+File: final-v2.test
+Build ID: 680a3ff908932a99f639d50782eff385e6635839
+Type: cpu
+Time: 2026-12-08 13:41:22 UTC
+Duration: 3.10s, Total samples = 2.95s (95.13%)
+Showing nodes accounting for 2.93s, 99.32% of 2.95s total
+Dropped 2 nodes (cum <= 0.01s)
+Showing top 20 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+     0.69s 23.39% 23.39%      2.23s 75.59%  padat.(*decodeWorkspace).decodeLZ
+     0.53s 17.97% 41.36%      0.69s 23.39%  padat.decodeWordANS
+     0.51s 17.29% 58.64%      0.51s 17.29%  crypto/internal/fips140/sha256.blockSHANI
+     0.31s 10.51% 69.15%      0.35s 11.86%  padat.copyMatch (inline)
+     0.24s  8.14% 77.29%      0.25s  8.47%  padat.(*bitLane).get
+     0.14s  4.75% 82.03%      0.15s  5.08%  padat.ansAdvance (inline)
+     0.11s  3.73% 85.76%      0.11s  3.73%  runtime.memmove
+     0.08s  2.71% 88.47%      0.08s  2.71%  padat.(*recentOffsets).push (inline)
+     0.08s  2.71% 91.19%      0.14s  4.75%  padat.takePackedCommand
+     0.04s  1.36% 92.54%      0.04s  1.36%  padat.(*cursor).byte (inline)
+     0.04s  1.36% 93.90%      0.13s  4.41%  padat.(*decodeWorkspace).decodePlanes
+     0.04s  1.36% 95.25%      0.04s  1.36%  padat.(*model).transitions (inline)
+     0.03s  1.02% 96.27%      0.76s 25.76%  padat.decodeANSFour
+     0.03s  1.02% 97.29%      0.03s  1.02%  runtime.asyncPreempt
+     0.02s  0.68% 97.97%      0.02s  0.68%  encoding/binary.littleEndian.PutUint32 (inline)
+     0.02s  0.68% 98.64%      0.02s  0.68%  encoding/binary.littleEndian.Uint64 (inline)
+     0.02s  0.68% 99.32%      0.02s  0.68%  internal/runtime/syscall.Syscall6
+         0     0% 99.32%      0.02s  0.68%  bufio.(*Reader).Read
+         0     0% 99.32%      0.02s  0.68%  bytes.(*Reader).Read
+         0     0% 99.32%      0.51s 17.29%  crypto/internal/fips140/sha256.(*Digest).Write
+File: final-v2.test
+Build ID: 680a3ff908932a99f639d50782eff385e6635839
+Type: alloc_space
+Time: 2026-12-08 13:41:25 UTC
+Showing nodes accounting for 91.81MB, 100% of 91.81MB total
+Showing top 16 nodes out of 28
+      flat  flat%   sum%        cum   cum%
+   36.49MB 39.75% 39.75%    36.49MB 39.75%  os.readFileContents
+   33.36MB 36.34% 76.09%    33.36MB 36.34%  padat.resize[go.shape.uint8] (inline)
+   19.66MB 21.41% 97.50%    53.02MB 57.75%  padat.readContainer
+    1.16MB  1.26% 98.76%     1.16MB  1.26%  runtime/pprof.StartCPUProfile
+    0.64MB  0.69% 99.45%     0.64MB  0.69%  compress/flate.(*compressor).init
+    0.50MB  0.55%   100%     0.50MB  0.55%  runtime/pprof.(*protobuf).varint
+         0     0%   100%     0.64MB  0.69%  compress/flate.NewWriter (inline)
+         0     0%   100%     0.64MB  0.69%  compress/gzip.(*Writer).Write
+         0     0%   100%     1.16MB  1.26%  main.main
+         0     0%   100%    36.49MB 39.75%  os.ReadFile
+         0     0%   100%    12.83MB 13.97%  padat.(*decodeWorkspace).decodeLZ
+         0     0%   100%     4.52MB  4.92%  padat.(*decodeWorkspace).decodePlanes
+         0     0%   100%    89.52MB 97.50%  padat.BenchmarkDecodeArchive
+         0     0%   100%    46.82MB 51.00%  padat.Decompress
+         0     0%   100%     6.20MB  6.76%  padat.Inspect (inline)
+         0     0%   100%    13.53MB 14.74%  padat.decodeANSFour

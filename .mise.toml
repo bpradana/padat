@@ -1,5 +1,5 @@
 [tools]
-go = "1.25.5"
+go = "1.27.4"
 
 [tasks.build]
 run = "mkdir -p bin && go build -buildvcs=false -trimpath -o bin/padat ./cmd/padat"

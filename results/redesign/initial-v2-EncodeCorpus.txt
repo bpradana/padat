@@ -1,0 +1,61 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	1050584221 ns/op	  31.18 MB/s	11561072 B/op	     290 allocs/op
+BenchmarkEncodeCorpus 	       1	1028496504 ns/op	  31.85 MB/s	11544296 B/op	     276 allocs/op
+BenchmarkEncodeCorpus 	       1	1006604371 ns/op	  32.55 MB/s	11555784 B/op	     276 allocs/op
+PASS
+File: shipping.test
+Build ID: ece2f7db99cd73a832be3e6881d8d2fbcca49bbd
+Type: cpu
+Time: 2026-12-08 13:33:49 UTC
+Duration: 3.29s, Total samples = 3.11s (94.46%)
+Showing nodes accounting for 3.08s, 99.04% of 3.11s total
+Dropped 19 nodes (cum <= 0.02s)
+Showing top 20 nodes out of 46
+      flat  flat%   sum%        cum   cum%
+     1.70s 54.66% 54.66%      1.85s 59.49%  padat.(*onlineIndex).lookup
+     0.42s 13.50% 68.17%      0.42s 13.50%  padat.(*onlineIndex).put (inline)
+     0.21s  6.75% 74.92%      0.22s  7.07%  padat.encodeANSFour
+     0.14s  4.50% 79.42%      2.59s 83.28%  padat.(*onlineIndex).parse
+     0.07s  2.25% 81.67%      0.09s  2.89%  padat.onlineKeys (inline)
+     0.07s  2.25% 83.92%      0.07s  2.25%  runtime.memmove
+     0.06s  1.93% 85.85%      0.06s  1.93%  padat.histogram (inline)
+     0.06s  1.93% 87.78%      0.07s  2.25%  padat.matchLength (inline)
+     0.05s  1.61% 89.39%      0.05s  1.61%  crypto/internal/fips140/sha256.blockSHANI
+     0.04s  1.29% 90.68%      0.04s  1.29%  encoding/binary.littleEndian.Uint32 (inline)
+     0.04s  1.29% 91.96%      0.04s  1.29%  runtime.duffcopy
+     0.03s  0.96% 92.93%      0.03s  0.96%  encoding/binary.littleEndian.Uint64 (inline)
+     0.03s  0.96% 93.89%      0.03s  0.96%  padat.(*bitLane).put (inline)
+     0.03s  0.96% 94.86%      0.47s 15.11%  padat.(*onlineIndex).add
+     0.03s  0.96% 95.82%      0.07s  2.25%  padat.word (inline)
+     0.02s  0.64% 96.46%      0.02s  0.64%  internal/runtime/syscall.Syscall6
+     0.02s  0.64% 97.11%      0.27s  8.68%  padat.(*lzBuffers).encode
+     0.02s  0.64% 97.75%      0.02s  0.64%  padat.(*recentOffsets).push (inline)
+     0.02s  0.64% 98.39%      0.14s  4.50%  padat.encodePlanesInto
+     0.02s  0.64% 99.04%      0.02s  0.64%  runtime.memclrNoHeapPointers
+File: shipping.test
+Build ID: ece2f7db99cd73a832be3e6881d8d2fbcca49bbd
+Type: alloc_space
+Time: 2026-12-08 13:33:52 UTC
+Showing nodes accounting for 131.28MB, 99.20% of 132.35MB total
+Dropped 3 nodes (cum <= 0.66MB)
+Showing top 16 nodes out of 32
+      flat  flat%   sum%        cum   cum%
+   93.75MB 70.84% 70.84%    93.75MB 70.84%  os.readFileContents
+   21.58MB 16.31% 87.14%    21.58MB 16.31%  padat.(*onlineIndex).parse
+       3MB  2.26% 89.41%        3MB  2.26%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    2.75MB  2.07% 91.48%     9.01MB  6.81%  padat.(*lzBuffers).encode
+    2.44MB  1.84% 93.32%     4.71MB  3.56%  padat.packSectionChoice
+    2.27MB  1.71% 95.04%     2.27MB  1.71%  padat.encodeANSFour
+    1.72MB  1.30% 96.34%     1.72MB  1.30%  runtime/pprof.StartCPUProfile
+    1.54MB  1.16% 97.50%     1.54MB  1.16%  padat.(*bitLane).put (inline)
+    1.36MB  1.03% 98.53%    22.94MB 17.34%  padat.CompressWithStats
+    0.88MB  0.67% 99.20%     0.88MB  0.67%  compress/flate.NewWriter (inline)
+         0     0% 99.20%     0.88MB  0.67%  compress/gzip.(*Writer).Write
+         0     0% 99.20%     1.72MB  1.30%  main.main
+         0     0% 99.20%    93.75MB 70.84%  os.ReadFile
+         0     0% 99.20%   116.69MB 88.17%  padat.BenchmarkEncodeCorpus
+         0     0% 99.20%    22.94MB 17.34%  padat.Compress
+         0     0% 99.20%    12.55MB  9.48%  padat.CompressWithStats.func1

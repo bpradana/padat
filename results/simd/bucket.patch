@@ -1,0 +1,45 @@
+--- online.go
++++ online.go
+@@ -3,6 +3,7 @@
+ import (
+ 	"context"
+ 	"encoding/binary"
++	"simd/archsimd"
+ )
+ 
+ const (
+@@ -63,13 +64,31 @@
+ 	maxDistance := uint32(min(at, cfg.window))
+ 	stamp := uint32(base + uint64(at) + 1)
+ 	wordKey := word(target)
++	fingerprint := key << onlinePositionBits
++	valid := uint8(31)
++	if archsimd.X86.AVX2() {
++		// One 128-bit load covers the four short-key entries. All distances
++		// fit in signed 32-bit lanes after applying the modular position mask.
++		bucket := archsimd.LoadUint32x4Array(&short)
++		positions := archsimd.BroadcastUint32x4(positionMask)
++		distance := archsimd.BroadcastUint32x4(stamp).Sub(bucket).And(positions)
++		hits := bucket.AndNot(positions).Equal(archsimd.BroadcastUint32x4(fingerprint)).
++			And(bucket.NotEqual(archsimd.BroadcastUint32x4(0))).
++			And(distance.AsInt32x4().Greater(archsimd.BroadcastInt32x4(0))).
++			And(distance.AsInt32x4().LessEqual(archsimd.BroadcastInt32x4(int32(maxDistance))))
++		selected := hits.ToBits()
++		valid = selected&1 | (selected&14)<<1 | 2
++	}
+ 	for i, prior := range candidates[:min(cfg.depth, len(candidates))] {
++		if valid&(1<<i) == 0 {
++			continue
++		}
+ 		d := (stamp - prior) & positionMask
+-		fingerprint := key << onlinePositionBits
++		f := fingerprint
+ 		if i == 1 {
+-			fingerprint = largeKey << onlinePositionBits
++			f = largeKey << onlinePositionBits
+ 		}
+-		if prior == 0 || prior&^positionMask != fingerprint || d == 0 || d > maxDistance ||
++		if prior == 0 || prior&^positionMask != f || d == 0 || d > maxDistance ||
+ 			i != 0 && (prior^candidates[0])&positionMask == 0 || i > 1 && (prior^candidates[1])&positionMask == 0 {
+ 			continue
+ 		}

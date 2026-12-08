@@ -33,3 +33,15 @@ See the [benchmark index](BENCHMARKS.md) for current measurements and [Research]
 - [x] Measure constrained Zstandard, a separate pure-Go Zstandard reference, and other codecs.
 - [x] Verify exact output, bounded long-stream memory, and worker scaling on independent input.
 - [ ] Reach the Silesia density and throughput targets in one balanced configuration.
+
+## PADT version 2 redesign
+
+- [x] Freeze and reproduce the previous implementation.
+- [x] Profile encoding and decoding before architectural changes.
+- [x] Compare persistent match indexes, grouped commands, alternative entropy layouts, and model precision.
+- [x] Document the wire format and remove superseded dictionary handling.
+- [x] Verify framing, history, entropy descriptors, raw screening, and exact round trips.
+- [x] Run paired isolated matrices, independent evaluation, and a verified 2 GiB stream.
+- [ ] Reach the Silesia density, encoding, and decoding targets simultaneously.
+- [ ] Measure native ARM64 and hardware cache and branch behavior on a host with those counters.
+- [ ] Evaluate bounded price-aware parsing and shared literal model descriptions on new independent corpora.

@@ -2,11 +2,11 @@
 
 Padat is a memory-efficient, adaptive lossless compression codec written in pure Go. It combines dictionary matching, numerical prediction, reversible transforms, generative representations, and entropy coding to explore trade-offs between compression density, throughput, and memory consumption.
 
-Padat produces `.pdt` files using the PADT v1 format. The reader accepts PADT v1 members, including those using only the original lane encodings. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
+Padat produces and reads `.pdt` files using PADT version 2. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
 
 ## Quick start
 
-Build with Go 1.25 or later. The checked-in mise configuration pins Go 1.25.5.
+The repository pins Go 1.27.4 for the default scalar build and retains Go 1.25 as the module minimum.
 
 ```sh
 mkdir -p bin
@@ -29,7 +29,7 @@ Use `-` to read from standard input. Compression and decompression write to stan
 | `analyze` | Report input byte frequencies and adjacent-byte repetition as JSON |
 | `benchmark` | Compare codecs and produce Markdown, CSV, and JSON measurements |
 
-Start with the default `balanced` mode. Use `fast` to prioritize throughput. The `high` and `extreme` profiles spend more work on alternative parses and transforms. Read the [command reference](CLI.md) for compatible encoding, stream handling, resource limits, and troubleshooting.
+Start with the default `balanced` mode. Use `fast` to prioritize throughput. The `high` and `extreme` profiles spend more work on alternative parses and transforms. Read the [command reference](CLI.md) for encoding options, stream handling, resource limits, and troubleshooting.
 
 ## Go API
 
@@ -37,7 +37,7 @@ The module path is currently `padat`. Inside this checkout, import `"padat"`. A 
 
 ## Measured performance
 
-The latest paired Silesia benchmark used one encoder worker and three repetitions per file and setting. Padat balanced stored **29.61%** of the input, encoded at **37.14 MiB/s**, and decoded at **225.20 MiB/s**. Peak encoding and decoding RSS were **16.9 MiB** and **10.2 MiB**. The resource comparison includes constrained Zstandard and the pure-Go klauspost implementation. [Benchmark methodology and results](BENCHMARKS.md)
+The paired Go 1.27.4 scalar run stored **29.49%** of Silesia in balanced mode with one worker. It encoded at **37.44 MiB/s** and decoded at **249.24 MiB/s**, gains of **3.2%** and **6.1%** over Go 1.25.5 in the same trial. Peak encoding and decoding RSS were **13.7 MiB** and **8.7 MiB**. [Benchmark results](BENCHMARKS.md)
 
 ## Documentation
 
@@ -47,5 +47,5 @@ The latest paired Silesia benchmark used one encoder worker and three repetition
 | Commands and integration | [CLI](CLI.md) and [Go API](API.md) |
 | System design and encoder choices | [Architecture](ARCHITECTURE.md) and [Algorithm](ALGORITHM.md) |
 | Wire protocol and resource limits | [Format](FORMAT.md) and [Security](SECURITY.md) |
-| Evidence and research history | [Benchmarks](BENCHMARKS.md), [Optimization](OPTIMIZATION.md), [Experiments](EXPERIMENTS.md), and [Research](RESEARCH.md) |
+| Evidence and research history | [Benchmarks](BENCHMARKS.md), [Redesign](REDESIGN.md), [Optimization history](OPTIMIZATION.md), and [Research](RESEARCH.md) |
 | License | [MIT](LICENSE) |

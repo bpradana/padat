@@ -1,5 +1,7 @@
 # Balanced-mode optimization
 
+> Historical development measurements. Reproduction commands in this file apply to the original build and format. See [Redesign](REDESIGN.md) for the current codec.
+
 This is the previous balanced-mode study. See [Benchmarks](BENCHMARKS.md) for the current results and [Headroom study](HEADROOM.md) for the follow-up experiments.
 
 The first PADT v1 release is the frozen baseline. Its published Silesia result was 30.95% stored, 21.51 MiB/s encoding, 106.53 MiB/s decoding, and 21.4 MiB peak encoding RSS. This study reruns the same executable beside the optimized build because process timing varies across runs. [Original benchmark](results/padt-v1/competition.md) · [Frozen baseline source](results/balanced/baseline-source.tar.gz)

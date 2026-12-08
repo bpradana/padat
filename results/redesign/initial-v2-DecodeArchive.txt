@@ -1,0 +1,60 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       7	 120378393 ns/op	 272.14 MB/s	 2736685 B/op	     279 allocs/op
+BenchmarkDecodeArchive 	       7	 123725245 ns/op	 264.78 MB/s	 2739136 B/op	     279 allocs/op
+BenchmarkDecodeArchive 	       7	 121322096 ns/op	 270.03 MB/s	 2736096 B/op	     279 allocs/op
+PASS
+File: shipping.test
+Build ID: ece2f7db99cd73a832be3e6881d8d2fbcca49bbd
+Type: cpu
+Time: 2026-12-08 13:33:53 UTC
+Duration: 3.06s, Total samples = 2.92s (95.31%)
+Showing nodes accounting for 2.90s, 99.32% of 2.92s total
+Dropped 7 nodes (cum <= 0.01s)
+Showing top 20 nodes out of 36
+      flat  flat%   sum%        cum   cum%
+     0.63s 21.58% 21.58%      2.25s 77.05%  padat.(*decodeWorkspace).decodeLZ
+     0.63s 21.58% 43.15%      0.83s 28.42%  padat.decodeWordANS
+     0.49s 16.78% 59.93%      0.49s 16.78%  crypto/internal/fips140/sha256.blockSHANI
+     0.37s 12.67% 72.60%      0.41s 14.04%  padat.copyMatch (inline)
+     0.20s  6.85% 79.45%      0.20s  6.85%  padat.ansAdvance (inline)
+     0.15s  5.14% 84.59%      0.15s  5.14%  runtime.memmove
+     0.14s  4.79% 89.38%      0.16s  5.48%  padat.takePackedCommand
+     0.12s  4.11% 93.49%      0.12s  4.11%  padat.(*bitLane).get
+     0.04s  1.37% 94.86%      0.04s  1.37%  padat.(*recentOffsets).push (inline)
+     0.03s  1.03% 95.89%      0.03s  1.03%  hash/crc32.castagnoliSSE42Triple
+     0.03s  1.03% 96.92%      0.03s  1.03%  padat.(*model).transitions (inline)
+     0.02s  0.68% 97.60%      0.02s  0.68%  padat.(*cursor).byte (inline)
+     0.02s  0.68% 98.29%      0.90s 30.82%  padat.decodeANSFour
+     0.02s  0.68% 98.97%      0.02s  0.68%  runtime.asyncPreempt
+     0.01s  0.34% 99.32%      0.02s  0.68%  padat.readModel
+         0     0% 99.32%      0.04s  1.37%  bufio.(*Reader).Read
+         0     0% 99.32%      0.03s  1.03%  bytes.(*Reader).Read
+         0     0% 99.32%      0.49s 16.78%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 99.32%      0.49s 16.78%  crypto/internal/fips140/sha256.block
+         0     0% 99.32%      0.03s  1.03%  hash/crc32.Checksum
+File: shipping.test
+Build ID: ece2f7db99cd73a832be3e6881d8d2fbcca49bbd
+Type: alloc_space
+Time: 2026-12-08 13:33:56 UTC
+Showing nodes accounting for 101.34MB, 100% of 101.34MB total
+Showing top 16 nodes out of 23
+      flat  flat%   sum%        cum   cum%
+   40.05MB 39.52% 39.52%    40.05MB 39.52%  padat.resize[go.shape.uint8] (inline)
+   36.49MB 36.01% 75.53%    36.49MB 36.01%  os.readFileContents
+   23.13MB 22.82% 98.36%    63.18MB 62.35%  padat.readContainer
+    1.16MB  1.14% 99.50%     1.16MB  1.14%  runtime/pprof.StartCPUProfile
+    0.51MB   0.5%   100%     0.51MB   0.5%  runtime/pprof.(*profileBuilder).emitLocation
+         0     0%   100%     1.16MB  1.14%  main.main
+         0     0%   100%    36.49MB 36.01%  os.ReadFile
+         0     0%   100%    17.97MB 17.74%  padat.(*decodeWorkspace).decodeLZ
+         0     0%   100%     9.04MB  8.92%  padat.(*decodeWorkspace).decodePlanes
+         0     0%   100%    99.67MB 98.36%  padat.BenchmarkDecodeArchive
+         0     0%   100%    55.08MB 54.35%  padat.Decompress
+         0     0%   100%     8.11MB  8.00%  padat.Inspect (inline)
+         0     0%   100%    18.12MB 17.88%  padat.decodeANSFour
+         0     0%   100%    18.12MB 17.88%  padat.sectionInto
+         0     0%   100%     1.16MB  1.14%  runtime.main
+         0     0%   100%     0.51MB   0.5%  runtime/pprof.(*profileBuilder).appendLocsForStack

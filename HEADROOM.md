@@ -1,5 +1,7 @@
 # Balanced mode memory-headroom study
 
+> Historical development measurements. Reproduction commands in this file apply to the original build and format. See [Redesign](REDESIGN.md) for the current codec.
+
 The frozen PADT v1 baseline stored 63,329,003 of 211,938,580 Silesia bytes (29.88%). The previous isolated run measured 32.96 MiB/s encoding, 199.51 MiB/s decoding, 19.1 MiB peak encode RSS, and 9.0 MiB peak decode RSS. This study keeps the same input fingerprints, one encoder worker, and targets below 27% stored, above 50 MiB/s encoding, above 300 MiB/s decoding, and below 24 MiB peak encode RSS. [Frozen results](results/balanced/isolated-silesia.md)
 
 ## Final measurements

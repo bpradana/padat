@@ -8,10 +8,8 @@ import (
 	"time"
 )
 
-const (
-	lzTag       = 8
-	lzPackedTag = 11
-)
+const lzTag = 11
+const rleLane byte = 7
 
 type bitLane struct {
 	data  []byte
@@ -117,6 +115,10 @@ func packSectionChoice(dst, data []byte, policy Entropy, inexpensive, contextual
 	var modelBuffer [788]byte
 	staticANS := func() {
 		m := makeModel(data)
+		if symbol, single := m.singleSymbol(); single {
+			choose(rleLane, []byte{symbol}, nil)
+			return
+		}
 		modelBytes := m.appendTo(modelBuffer[:0])
 		var recycle []byte
 		if scratch != nil {
@@ -177,14 +179,7 @@ func packSectionChoice(dst, data []byte, policy Entropy, inexpensive, contextual
 	return append(dst, tail...)
 }
 
-func appendCommand(dst []byte, lit, length int, packed bool) []byte {
-	if !packed {
-		dst = appendInt(dst, lit)
-		if length == 0 {
-			return append(dst, 0)
-		}
-		return appendInt(dst, length-3)
-	}
+func appendCommand(dst []byte, lit, length int) []byte {
 	code := 0
 	if length != 0 {
 		code = length - 2
@@ -228,7 +223,7 @@ func (b *lzBuffers) encode(dst, data []byte, prefix int, matches []lzMatch, c Co
 	var recent recentOffsets
 	at := prefix
 	for _, m := range matches {
-		cmds = appendCommand(cmds, m.at-at, m.length, c.PackedCommands)
+		cmds = appendCommand(cmds, m.at-at, m.length)
 		literals = append(literals, data[at:m.at]...)
 		if id := recent.push(m.distance); !c.NoRepeatDistance && id < 3 {
 			offsets = append(offsets, byte(id))
@@ -239,7 +234,7 @@ func (b *lzBuffers) encode(dst, data []byte, prefix int, matches []lzMatch, c Co
 		}
 		at = m.at + m.length
 	}
-	cmds = appendCommand(cmds, len(data)-at, 0, c.PackedCommands)
+	cmds = appendCommand(cmds, len(data)-at, 0)
 	literals = append(literals, data[at:]...)
 	// Offset extras are nearly uniform and can be copied directly.
 	dst = slices.Grow(dst[:0], len(cmds)+len(literals)+len(offsets)+len(extra.data)+16)
@@ -262,7 +257,7 @@ func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowC
 	start := c.pos
 	codec := c.byte()
 	stored := c.u(min(limit, len(c.data)))
-	if codec > wordANS || codec == wordANS && !allowWords || codec == contextANS && !allowContext || codec == interleavedANS && !allowInterleaved || !allowEntropy && codec != plain {
+	if codec > rleLane || codec == wordANS && !allowWords || codec == contextANS && !allowContext || codec == interleavedANS && !allowInterleaved || !allowEntropy && codec != plain {
 		return nil, false, ErrFormat
 	}
 	if codec == plain {
@@ -297,7 +292,18 @@ func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowC
 	var out []byte
 	var err error
 	overhead := 0
-	if codec == ans || codec == interleavedANS || codec == wordANS {
+	if codec == rleLane {
+		if len(data) != 1 {
+			return nil, false, ErrFormat
+		}
+		if reuse == nil {
+			out = make([]byte, size)
+		} else {
+			out = resize(*reuse, size)
+			*reuse = out
+		}
+		fillSymbol(out, data[0])
+	} else if codec == ans || codec == interleavedANS || codec == wordANS {
 		var scratch []byte
 		if reuse != nil {
 			scratch = *reuse
@@ -329,7 +335,7 @@ func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowC
 	stats.EntropyOverheadBytes += uint64(overhead)
 	stats.EntropyPayloadBytes += uint64(stored - overhead)
 	if stats.Codecs != nil {
-		stats.Codecs[[...]string{"plain", "huffman", "ans", "arithmetic", "context-ans", "interleaved-ans", "word-ans"}[codec]]++
+		stats.Codecs[[...]string{"plain", "huffman", "ans", "arithmetic", "context-ans", "interleaved-ans", "word-ans", "rle"}[codec]]++
 	}
 	return out, true, nil
 }
@@ -342,17 +348,14 @@ type decodeWorkspace struct {
 }
 
 func decodeLZ(ctx context.Context, payload, history []byte, n int, stats *Stats) ([]byte, error) {
-	return (&decodeWorkspace{}).decodeLZ(ctx, payload, historyView{newer: history}, n, stats, false)
+	return (&decodeWorkspace{}).decodeLZ(ctx, payload, historyView{newer: history}, n, stats)
 }
 
-func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history historyView, n int, stats *Stats, packed bool) ([]byte, error) {
+func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history historyView, n int, stats *Stats) ([]byte, error) {
 	c := cursor{data: payload}
 	var lanes [4][]byte
 	hasEntropy := false
-	maxMatches := n / 4
-	if packed {
-		maxMatches = n / 3
-	}
+	maxMatches := n / 3
 	for i, limit := range [...]int{n + 16, n, maxMatches, (maxMatches*20 + 7) / 8} {
 		data, entropy, err := sectionInto(ctx, &c, limit, i < 3, i == 1, w.interleaved, w.wordEntropy, stats, &w.lanes[i])
 		if err != nil {
@@ -382,15 +385,7 @@ func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history 
 				return nil, err
 			}
 		}
-		var l, length int
-		if packed {
-			l, length = takePackedCommand(&cmds, n-at)
-		} else {
-			l = cmds.u(n - at)
-			if code := cmds.u(n - at - l); code != 0 {
-				length = code + 3
-			}
-		}
+		l, length := takePackedCommand(&cmds, n-at)
 		if cmds.bad || length > n-at-l {
 			return nil, ErrFormat
 		}
@@ -576,58 +571,23 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 			return best, ctx.Err()
 		}
 	}
+	if w.screenedRaw {
+		return best, ctx.Err()
+	}
 	traits := probeBlock(raw)
 	if c.Mode == "fast" && adaptive && traits.entropy > 7.93 && traits.conditional > 7.12 && !traits.matches {
 		return best, ctx.Err()
 	}
-	if c.ScreenBlocks && adaptive && w.rolling.links != nil && len(raw) >= 16384 &&
-		traits.entropy > 7.93 && traits.conditional > 7.12 && !traits.matches &&
-		w.rolling.coverage(data, prefix) < .008 && entropyBits(histogram(raw), len(raw)) > 7.985 {
-		return best, ctx.Err()
-	}
 	cfg := c.matchOptions(deadline)
-	if c.AdaptiveDepth && c.MatchDepth == 0 && w.rolling.links != nil && len(raw) >= 16384 {
-		cfg.depth = w.rolling.sampleDepth(data, prefix, cfg)
+	matches, visits := w.matches, w.onlineVisits
+	if !w.online {
+		matches, visits = w.parse(ctx, data, prefix, cfg)
 	}
-	var plane planeChoice
-	if c.ProbePredictor && adaptive && len(raw) >= 64<<10 && !c.NoPredictor && c.Entropy != EntropyNone &&
-		w.rolling.links != nil && !searchStopped(ctx, deadline) {
-		plane = promisingPlanes(raw)
-		rawEstimate := traits.entropy * float64(len(raw)) / 8
-		if plane.estimated < rawEstimate*.90 {
-			const sampleSize = 4 << 10
-			dictBytes := 0
-			for _, quarter := range [...]int{1, 3} {
-				start := prefix + quarter*len(raw)/4
-				sample := data[:start+sampleSize]
-				matches, _ := w.parseRolling(ctx, sample, start, cfg)
-				payload := w.streams.encode(w.lzPayload[0], sample, start, matches, c)
-				if payload == nil {
-					dictBytes += sampleSize
-				} else {
-					w.lzPayload[0] = payload
-					dictBytes += min(sampleSize, len(payload))
-				}
-			}
-			threshold := float64(dictBytes) * float64(len(raw)) / (2 * sampleSize) * .90
-			if plane.estimated < threshold {
-				predict(plane)
-				if float64(len(best.data)) < threshold {
-					return best, ctx.Err()
-				}
-			}
-		}
-	}
-	matches, visits := w.parse(ctx, data, prefix, cfg)
 
 	try := func(matches []lzMatch, index int) {
 		if payload := w.streams.encode(w.lzPayload[index], data, prefix, matches, c); payload != nil {
 			w.lzPayload[index] = payload
-			kind := byte(lzTag)
-			if c.PackedCommands {
-				kind = lzPackedTag
-			}
-			choose(compressedBlock{kind: kind, data: payload, logical: len(payload)})
+			choose(compressedBlock{kind: lzTag, data: payload, logical: len(payload)})
 		}
 	}
 	if !searchStopped(ctx, deadline) {
@@ -644,9 +604,7 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 	}
 	if !predicted && adaptive && c.Mode != "fast" && !c.NoPredictor && len(raw) >= 4096 && c.Entropy != EntropyNone &&
 		len(best.data) > len(raw)/12 && !searchStopped(ctx, deadline) {
-		if plane.width == 0 {
-			plane = promisingPlanes(raw)
-		}
+		plane := promisingPlanes(raw)
 		if plane.estimated < float64(len(best.data))*.98 {
 			predict(plane)
 		}

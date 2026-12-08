@@ -1,4 +1,4 @@
-# Padat container version 1
+# Padat container version 2
 
 One member contains a header, zero or more block frames, and a trailer. Byte values are unsigned. Fixed-width integers use little-endian order. The notation `u(v)` denotes minimal unsigned LEB128 of at most 64 bits. Redundant encodings and values outside the field limits are invalid.
 
@@ -7,14 +7,14 @@ One member contains a header, zero or more block frames, and a trailer. Byte val
 | Field | Encoding | Value |
 |---|---|---|
 | Magic | Four bytes | ASCII `PADT`, hex `50 41 44 54` |
-| Version | One byte | `01` |
-| Feature flags | One byte | Bit 0 enables cross-block dictionary references. Bit 1 enables compact dictionary commands and byte-renormalized four-state rANS lanes. Bit 2 enables word-renormalized four-state rANS lanes. Other bits are reserved and zero. |
+| Version | One byte | `02` |
+| Feature flags | One byte | Bit 0 enables cross-block dictionary references. Bit 1 enables byte-renormalized four-state rANS lanes. Bit 2 enables word-renormalized four-state rANS lanes. Other bits are reserved and zero. |
 | Block frames | Variable | See below |
 | Trailer marker | `u(0)` | Zero |
 | Original length | `u(total)` | Sum of restored block lengths |
 | Stream integrity | 32 bytes | SHA-256 of the original bytes in digest order |
 
-End of input immediately follows the digest. Concatenated members and trailing bytes are invalid. Empty input has no frames and occupies 40 bytes. Use `--byte-entropy` for PADT v1 readers that support feature bits 0 and 1, or `--classic-lanes` for readers that only support bit 0. Feature flags describe which encodings may appear in a member. A flag can be set even if the encoder never selects the associated representation.
+End of input immediately follows the digest. Concatenated members and trailing bytes are invalid. Empty input has no frames and occupies 40 bytes. Feature flags describe which encodings may appear in a member. A flag can be set even if the encoder never selects the associated representation.
 
 | Frame field | Encoding |
 |---|---|
@@ -27,10 +27,10 @@ End of input immediately follows the digest. Concatenated members and trailing b
 | Tag | Payload |
 |---:|---|
 | 0–7 | Raw bytes or generative program, with optional entropy wrapper |
-| 8 | LZ dictionary frame |
+| 8 | Reserved |
 | 9 | Block sorting frame |
 | 10 | Predictive byte-plane frame |
-| 11 | Compact-command dictionary frame, permitted with feature bit 1 |
+| 11 | Compact-command dictionary frame |
 
 For tags 0–7, bit 0 selects raw (0) or generative program (1). Bits 1 and 2 select entropy code 0, 1, 2, or 3. A plain raw payload has `S=N`. A wrapped payload begins with `u(L)`, followed by the entropy stream. The logical length equals `N` for raw and is positive and at most `2N+64` for programs.
 
@@ -47,6 +47,7 @@ Dictionary, sorting, and prediction frames have consecutive independent lanes. E
 | 4 | Contextual rANS, permitted only for dictionary literals |
 | 5 | Byte-renormalized four-state rANS, permitted in coded dictionary and prediction lanes with feature bit 1 |
 | 6 | Word-renormalized four-state rANS, permitted in coded dictionary and prediction lanes with feature bit 2 |
+| 7 | Run-length lane. The physical payload is exactly one symbol byte. Emit the symbol `L` times. |
 
 Byte-renormalized four-state rANS (code 5) transmits the ordinary static model and then four little-endian 32-bit initial states in order. Symbol index `i` uses state `i mod 4`. Renormalization consumes a shared byte stream in forward symbol order. All four states obey the same initial range, transition, and terminal rules as ordinary rANS. The lane must end with all four states at 2²³ and the byte stream exhausted.
 
@@ -56,22 +57,18 @@ Contextual rANS starts with a little-endian 16-bit bitmap and one static rANS mo
 
 ## Dictionary payload
 
-There are four lanes in order. Their logical caps are `N+16`, `N`, `floor(N/4)`, and `ceil(floor(N/4)*20/8)`.
+There are four lanes in order. Their logical caps are `N+16`, `N`, `floor(N/3)`, and `ceil(floor(N/3)*20/8)`.
 
-1. **Commands.** Each record contains a literal count and a match code, both uvarints. Consume the literal bytes, then if the match code is nonzero copy `match code + 3` bytes from the decoded distance. A zero match code terminates the command lane. This record can carry the final literals.
+1. **Commands.** Each record starts with one token byte. The high nibble holds the literal count and the low nibble holds the match code, clamped to 15. For each nibble equal to 15, a uvarint extension follows the token. The literal-count extension precedes the match-code extension. Each extension is added to 15. Consume the literal bytes before processing the match. A positive match code copies `code + 2` bytes. A zero match code terminates the command lane and can carry final literals.
 2. **Literals.** Each command's literal bytes are consumed in order.
 3. **Distance classes.** One byte per match. Codes 0, 1, and 2 select the corresponding entry in a move-to-front distance list of the last three distinct distances. Slots start empty in each block. Codes 3 through 23 select a width `w=code−3`. Read `w` bits from lane 4 and form distance `2^w + bits`. After each match, move the selected distance to the front and truncate the list to three.
 4. **Distance bits.** This lane is plain. Bits are contiguous, least significant first within each byte. Unused high bits of the last byte must be zero.
 
 Distances are positive and at most 1 MiB. A match can overlap its destination and reads strictly earlier bytes at each step. When header flag bit 0 is set, up to the last 1 MiB of earlier verified blocks can supply bytes before the current block. With the flag clear, only earlier output in the current block is allowed. The result must contain exactly `N` bytes, and all four lanes must be consumed.
 
-### Compact dictionary commands
-
-Tag 11 uses the same four lanes. Its command starts with one token byte. The high nibble holds the literal count and the low nibble holds the match code, clamped to 15. For each nibble equal to 15, a uvarint extension follows the token. The literal-count extension precedes the match-code extension, and each value is added to 15. A zero match code terminates the command lane. Any positive match code means match length `code + 2`. The distance-class cap is `floor(N/3)` and the distance-bit cap is `ceil(floor(N/3)*20/8)`. The distance-bit lane stays plain. The other reconstruction, history, and exact-consumption rules apply unchanged.
-
 ## Block sorting payload
 
-A row index `u(primary)` bounded by `N−1` precedes the rank lane and zero-run lane. Both lanes are capped at `N` decoded bytes and use codecs 0–3. The rank lane consists of move-to-front ranks over the initial alphabet 0 through 255. A nonzero rank emits its symbol once and moves it to the front. Rank zero reads a positive `u(length)` from the run lane and repeats the front symbol for that length. The result is the length-`N` last column of the sorted cyclic rotations.
+A row index `u(primary)` bounded by `N−1` precedes the rank lane and zero-run lane. Both lanes are capped at `N` decoded bytes and use codecs 0–3 and 7. The rank lane consists of move-to-front ranks over the initial alphabet 0 through 255. A nonzero rank emits its symbol once and moves it to the front. Rank zero reads a positive `u(length)` from the run lane and repeats the front symbol for that length. The result is the length-`N` last column of the sorted cyclic rotations.
 
 For inversion, count each byte symbol in the last column. Arrange the symbols in numeric order to get the first column. For each last-column position, its link is the first-column start of that symbol plus the number of earlier positions with that symbol. Starting at the primary row, emit the last-column symbol into the output from right to left and follow the link after each emission. All ranks and run values must be consumed.
 
@@ -85,7 +82,7 @@ These definitions apply to PADT payloads whose tags select static entropy coding
 
 ### Static entropy model
 
-The table begins with `u(C)` followed by `C` entries. Each entry has a literal symbol byte and `u(freq)`. Symbols are strictly increasing, frequencies are positive, and frequencies sum to 4096. Cumulative start frequencies follow byte order. A missing symbol has frequency zero.
+A descriptor byte from 1 through 32 specifies the number of sparse entries. Each entry contains a symbol byte followed by `u(frequency)`. Sparse symbols strictly increase. Descriptor zero selects a dense alphabet followed by a 32-byte presence bitmap. Symbol `s` uses byte `s >> 3` and bit `s & 7`. A dense bitmap must contain at least 33 set bits. Each set bit has one `u(frequency)` in symbol order. Descriptor bytes 33 through 255 are invalid. Every transmitted frequency is positive, the frequencies must sum to 4096, and missing symbols have frequency zero.
 
 For rANS, the model is followed by an initial little-endian 32-bit state in the half-open interval [2²³, 2³¹), then renormalization bytes. For each symbol, take the low 12 bits of the state and find the symbol whose interval contains that slot. With start `a` and frequency `f`, replace the state with `f*(state >> 12) + slot - a`. While the state is below 2²³, append the next input byte to it as the low eight bits after shifting left. After decoding the declared length, all input must have been read and the state must equal 2²³.
 
@@ -119,4 +116,4 @@ The physical accounting partitions the archive into member and lane framing, sto
 
 ## Interoperability checks
 
-Use `padat verify ARCHIVE` to validate a complete member. The Go test suite covers word and byte lanes, malformed inputs, and deterministic archives. The current [verification log](results/headroom/verification.txt) records cross-architecture checks.
+Use `padat verify ARCHIVE` to validate a complete member. The Go test suite covers word and byte lanes, malformed inputs, and deterministic archives. The current [verification log](results/redesign/selected-verification.txt) records cross-architecture checks. Development archives bearing a different version fail header validation. The corresponding frozen revisions can reproduce their own benchmark results.

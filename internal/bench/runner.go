@@ -181,7 +181,7 @@ func Run(ctx context.Context, root, prefix, profile, baseline string, reps, jobs
 		return fmt.Errorf("no benchmark files found in %s", root)
 	}
 	jobs = min(jobs, len(inputs))
-	result := report{NativeFormat: "PADT v1", Repetitions: reps, Jobs: jobs, Unavailable: unavailable}
+	result := report{NativeFormat: "unmeasured", Repetitions: reps, Jobs: jobs, Unavailable: unavailable}
 	if err := os.MkdirAll(filepath.Dir(prefix), 0755); err != nil {
 		return err
 	}
@@ -269,6 +269,11 @@ func Run(ctx context.Context, root, prefix, profile, baseline string, reps, jobs
 	}
 	for _, batch := range batches {
 		result.Rows = append(result.Rows, batch...)
+		for _, row := range batch {
+			if row.Algorithm == "padat" && row.ContainerFormat != "" {
+				result.NativeFormat = row.ContainerFormat
+			}
+		}
 	}
 	b, err := json.MarshalIndent(result, "", "  ")
 	if err != nil {

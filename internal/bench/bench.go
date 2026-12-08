@@ -32,6 +32,7 @@ type row struct {
 	SearchIterations, Generations, PeakDiversity, MetadataBytes, EntropyOverheadBytes               *uint64
 	EncodeAllocations, EncodeAllocatedBytes, DecodeAllocations, DecodeAllocatedBytes                *uint64
 	SHA256                                                                                          string
+	ContainerFormat                                                                                 string        `json:",omitempty"`
 	Samples                                                                                         []trialSample `json:",omitempty"`
 }
 
@@ -57,9 +58,6 @@ func matrix(profile, self string) ([]codec, error) {
 	var list []codec
 	add := func(name, level string, args ...string) {
 		enc := []string{"compress", "--workers", "1", "--seed", "42"}
-		if strings.HasPrefix(profile, "balanced-") {
-			enc = append(enc, "--classic-lanes", "--full-search")
-		}
 		enc = append(enc, args...)
 		list = append(list, codec{name, level, self, enc, []string{"decompress"}, true})
 	}
@@ -135,7 +133,7 @@ func matrix(profile, self string) ([]codec, error) {
 			list = append(list, external("zpaq", level, nil, nil))
 		}
 	}
-	if profile == "balanced" || profile == "frontier" || profile == "headroom-final" || profile == "resource" || profile == "resource-serial" {
+	if profile == "balanced" || profile == "frontier" || profile == "headroom-final" || profile == "resource" || profile == "resource-serial" || profile == "redesign" {
 		add("padat", "balanced", "--mode", "balanced")
 	}
 	if profile == "frontier" || profile == "reference-sweep" {
@@ -169,7 +167,7 @@ func matrix(profile, self string) ([]codec, error) {
 		add("padat-trial", "1MiB-depth12", "--window-size", "1048576", "--match-depth", "12")
 	}
 
-	if profile == "resource-serial" {
+	if profile == "resource-serial" || profile == "redesign" {
 		for _, window := range []struct{ name, parameters string }{
 			{"512KiB", "windowLog=19,hashLog=16,chainLog=16"},
 			{"1MiB", "windowLog=20,hashLog=17,chainLog=17"},
@@ -182,7 +180,7 @@ func matrix(profile, self string) ([]codec, error) {
 		}
 	}
 
-	if profile == "resource" {
+	if profile == "resource" || profile == "redesign" {
 		for _, level := range []string{"3", "6", "8"} {
 			list = append(list, external("zstd", level+"-1MiB", []string{
 				"-" + level, "-c", "-q", "-T1", "--zstd=windowLog=20,hashLog=17,chainLog=17",
@@ -224,92 +222,6 @@ func matrix(profile, self string) ([]codec, error) {
 			list = append(list, external("zstd", entry.name, []string{entry.level, "-c", "-q", "-T1", "--zstd=" + entry.parameters}, []string{"-dc", "-q", entry.limit}))
 		}
 	}
-	if profile == "headroom-tuning" {
-		add("padat-trial", "word-ans", "--word-entropy")
-		add("padat", "balanced")
-		add("padat-trial", "window-256KiB", "--window-size", "262144")
-		add("padat-trial", "window-768KiB", "--window-size", "786432")
-		add("padat-trial", "window-1MiB", "--window-size", "1048576")
-		add("padat-trial", "greedy", "--parser", "greedy")
-		add("padat-trial", "optimal", "--parser", "optimal")
-		add("padat-trial", "context", "--literal-context")
-		add("padat-trial", "huffman", "--entropy", "huffman")
-		add("padat-trial", "adaptive-depth", "--adaptive-depth")
-	}
-
-	if profile == "headroom-codec" {
-		add("padat", "balanced")
-		add("padat-trial", "word-ans", "--word-entropy")
-		add("padat-trial", "key-5", "--match-key", "5")
-		add("padat-trial", "key-6", "--match-key", "6")
-		add("padat-trial", "depth-5", "--match-depth", "5")
-		add("padat-trial", "word-depth-5", "--word-entropy", "--match-depth", "5")
-	}
-
-	if profile == "headroom-index" {
-		add("padat", "balanced")
-		add("padat-trial", "hash-18", "--match-hash-bits", "18")
-		add("padat-trial", "hash-19", "--match-hash-bits", "19")
-		add("padat-trial", "hash-20", "--match-hash-bits", "20")
-		add("padat-trial", "hash-19-deeper", "--match-hash-bits", "19", "--match-depth", "12")
-		add("padat-trial", "hash-19-window-768KiB", "--match-hash-bits", "19", "--window-size", "786432")
-	}
-
-	if profile == "headroom-combined" {
-		add("padat", "balanced")
-		add("padat-trial", "word-key5-hash19", "--word-entropy", "--match-key", "5", "--match-hash-bits", "19")
-		add("padat-trial", "word-key5-hash19-depth5", "--word-entropy", "--match-key", "5", "--match-hash-bits", "19", "--match-depth", "5")
-		add("padat-trial", "word-key5-hash19-depth12", "--word-entropy", "--match-key", "5", "--match-hash-bits", "19", "--match-depth", "12")
-		add("padat-trial", "word-key5-hash19-window768", "--word-entropy", "--match-key", "5", "--match-hash-bits", "19", "--window-size", "786432")
-	}
-
-	if profile == "headroom-random" {
-		add("padat", "balanced")
-		add("padat-trial", "forced-hash-19", "--match-hash-bits", "19")
-	}
-
-	if profile == "headroom-segments" {
-		base := []string{"--word-entropy", "--match-key", "5", "--match-hash-bits", "19"}
-		add("padat", "default-segments", base...)
-		add("padat-trial", "128KiB", append(slices.Clone(base), "--block-size", "131072")...)
-		add("padat-trial", "384KiB", append(slices.Clone(base), "--block-size", "393216")...)
-		add("padat-trial", "fixed", append(slices.Clone(base), "--fixed-blocks")...)
-		add("padat-trial", "adaptive-depth", append(slices.Clone(base), "--adaptive-depth")...)
-	}
-
-	if profile == "balanced-tuning" {
-		add("padat", "balanced")
-		add("padat-trial", "block-local", "--history-stride", "2")
-		add("padat-trial", "depth-3", "--match-depth", "3")
-		add("padat-trial", "depth-5", "--match-depth", "5")
-		add("padat-trial", "greedy", "--parser", "greedy")
-		add("padat-trial", "short-window", "--window-size", "262144")
-		add("padat-trial", "interleaved", "--interleaved-entropy")
-		add("padat-trial", "depth-3-interleaved", "--match-depth", "3", "--interleaved-entropy")
-	}
-
-	if profile == "balanced-layout" {
-		add("padat", "balanced")
-		add("padat-trial", "packed", "--packed-commands")
-		add("padat-trial", "screen", "--screen-blocks")
-		add("padat-trial", "adaptive-depth", "--adaptive-depth")
-		add("padat-trial", "packed-interleaved", "--packed-commands", "--interleaved-entropy")
-		add("padat-trial", "packed-screen", "--packed-commands", "--screen-blocks")
-		add("padat-trial", "all", "--packed-commands", "--interleaved-entropy", "--screen-blocks", "--adaptive-depth")
-	}
-
-	if profile == "balanced-variants" {
-		add("padat", "balanced", "--packed-commands", "--interleaved-entropy")
-		add("padat-trial", "screen", "--packed-commands", "--interleaved-entropy", "--screen-blocks")
-		add("padat-trial", "depth", "--packed-commands", "--interleaved-entropy", "--adaptive-depth")
-		add("padat-trial", "short-window", "--packed-commands", "--interleaved-entropy", "--window-size", "262144")
-	}
-
-	if profile == "balanced-numerical" {
-		add("padat", "balanced", "--packed-commands", "--interleaved-entropy", "--screen-blocks")
-		add("padat-trial", "sampled-predictor", "--packed-commands", "--interleaved-entropy", "--screen-blocks", "--probe-predictor")
-	}
-
 	if len(list) == 0 {
 		return nil, fmt.Errorf("unknown benchmark matrix %q", profile)
 	}
@@ -387,13 +299,15 @@ func equalFiles(a, b string) (bool, error) {
 	}
 }
 
-func inspect(ctx context.Context, path string) (padat.Stats, error) {
-	f, err := os.Open(path)
+func inspect(ctx context.Context, executable, path string) (padat.Stats, error) {
+	var stats padat.Stats
+	cmd := exec.CommandContext(ctx, executable, "inspect", path)
+	cmd.Stderr = os.Stderr
+	output, err := cmd.Output()
 	if err != nil {
-		return padat.Stats{}, err
+		return stats, err
 	}
-	defer f.Close()
-	return padat.Inspect(ctx, f, padat.DecodeOptions{})
+	return stats, json.Unmarshal(output, &stats)
 }
 
 func sample(ctx context.Context, c codec, scratch, file, group, name string, size int64, hash string, reps int) (row, error) {
@@ -479,11 +393,12 @@ func sample(ctx context.Context, c codec, scratch, file, group, name string, siz
 		if err := json.Unmarshal(b, &s); err != nil {
 			return r, err
 		}
-		m, err := inspect(ctx, archive)
+		m, err := inspect(ctx, c.exe, archive)
 		if err != nil {
 			return r, err
 		}
 		r.SearchIterations, r.Generations, r.PeakDiversity = &s.SearchIterations, &s.Generations, &s.PeakDiversity
+		r.ContainerFormat = fmt.Sprintf("%s v%d", m.Format, m.Version)
 		r.MetadataBytes, r.EntropyOverheadBytes = &m.MetadataBytes, &m.EntropyOverheadBytes
 		samples, err := os.ReadFile(decodeStats)
 		if err != nil {

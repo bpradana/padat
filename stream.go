@@ -12,9 +12,10 @@ import (
 	"io"
 	"math"
 	"sync"
+	"time"
 )
 
-var header = [6]byte{'P', 'A', 'D', 'T', 1, 0}
+var header = [6]byte{'P', 'A', 'D', 'T', 2, 0}
 var crcTable = crc32.MakeTable(crc32.Castagnoli)
 
 // EncodeStats counts search work without persisting encoder-dependent telemetry.
@@ -115,10 +116,10 @@ func segmentSize(r *bufio.Reader, c Config) (int, error) {
 }
 
 type blockWork struct {
-	data    []byte
-	buffer  []byte
-	prefix  int
-	rolling rollingView
+	data   []byte
+	buffer []byte
+	prefix int
+
 	program []byte
 	index   uint64
 	result  compressedBlock
@@ -163,7 +164,7 @@ func CompressWithStats(ctx context.Context, w io.Writer, r io.Reader, config Con
 		window = c.WindowSize
 		prefix[5] = 1
 	}
-	if c.InterleavedEntropy || c.PackedCommands {
+	if c.InterleavedEntropy {
 		prefix[5] |= 2
 	}
 	if c.WordEntropy {
@@ -182,7 +183,7 @@ func CompressWithStats(ctx context.Context, w io.Writer, r io.Reader, config Con
 	if !single {
 		history = make([]byte, 0, window)
 	}
-	var rolling *rollingIndex
+	var online onlineIndex
 	var group sync.WaitGroup
 	for i := range slots {
 		slots[i].buffer = make([]byte, c.BlockSize+window)
@@ -191,7 +192,6 @@ func CompressWithStats(ctx context.Context, w io.Writer, r io.Reader, config Con
 		group.Go(func() {
 			for job := range work {
 				if c.usesDictionary() || c.Strategy == BlockSort || c.Strategy == Prediction {
-					job.scratch.rolling = job.rolling
 					view := job.buffer[window-job.prefix : window+len(job.data)]
 					job.result, job.err = selectAdaptive(ctx, c, view, job.prefix, job.program, &job.scratch)
 				} else {
@@ -235,13 +235,16 @@ func CompressWithStats(ctx context.Context, w io.Writer, r io.Reader, config Con
 				if c.Strategy == Adaptive {
 					slot.program = adaptiveProgram(slot.data)
 				}
-				slot.rolling = rollingView{}
-				if c.rollingHistory && (len(slot.program) == 0 || len(slot.program) > 12) {
-					if rolling == nil {
-						rolling = newRollingIndex(c.BlockSize, window, c.Workers, c.rollingHashBits(slot.data), max(4, c.MatchKeyBytes))
-					}
+
+				if c.onlineHistory && (len(slot.program) == 0 || len(slot.program) > 12) {
 					view := slot.buffer[window-slot.prefix : window+n]
-					slot.rolling = rolling.add(view, slot.prefix, total)
+					opts := c.matchOptions(time.Time{})
+					opts.skipNoise = c.Strategy == Adaptive && !c.FullSearch
+					slot.scratch.matches, slot.scratch.onlineVisits, slot.scratch.screenedRaw = online.parse(ctx, slot.scratch.matches[:0], view, slot.prefix, total, opts)
+					slot.scratch.online = true
+				} else {
+					slot.scratch.online = false
+					slot.scratch.screenedRaw = false
 				}
 				history = retainHistory(history, slot.data)
 				slot.index = index
@@ -371,8 +374,7 @@ func readContainer(ctx context.Context, w io.Writer, r io.Reader, options Decode
 		if err := full(tag[:]); err != nil {
 			return stats, err
 		}
-		packedDictionary := flags&2 != 0 && tag[0] == lzPackedTag
-		dictionaryBlock := tag[0] == lzTag || packedDictionary
+		dictionaryBlock := tag[0] == lzTag
 		transformBlock := tag[0] == transformTag
 		predictiveBlock := tag[0] == predictorTag
 		if tag[0] > 7 && !dictionaryBlock && !transformBlock && !predictiveBlock {
@@ -399,7 +401,7 @@ func readContainer(ctx context.Context, w io.Writer, r io.Reader, options Decode
 		logical := payload
 		if dictionaryBlock {
 			stats.DictionaryBlocks++
-			logical, err = decoder.decodeLZ(ctx, payload, history.view(), n, &stats, packedDictionary)
+			logical, err = decoder.decodeLZ(ctx, payload, history.view(), n, &stats)
 			if err != nil {
 				return stats, fmt.Errorf("dictionary block %d: %w", stats.Blocks, err)
 			}

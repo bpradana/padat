@@ -6,6 +6,7 @@ import (
 	"encoding/binary"
 	"io"
 	"math"
+	"math/bits"
 	"slices"
 	"sync"
 )
@@ -90,15 +91,25 @@ func (m *model) marshal() []byte { return m.appendTo(nil) }
 
 func (m *model) appendTo(b []byte) []byte {
 	n := 0
-	for _, f := range m.freq {
-		if f != 0 {
-			n++
-		}
-	}
-	b = appendInt(b, n)
+	var present [32]byte
 	for i, f := range m.freq {
 		if f != 0 {
-			b = append(b, byte(i))
+			n++
+			present[i>>3] |= 1 << (i & 7)
+		}
+	}
+	dense := n > len(present)
+	if dense {
+		b = append(b, 0)
+		b = append(b, present[:]...)
+	} else {
+		b = append(b, byte(n))
+	}
+	for symbol, f := range m.freq {
+		if f != 0 {
+			if !dense {
+				b = append(b, byte(symbol))
+			}
 			b = binary.AppendUvarint(b, uint64(f))
 		}
 	}
@@ -107,15 +118,40 @@ func (m *model) appendTo(b []byte) []byte {
 
 func readModel(c *cursor) (model, bool) {
 	var m model
-	count := c.u(256)
-	prev := -1
-	for i := 0; i < count; i++ {
-		s, f := int(c.byte()), c.u(scale)
-		if s <= prev || f == 0 {
+	count := int(c.byte())
+	if count > 32 || c.bad {
+		return m, false
+	}
+	if count == 0 {
+		present := c.take(32)
+		if c.bad {
 			return m, false
 		}
-		m.freq[s] = uint32(f)
-		prev = s
+		for i, mask := range present {
+			for mask != 0 {
+				bit := bits.TrailingZeros8(mask)
+				mask &= mask - 1
+				f := c.u(scale)
+				if f == 0 {
+					return m, false
+				}
+				m.freq[8*i+bit] = uint32(f)
+				count++
+			}
+		}
+		if count <= 32 {
+			return m, false
+		}
+	} else {
+		prev := -1
+		for range count {
+			symbol, f := int(c.byte()), c.u(scale)
+			if symbol <= prev || f == 0 {
+				return m, false
+			}
+			m.freq[symbol] = uint32(f)
+			prev = symbol
+		}
 	}
 	valid := !c.bad && m.index() == scale
 	return m, valid

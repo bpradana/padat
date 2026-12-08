@@ -15,6 +15,7 @@ type lzMatch struct {
 }
 
 type parseOptions struct {
+	skipNoise                          bool
 	parser                             Parser
 	window, depth, hashBits, maxLength int
 	historyStride                      int
@@ -31,7 +32,9 @@ type matchWorkspace struct {
 	planes, planePayload     []byte
 	entropyPayload           [2][]byte
 	next                     int
-	rolling                  rollingView
+	online                   bool
+	onlineVisits             uint64
+	screenedRaw              bool
 }
 
 func resize[T any](b []T, size int) []T {
@@ -106,9 +109,6 @@ func (w *matchWorkspace) lookup(data []byte, at int, cfg parseOptions) (lzMatch,
 }
 
 func (w *matchWorkspace) parse(ctx context.Context, data []byte, prefix int, cfg parseOptions) ([]lzMatch, uint64) {
-	if w.rolling.links != nil {
-		return w.parseRolling(ctx, data, prefix, cfg)
-	}
 	w.head = resize(w.head, 1<<cfg.hashBits)
 	clear(w.head)
 	if cfg.depth > 1 {

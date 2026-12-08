@@ -1,5 +1,7 @@
 # Resource-constrained optimization
 
+> Historical development measurements. Reproduction commands in this file apply to the original build and format. See [Redesign](REDESIGN.md) for the current codec.
+
 The immutable control is commit `6900a1e99e231defe9210ff03556a97b302cfee0`. A buildable source snapshot, single-worker baseline, and separate profiles are checked in. The control's encoder and decoder both use PADT v1. [Source snapshot](results/optimization/baseline-source.tar.gz) · [Baseline run](results/optimization/frozen-silesia.md)
 
 ## Outcome

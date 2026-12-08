@@ -1,5 +1,7 @@
 # Experiment log
 
+> Historical development measurements. Reproduction commands in this file apply to the original build and format. See [Redesign](REDESIGN.md) for the current codec.
+
 Entries are chronological and retain the format, configuration, and measurements used at the time. The [benchmark index](BENCHMARKS.md) identifies the latest comparable run.
 
 ## 1. Dictionary matching and split models
