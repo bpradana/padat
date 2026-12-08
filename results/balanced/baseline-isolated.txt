@@ -1,0 +1,55 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       4	 280758832 ns/op	 116.68 MB/s	69064452 B/op	    1734 allocs/op
+BenchmarkDecodeArchive 	       4	 278582372 ns/op	 117.60 MB/s	69065620 B/op	    1733 allocs/op
+BenchmarkDecodeArchive 	       4	 277759209 ns/op	 117.94 MB/s	69067996 B/op	    1733 allocs/op
+PASS
+File: isolated.test
+Build ID: 26355db0798f30f64c0b506551c3615354c5be1f
+Type: cpu
+Time: 2026-12-08 01:01:11 UTC
+Duration: 4.39s, Total samples = 4.20s (95.77%)
+Showing nodes accounting for 4.07s, 96.90% of 4.20s total
+Dropped 54 nodes (cum <= 0.02s)
+Showing top 18 nodes out of 29
+      flat  flat%   sum%        cum   cum%
+     1.67s 39.76% 39.76%      1.98s 47.14%  padat.decodeANS
+     0.42s 10.00% 49.76%      0.42s 10.00%  runtime.memmove
+     0.41s  9.76% 59.52%      0.41s  9.76%  crypto/internal/fips140/sha256.blockSHANI
+     0.37s  8.81% 68.33%      0.37s  8.81%  padat.(*cursor).ReadByte (partial-inline)
+     0.32s  7.62% 75.95%      2.53s 60.24%  padat.decodeLZ
+     0.24s  5.71% 81.67%      0.24s  5.71%  padat.(*bitLane).get (inline)
+     0.20s  4.76% 86.43%      0.31s  7.38%  padat.readVar
+     0.17s  4.05% 90.48%      1.09s 25.95%  padat.decodePlanes
+     0.11s  2.62% 93.10%      0.42s 10.00%  padat.(*cursor).u
+     0.05s  1.19% 94.29%      0.05s  1.19%  padat.(*recentOffsets).find (inline)
+     0.05s  1.19% 95.48%      0.17s  4.05%  padat.(*recentOffsets).move (inline)
+     0.03s  0.71% 96.19%      0.03s  0.71%  runtime.memclrNoHeapPointers
+     0.02s  0.48% 96.67%      0.28s  6.67%  padat.(*cursor).byte (inline)
+     0.01s  0.24% 96.90%      0.10s  2.38%  runtime.makeslice
+         0     0% 96.90%      0.41s  9.76%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 96.90%      0.41s  9.76%  crypto/internal/fips140/sha256.block
+         0     0% 96.90%      4.20s   100%  padat.BenchmarkDecodeArchive
+         0     0% 96.90%      3.33s 79.29%  padat.Decompress
+File: isolated.test
+Build ID: 26355db0798f30f64c0b506551c3615354c5be1f
+Type: alloc_space
+Time: 2026-12-08 01:01:15 UTC
+Showing nodes accounting for 985.45MB, 99.76% of 987.81MB total
+Dropped 13 nodes (cum <= 4.94MB)
+      flat  flat%   sum%        cum   cum%
+  322.63MB 32.66% 32.66%   460.65MB 46.63%  padat.decodeLZ
+  275.34MB 27.87% 60.54%   275.34MB 27.87%  padat.decodeANS
+  211.77MB 21.44% 81.97%   947.62MB 95.93%  padat.readContainer
+  137.88MB 13.96% 95.93%   275.20MB 27.86%  padat.decodePlanes
+   37.83MB  3.83% 99.76%    37.83MB  3.83%  os.readFileContents
+         0     0% 99.76%    37.83MB  3.83%  os.ReadFile
+         0     0% 99.76%   985.45MB 99.76%  padat.BenchmarkDecodeArchive
+         0     0% 99.76%   756.24MB 76.56%  padat.Decompress
+         0     0% 99.76%   191.38MB 19.37%  padat.Inspect (inline)
+         0     0% 99.76%   275.34MB 27.87%  padat.decodeEntropy
+         0     0% 99.76%   275.34MB 27.87%  padat.section
+         0     0% 99.76%   985.45MB 99.76%  testing.(*B).run1.func1
+         0     0% 99.76%   985.45MB 99.76%  testing.(*B).runN

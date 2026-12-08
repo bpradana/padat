@@ -1,0 +1,54 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       5	 120724427 ns/op	  44.28 MB/s	43266705 B/op	    2591 allocs/op
+BenchmarkEncodeCorpus 	       5	 122555396 ns/op	  43.62 MB/s	43263299 B/op	    2589 allocs/op
+BenchmarkEncodeCorpus 	       5	 123874668 ns/op	  43.15 MB/s	43262838 B/op	    2588 allocs/op
+PASS
+File: initial.test
+Build ID: b65ba48d38221de943fbc003a66b58cf333811ff
+Type: cpu
+Time: 2026-12-08 00:28:14 UTC
+Duration: 1.96s, Total samples = 1.84s (93.83%)
+Showing nodes accounting for 1.81s, 98.37% of 1.84s total
+Showing top 15 nodes out of 85
+      flat  flat%   sum%        cum   cum%
+     1.20s 65.22% 65.22%      1.30s 70.65%  padat.(*matchWorkspace).lookup
+     0.15s  8.15% 73.37%      0.17s  9.24%  padat.packed
+     0.08s  4.35% 77.72%      0.26s 14.13%  padat.detect
+     0.08s  4.35% 82.07%      0.08s  4.35%  padat.encodeANS
+     0.08s  4.35% 86.41%      0.09s  4.89%  padat.matchLength (inline)
+     0.07s  3.80% 90.22%      0.07s  3.80%  crypto/internal/fips140/sha256.blockSHANI
+     0.06s  3.26% 93.48%      0.06s  3.26%  runtime.memmove
+     0.02s  1.09% 94.57%      1.32s 71.74%  padat.(*matchWorkspace).parse
+     0.01s  0.54% 95.11%      0.01s  0.54%  encoding/binary.littleEndian.Uint64 (inline)
+     0.01s  0.54% 95.65%      0.01s  0.54%  internal/runtime/atomic.(*Uint64).Add
+     0.01s  0.54% 96.20%      0.01s  0.54%  internal/runtime/syscall.Syscall6
+     0.01s  0.54% 96.74%      0.01s  0.54%  padat.likelyPeriods
+     0.01s  0.54% 97.28%      0.01s  0.54%  padat.word (inline)
+     0.01s  0.54% 97.83%      0.01s  0.54%  runtime.(*pageAlloc).chunkOf (inline)
+     0.01s  0.54% 98.37%      0.01s  0.54%  runtime.asyncPreempt
+File: initial.test
+Build ID: b65ba48d38221de943fbc003a66b58cf333811ff
+Type: alloc_space
+Time: 2026-12-08 00:28:16 UTC
+Showing nodes accounting for 644.98MB, 99.67% of 647.14MB total
+Dropped 15 nodes (cum <= 3.24MB)
+Showing top 15 nodes out of 21
+      flat  flat%   sum%        cum   cum%
+  322.78MB 49.88% 49.88%   322.78MB 49.88%  padat.packed
+  100.93MB 15.60% 65.47%   100.93MB 15.60%  padat.resize[go.shape.uint32] (inline)
+   54.49MB  8.42% 73.89%   610.18MB 94.29%  padat.selectAdaptive
+   38.85MB  6.00% 79.90%   139.78MB 21.60%  padat.(*matchWorkspace).parse
+   37.87MB  5.85% 85.75%    93.14MB 14.39%  padat.encodeLZ
+   26.89MB  4.15% 89.90%    26.89MB  4.15%  encoding/binary.AppendUvarint (inline)
+   19.49MB  3.01% 92.92%    19.49MB  3.01%  padat.CompressWithStats
+   15.81MB  2.44% 95.36%    15.81MB  2.44%  os.readFileContents
+   15.72MB  2.43% 97.79%    15.72MB  2.43%  padat.(*bitLane).put (inline)
+   12.16MB  1.88% 99.67%    13.16MB  2.03%  padat.encodeANS
+         0     0% 99.67%    15.81MB  2.44%  os.ReadFile
+         0     0% 99.67%    34.80MB  5.38%  padat.BenchmarkEncodeCorpus
+         0     0% 99.67%    19.49MB  3.01%  padat.Compress
+         0     0% 99.67%   610.18MB 94.29%  padat.CompressWithStats.func1
+         0     0% 99.67%    26.39MB  4.08%  padat.appendInt (inline)

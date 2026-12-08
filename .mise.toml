@@ -1,0 +1,27 @@
+[tools]
+go = "1.25.5"
+
+[tasks.build]
+run = "mkdir -p bin && go build -buildvcs=false -trimpath -o bin/padat ./cmd/padat"
+
+[tasks.test]
+run = "go test ./..."
+
+[tasks.race]
+run = "go test -race ./..."
+
+[tasks.lint]
+run = 'test -z "$(gofmt -l $(find . -name "*.go" -type f))" && go vet ./...'
+
+[tasks.fuzz]
+run = "go test -run '^$' -fuzz '^FuzzContainer$' -fuzztime 15s && go test -run '^$' -fuzz '^FuzzProgram$' -fuzztime 15s && go test -run '^$' -fuzz '^FuzzDictionaryBlock$' -fuzztime 15s && go test -run '^$' -fuzz '^FuzzTransforms$' -fuzztime 15s && go test -run '^$' -fuzz '^FuzzPackedDictionary$' -fuzzminimizetime=0 -fuzztime 15s && go test -run '^$' -fuzz '^FuzzWordEntropy$' -fuzzminimizetime=0 -fuzztime 15s"
+
+[tasks.profile]
+run = "mkdir -p profiles && go test -run '^$' -bench '^Benchmark(Encode|Decode)(Mixed|Corpus|Archive)$' -benchtime 2s -cpuprofile profiles/cpu.pprof -memprofile profiles/heap.pprof -o profiles/padat.test"
+
+[tasks.datasets]
+run = "go run -buildvcs=false ./cmd/padat-datasets --out datasets"
+
+[tasks.benchmark]
+depends = ["build"]
+run = "bin/padat benchmark datasets/synthetic --out results/local"
