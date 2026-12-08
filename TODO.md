@@ -25,3 +25,11 @@ See the [benchmark index](BENCHMARKS.md) for current measurements and [Research]
 - [x] Check word rANS, offset reads, packed lane consumption, and frame buffer reuse.
 - [x] Sweep Zstandard levels and add comparisons using both encode and decode RSS.
 - [x] Record isolated final measurements, held-out results, and compatibility checks.
+
+## Resource-constrained optimization
+
+- [x] Freeze the published balanced revision and isolate encoder and decoder profiles.
+- [x] Compare insertion and parsing strategies, decoder fast paths, and entropy buffer reuse.
+- [x] Measure constrained Zstandard, a separate pure-Go Zstandard reference, and other codecs.
+- [x] Verify exact output, bounded long-stream memory, and worker scaling on independent input.
+- [ ] Reach the Silesia density and throughput targets in one balanced configuration.

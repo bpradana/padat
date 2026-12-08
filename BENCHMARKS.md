@@ -6,26 +6,21 @@ Use the current results below for balanced-mode comparisons. The historical tabl
 
 | Silesia, one worker | Stored | Encode MiB/s | Decode MiB/s | Peak encode RSS | Peak decode RSS |
 |---|---:|---:|---:|---:|---:|
-| Frozen baseline, paired rerun | 29.88% | 32.40 | 174.09 | 18.9 MiB | 9.6 MiB |
-| Padat balanced | **29.61%** | **32.85** | **220.11** | **22.0 MiB** | **9.6 MiB** |
-| Zstandard 5 | 29.66% | 74.41 | 475.23 | 42.4 MiB | 9.6 MiB |
-| Zstandard 8, 1 MiB window and constrained tables | 29.52% | 47.61 | 552.65 | 24.5 MiB | 9.6 MiB |
+| Frozen control, paired rerun | 29.61% | 33.97 | 200.25 | 21.6 MiB | 10.2 MiB |
+| Padat balanced | **29.61%** | **37.14** | **225.20** | **16.9 MiB** | **10.2 MiB** |
+| Zstandard 6, constrained 1 MiB window | 29.92% | 64.72 | 577.59 | 23.5 MiB | 10.2 MiB |
+| Zstandard 8, constrained 1 MiB window | 29.52% | 51.74 | 606.65 | 24.6 MiB | 10.2 MiB |
+| klauspost Zstandard, better, 1 MiB window | 31.01% | 85.87 | 462.82 | 10.9 MiB | 10.2 MiB |
 
-The paired run used three samples for each of 12 Silesia files per setting on one pinned CPU. Padat stored 582,050 fewer bytes and decoded 26.4% faster than the paired frozen build. The run met the peak encoding RSS target. The ratio and throughput targets remain open. The constrained Zstandard setting leads on stored size and both throughput measures. Padat remains on the measured frontier when both peak RSS dimensions are included. [Current report](results/headroom/final-silesia.md) · [CSV](results/headroom/final-silesia.csv) · [JSON](results/headroom/final-silesia.json) · [Per-file and Pareto results](results/headroom/per-file.md)
+Padat stored the same 62,746,953 bytes as the paired control. It encoded 9.3% faster and decoded 12.5% faster, with about 22% lower peak encode RSS. Both peak RSS targets were met, including the stretch encode RSS target. The throughput and density targets remain open. The latest paired run used three measurements per file and codec, with one pinned CPU. [Silesia report](results/optimization/final-silesia.md) · [CSV](results/optimization/final-silesia.csv) · [JSON and individual repetitions](results/optimization/final-silesia.json)
 
-The independently sourced text and C files, the other held-out groups, and the random-workload study are reported separately. Historical comparisons used earlier builds or different settings. Keep their timing columns associated with those studies. [Held-out measurements](results/headroom/final-heldout.md) · [Random workloads](results/headroom/final-random.md) · [Earlier balanced study](BALANCED.md)
+A separate serial Zstandard comparison constrained the same process to one I/O and compression thread. With a 1 MiB window at level 8 it stored 29.57%, encoded at 50.30 MiB/s, decoded at 604.78 MiB/s, and peaked at 9.7 MiB RSS in both directions. This setting dominates Padat on aggregate Silesia in the five measured dimensions. Padat remains on the per-file frontier for `mr`, `sao`, and `x-ray`. [Serial reference run](results/optimization/serial-zstd.md) · [Per-file comparisons](results/optimization/per-file.md) · [Pareto plots](OPTIMIZATION.md#competitive-comparison)
+
+Held-out archive sizes were unchanged across the individual files in this run. The report covers Canterbury, independently sourced text and C code, real-world files, synthetic inputs, and generated floating-point, CSV, and NDJSON telemetry. Some small groups showed little timing change. [Held-out report](results/optimization/final-heldout.md) · [Earlier study](HEADROOM.md) · [Current experiments and reproduction](OPTIMIZATION.md)
 
 ## Reproduce the current study
 
-On Linux, use Go 1.25.5, Zstandard CLI 1.5.7 to match the published reference, and a CPU number available to your process. Build Padat, prepare the datasets, and rebuild the frozen encoder as described in the [headroom study](HEADROOM.md#reproduce). Then run the paired matrix with one file job and a fresh output prefix.
-
-```sh
-GOMAXPROCS=1 taskset -c 2 bin/padat benchmark datasets/silesia \
-  --matrix headroom-final --baseline /tmp/padat-headroom-frozen \
-  --jobs 1 --repeat 3 --out results/local-silesia
-```
-
-Each verified result includes original and stored bytes, wall time, CPU time, peak encode and decode RSS, and input SHA-256. Wall time includes process startup and file I/O. The report uses median wall time, mean CPU time, and maximum RSS across repetitions. Corpus throughput divides total original bytes by the sum of the per-file median times. RSS is the highest per-file peak. Decoder output is compared byte for byte and independently by SHA-256. The [headroom study](HEADROOM.md) documents the wider sweep, profiling commands, and the treatment of missing telemetry.
+The [optimization guide](OPTIMIZATION.md#reproduce) covers the frozen checkout, the optional pure-Go reference executable, input generation, and the isolated commands. Each verified result includes original and stored bytes, elapsed and CPU time, peak encode and decode RSS, and input SHA-256. Wall time includes process startup and file I/O. Each setting reports per-file median wall time, mean CPU time, and maximum RSS across repetitions. Corpus throughput uses total bytes divided by the sum of per-file median times. The per-repetition process measurements are in the JSON file.
 
 ## Reproduce the historical competition
 

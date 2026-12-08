@@ -432,29 +432,33 @@ func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history 
 		if extra.bad || distance == 0 || distance > min(MaxWindowSize, at+historySize) {
 			return nil, ErrFormat
 		}
-		src := at - distance
+		source := at - distance
 		end := at + length
-		if src < 0 {
+		if source < 0 {
 			historyMatches++
-			m := history.copyFrom(out[at:end], historySize+src)
-			at += m
-			src += m
+			offset := historySize + source
+			prev := history.newer
+			if offset < len(history.older) {
+				prev = history.older[offset:]
+			} else {
+				prev = prev[offset-len(history.older):]
+			}
+			if length <= len(prev) {
+				copyMatch(out[at:end], prev, length)
+				at = end
+			} else {
+				copied := history.copyFrom(out[at:end], offset)
+				at += copied
+				source += copied
+			}
 		}
 		remaining := end - at
-		if src >= 0 && remaining >= 4 && remaining <= 16 && remaining <= at-src {
-			from, to := out[src:src+remaining], out[at:end]
-			if remaining >= 8 {
-				binary.LittleEndian.PutUint64(to, binary.LittleEndian.Uint64(from))
-				binary.LittleEndian.PutUint64(to[remaining-8:], binary.LittleEndian.Uint64(from[remaining-8:]))
-			} else {
-				binary.LittleEndian.PutUint32(to, binary.LittleEndian.Uint32(from))
-				binary.LittleEndian.PutUint32(to[remaining-4:], binary.LittleEndian.Uint32(from[remaining-4:]))
-			}
+		if remaining != 0 && remaining <= distance {
+			copyMatch(out[at:end], out[source:at], remaining)
 			at = end
 		} else {
 			for at < end {
-				written := copy(out[at:end], out[src:at])
-				at += written
+				at += copy(out[at:end], out[source:at])
 			}
 		}
 		matches++
@@ -466,6 +470,20 @@ func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history 
 	stats.HistoryMatches += historyMatches
 	stats.RepeatDistances += repeatDistances
 	return out, nil
+}
+
+// Both slices have been checked to contain n bytes and do not overlap.
+func copyMatch(dst, src []byte, n int) {
+	switch {
+	case n >= 8 && n <= 16:
+		binary.LittleEndian.PutUint64(dst, binary.LittleEndian.Uint64(src))
+		binary.LittleEndian.PutUint64(dst[n-8:], binary.LittleEndian.Uint64(src[n-8:]))
+	case n >= 4 && n < 8:
+		binary.LittleEndian.PutUint32(dst, binary.LittleEndian.Uint32(src))
+		binary.LittleEndian.PutUint32(dst[n-4:], binary.LittleEndian.Uint32(src[n-4:]))
+	default:
+		copy(dst, src[:n])
+	}
 }
 
 func blockSizeOnDisk(n int, b compressedBlock) int {
@@ -533,10 +551,11 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 			best = b
 		}
 	}
+	predicted := false
 	predict := func(choice planeChoice) {
-		var payload []byte
-		payload, w.planes = encodePlanesInto(raw, choice, c, w.planes, &w.streams.ansScratch)
-		choose(compressedBlock{kind: predictorTag, data: payload, logical: len(payload)})
+		w.planePayload, w.planes = encodePlanesInto(w.planePayload, raw, choice, c, w.planes, &w.streams.ansScratch)
+		predicted = true
+		choose(compressedBlock{kind: predictorTag, data: w.planePayload, logical: len(w.planePayload)})
 	}
 	if c.Strategy == Prediction {
 		if len(raw) >= 8 {
@@ -623,7 +642,7 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 			try(alternative, 1)
 		}
 	}
-	if adaptive && c.Mode != "fast" && !c.NoPredictor && len(raw) >= 4096 && c.Entropy != EntropyNone &&
+	if !predicted && adaptive && c.Mode != "fast" && !c.NoPredictor && len(raw) >= 4096 && c.Entropy != EntropyNone &&
 		len(best.data) > len(raw)/12 && !searchStopped(ctx, deadline) {
 		if plane.width == 0 {
 			plane = promisingPlanes(raw)
@@ -665,17 +684,28 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 				codec, payload = huffman, encodeHuffman(src)
 			case EntropyANS:
 				m := makeModel(src)
-				codec, payload = ans, encodeANS(src, &m)
+				state, scratch := encodeANSState(src, &m, w.streams.ansScratch)
+				w.streams.ansScratch = scratch
+				payload = binary.LittleEndian.AppendUint32(m.appendTo(w.entropyPayload[kind][:0]), state)
+				payload = append(payload, scratch...)
+				w.entropyPayload[kind] = payload
+				codec = ans
 			case EntropyArithmetic:
 				m := makeModel(src)
 				codec, payload = arithmetic, encodeArithmetic(src, &m)
 			}
 			choose(compressedBlock{kind: kind, codec: codec, data: payload, logical: len(src)})
 		}
-		if traits.entropy < 7.8 && len(best.data) > len(raw)/2 {
+		worthModeling := func(estimatedBits float64) bool {
+			// The estimate is sampled. Leave a margin around the chosen frame.
+			const sampleMargin = 1.08
+			return c.Mode != "balanced" || c.FullSearch ||
+				estimatedBits*float64(len(raw)) < (8*sampleMargin)*float64(len(best.data))
+		}
+		if traits.entropy < 7.8 && len(best.data) > len(raw)/2 && worthModeling(traits.entropy) {
 			encode(0, raw)
 		}
-		if traits.deltaEntropy+.50 < min(traits.entropy, 7.85) {
+		if traits.deltaEntropy+.50 < min(traits.entropy, 7.85) && worthModeling(traits.deltaEntropy) {
 			encode(1, deltaProgram(raw))
 		}
 	}

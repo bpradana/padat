@@ -2,6 +2,7 @@ package padat
 
 import (
 	"context"
+	"encoding/binary"
 	"math/bits"
 )
 
@@ -59,7 +60,35 @@ func (r *rollingIndex) add(data []byte, prefix int, start uint64) rollingView {
 	// Finish the previous block's boundary windows and catch up on any
 	// generator-only blocks still within the current history window.
 	available := max(base, r.next)
-	for i := int(available - base); i+r.keyLen <= len(data); i++ {
+	i := int(available - base)
+	// The newest stamp belongs to the same epoch as the first key in
+	// almost every block. The tail and epoch boundary use the general loop.
+	end := len(data) - 7
+	if r.keyLen == 5 && i < end && (available+1)>>32 == (base+uint64(end))>>32 {
+		epoch := (available + 1) >> 32
+		if epoch != r.epoch {
+			clear(r.head)
+			r.epoch = epoch
+		}
+		head, links, mask, window := r.head, r.links, r.mask, r.window
+		for ; i < end; i++ {
+			keyBytes := binary.LittleEndian.Uint64(data[i:])
+			hash := uint32(keyBytes)*0x9e3779b1 + uint32(byte(keyBytes>>32))*0x85ebca77
+			key := hash >> shift
+			pos := base + uint64(i)
+			stamp := uint32(pos + 1)
+			prev := head[key]
+			head[key] = stamp
+			dist := stamp - prev
+			entry := hash << rollingDistanceBits
+			if prev != 0 && dist <= window {
+				entry |= dist
+			}
+			links[pos&mask] = entry
+		}
+		r.next = base + uint64(i)
+	}
+	for ; i+r.keyLen <= len(data); i++ {
 		pos := base + uint64(i)
 		// The 32-bit table holds positions within the current epoch.
 		// Resetting at wrap discards only matches across that boundary.

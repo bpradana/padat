@@ -54,13 +54,13 @@ func promisingPlanes(data []byte) planeChoice {
 }
 
 func encodePlanes(data []byte, choice planeChoice, c Config, scratch []byte) ([]byte, []byte) {
-	return encodePlanesInto(data, choice, c, scratch, nil)
+	return encodePlanesInto(nil, data, choice, c, scratch, nil)
 }
 
-func encodePlanesInto(data []byte, choice planeChoice, c Config, scratch []byte, entropy *[]byte) ([]byte, []byte) {
+func encodePlanesInto(dst, data []byte, choice planeChoice, c Config, scratch []byte, entropy *[]byte) ([]byte, []byte) {
 	width := choice.width
 	scratch = resize(scratch, (len(data)+width-1)/width)
-	dst := []byte{byte(width), choice.deltas}
+	dst = append(dst[:0], byte(width), choice.deltas)
 	for lane := range width {
 		next, prior := 0, byte(0)
 		encodeDelta := choice.deltas&(1<<lane) != 0

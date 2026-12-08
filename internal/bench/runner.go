@@ -104,10 +104,13 @@ func checkpoint(path string, r row) error {
 	return os.Rename(f.Name(), path)
 }
 
-func measureFile(ctx context.Context, file inputFile, list []codec, scratch, journal string, jobs, reps int, digests map[string]string) ([]row, error) {
+func measureFile(ctx context.Context, file inputFile, list []codec, scratch, journal string, jobs, reps int, digests map[string]string, order int) ([]row, error) {
 	results := make([]row, 0, len(list))
 	fmt.Fprintf(os.Stderr, "Benchmarking %s (%d bytes)\n", file.name, file.size)
-	for _, c := range list {
+	// Rotate starts across the sorted file order to avoid systematically
+	// giving a codec the coldest or warmest placement.
+	for offset := range list {
+		c := list[(offset+order)%len(list)]
 		if err := ctx.Err(); err != nil {
 			return nil, err
 		}
@@ -208,6 +211,7 @@ func Run(ctx context.Context, root, prefix, profile, baseline string, reps, jobs
 	cctx, cancel := context.WithCancel(ctx)
 	defer cancel()
 	order := make([]int, len(inputs))
+	rank := make([]int, len(inputs))
 	for i := range order {
 		order[i] = i
 	}
@@ -221,7 +225,8 @@ func Run(ctx context.Context, root, prefix, profile, baseline string, reps, jobs
 		return 0
 	})
 	pending := make(chan int, len(order))
-	for _, i := range order {
+	for position, i := range order {
+		rank[i] = position
 		pending <- i
 	}
 	close(pending)
@@ -240,7 +245,7 @@ func Run(ctx context.Context, root, prefix, profile, baseline string, reps, jobs
 				if cctx.Err() != nil {
 					return
 				}
-				rows, err := measureFile(cctx, inputs[index], available, temp, journal, jobs, reps, digests)
+				rows, err := measureFile(cctx, inputs[index], available, temp, journal, jobs, reps, digests, rank[index])
 				if err != nil {
 					select {
 					case failures <- err:

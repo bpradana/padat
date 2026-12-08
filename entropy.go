@@ -193,14 +193,14 @@ func decodeANS(data []byte, size int) ([]byte, error) {
 	return out, err
 }
 
-// An entry holds the symbol, its slot within the interval, and frequency
-// minus one. One indexed load supplies the entire state transition.
+// One indexed load supplies the symbol, interval slot, and frequency.
+// Single-symbol models have their own path, so every frequency fits 12 bits.
 func (m *model) transitions() (table [scale]uint32) {
 	for symbol, f := range m.freq {
 		if f == 0 {
 			continue
 		}
-		base := (f-1)<<20 | uint32(symbol)
+		base := f<<20 | uint32(symbol)
 		for d := uint32(0); d < f; d++ {
 			table[m.start[symbol]+d] = base | d<<8
 		}
@@ -235,7 +235,7 @@ func decodeANSInto(data []byte, size int, reuse []byte) ([]byte, int, error) {
 	for i := range out {
 		entry := table[state&(scale-1)]
 		out[i] = byte(entry)
-		state = (entry>>20+1)*(state>>scaleBits) + (entry>>8)&(scale-1)
+		state = (entry>>20)*(state>>scaleBits) + (entry>>8)&(scale-1)
 		for state < ansLower {
 			if len(in) == 0 {
 				return nil, 0, ErrFormat

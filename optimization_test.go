@@ -267,3 +267,43 @@ func TestAdaptiveRollingHash(t *testing.T) {
 		t.Fatal("adaptive rolling hash changed with worker count")
 	}
 }
+
+func TestRollingIndexAcrossPositionEpoch(t *testing.T) {
+	pattern := []byte("the quick brown fox jumps again")
+	data := bytes.Repeat(pattern, 7)
+	for _, start := range []uint64{0, 1<<32 - 64, 1 << 32} {
+		index := newRollingIndex(4096, 4096, 1, 17, 5)
+		view := index.add(data, 0, start)
+		at := len(pattern) * 4
+		best, _ := view.lookup(data, at, parseOptions{window: 4096, depth: 8, maxLength: len(data)})
+		if best.distance != len(pattern) || best.length != len(data)-at {
+			t.Fatalf("at stream position %d, got %+v", start, best)
+		}
+	}
+}
+
+func TestShortCopiesAcrossHistoryBoundaries(t *testing.T) {
+	history := historyView{older: []byte{1, 2, 3, 4, 5}, newer: []byte{6, 7, 8, 9, 10, 11}}
+	prefix := append(bytes.Clone(history.older), history.newer...)
+	for _, match := range []struct{ distance, length int }{
+		{11, 4}, // entirely in the older slice
+		{6, 5},  // entirely in the newer slice
+		{8, 6},  // crosses the history wrap
+		{5, 17}, // crosses into overlapping output
+		{10, 3}, // minimum packed match length
+	} {
+		all := bytes.Clone(prefix)
+		for range match.length {
+			all = append(all, all[len(all)-match.distance])
+		}
+		var buffers lzBuffers
+		payload := buffers.encode(nil, all, len(prefix), []lzMatch{
+			{at: len(prefix), length: match.length, distance: match.distance},
+		}, Config{PackedCommands: true, Entropy: EntropyNone})
+		var decoder decodeWorkspace
+		got, err := decoder.decodeLZ(t.Context(), payload, history, match.length, &Stats{}, true)
+		if err != nil || !bytes.Equal(got, all[len(prefix):]) {
+			t.Fatalf("distance %d length %d: %x, %v", match.distance, match.length, got, err)
+		}
+	}
+}

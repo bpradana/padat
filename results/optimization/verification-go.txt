@@ -1,0 +1,64 @@
+go version go1.25.5 linux/amd64
+ok  	padat	1.441s
+ok  	padat/cmd/padat	0.009s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.004s
+ok  	padat	12.071s
+ok  	padat/cmd/padat	1.037s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	1.020s
+
+FuzzContainer
+fuzz: elapsed: 0s, gathering baseline coverage: 0/361 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 361/361 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 29843 (9947/sec), new interesting: 11 (total: 372)
+fuzz: elapsed: 6s, execs: 73819 (14656/sec), new interesting: 18 (total: 379)
+fuzz: elapsed: 6s, execs: 73819 (0/sec), new interesting: 18 (total: 379)
+PASS
+ok  	padat	6.181s
+
+FuzzProgram
+fuzz: elapsed: 0s, gathering baseline coverage: 0/152 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 152/152 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 103012 (34332/sec), new interesting: 5 (total: 157)
+fuzz: elapsed: 6s, execs: 219768 (38910/sec), new interesting: 7 (total: 159)
+fuzz: elapsed: 6s, execs: 219768 (0/sec), new interesting: 7 (total: 159)
+PASS
+ok  	padat	6.048s
+
+FuzzDictionaryBlock
+fuzz: elapsed: 0s, gathering baseline coverage: 0/157 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 157/157 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 94686 (31533/sec), new interesting: 2 (total: 159)
+fuzz: elapsed: 6s, execs: 207177 (37521/sec), new interesting: 3 (total: 160)
+fuzz: elapsed: 6s, execs: 207177 (0/sec), new interesting: 3 (total: 160)
+PASS
+ok  	padat	6.066s
+
+FuzzTransforms
+fuzz: elapsed: 0s, gathering baseline coverage: 0/183 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 183/183 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 112003 (37323/sec), new interesting: 4 (total: 187)
+fuzz: elapsed: 6s, execs: 223672 (37225/sec), new interesting: 6 (total: 189)
+fuzz: elapsed: 6s, execs: 223672 (0/sec), new interesting: 6 (total: 189)
+PASS
+ok  	padat	6.091s
+
+FuzzPackedDictionary
+fuzz: elapsed: 0s, gathering baseline coverage: 0/103 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 103/103 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 70325 (23442/sec), new interesting: 4 (total: 107)
+fuzz: elapsed: 6s, execs: 150988 (26880/sec), new interesting: 16 (total: 119)
+fuzz: elapsed: 6s, execs: 150988 (0/sec), new interesting: 16 (total: 119)
+PASS
+ok  	padat	6.133s
+
+FuzzWordEntropy
+fuzz: elapsed: 0s, gathering baseline coverage: 0/68 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 68/68 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 89064 (29681/sec), new interesting: 2 (total: 70)
+fuzz: elapsed: 6s, execs: 179966 (30261/sec), new interesting: 2 (total: 70)
+fuzz: elapsed: 6s, execs: 179966 (0/sec), new interesting: 2 (total: 70)
+PASS
+ok  	padat	6.123s
+?   	padat-benchmark-reference	[no test files]

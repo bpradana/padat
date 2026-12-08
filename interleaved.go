@@ -54,7 +54,7 @@ func encodeANSFour(data []byte, m *model, tail []byte, words bool) ([4]uint32, [
 }
 
 func ansAdvance(state, entry uint32) uint32 {
-	return (entry>>20+1)*(state>>scaleBits) + (entry>>8)&(scale-1)
+	return (entry>>20)*(state>>scaleBits) + (entry>>8)&(scale-1)
 }
 
 func renormalizeANS(state uint32, in []byte) (uint32, []byte) {

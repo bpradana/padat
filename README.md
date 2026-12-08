@@ -1,6 +1,6 @@
 # Padat
 
-Padat is a streaming, lossless compressor written in Go. Its adaptive encoder chooses among dictionary matches, numerical predictors, block sorting, exact generators, and raw storage. Its codec uses the Go standard library and in-tree implementations.
+Padat is a memory-efficient, adaptive lossless compression codec written in pure Go. It combines dictionary matching, numerical prediction, reversible transforms, generative representations, and entropy coding to explore trade-offs between compression density, throughput, and memory consumption.
 
 Padat produces `.pdt` files using the PADT v1 format. The reader accepts PADT v1 members, including those using only the original lane encodings. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
 
@@ -37,7 +37,7 @@ The module path is currently `padat`. Inside this checkout, import `"padat"`. A 
 
 ## Measured performance
 
-The latest paired Silesia benchmark used one encoder worker and three repetitions per file and setting. Padat balanced stored **29.61%** of the input, encoded at **32.85 MiB/s**, and decoded at **220.11 MiB/s**. Peak encoding and decoding RSS were **22.0 MiB** and **9.6 MiB**. The memory-constrained Zstandard settings remain faster at a similar ratio. [Benchmark methodology and results](BENCHMARKS.md)
+The latest paired Silesia benchmark used one encoder worker and three repetitions per file and setting. Padat balanced stored **29.61%** of the input, encoded at **37.14 MiB/s**, and decoded at **225.20 MiB/s**. Peak encoding and decoding RSS were **16.9 MiB** and **10.2 MiB**. The resource comparison includes constrained Zstandard and the pure-Go klauspost implementation. [Benchmark methodology and results](BENCHMARKS.md)
 
 ## Documentation
 
@@ -47,5 +47,5 @@ The latest paired Silesia benchmark used one encoder worker and three repetition
 | Commands and integration | [CLI](CLI.md) and [Go API](API.md) |
 | System design and encoder choices | [Architecture](ARCHITECTURE.md) and [Algorithm](ALGORITHM.md) |
 | Wire protocol and resource limits | [Format](FORMAT.md) and [Security](SECURITY.md) |
-| Evidence and research history | [Benchmarks](BENCHMARKS.md), [Experiments](EXPERIMENTS.md), and [Research](RESEARCH.md) |
+| Evidence and research history | [Benchmarks](BENCHMARKS.md), [Optimization](OPTIMIZATION.md), [Experiments](EXPERIMENTS.md), and [Research](RESEARCH.md) |
 | License | [MIT](LICENSE) |

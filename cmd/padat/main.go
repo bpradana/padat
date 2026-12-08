@@ -118,7 +118,7 @@ func run(ctx context.Context, args []string) error {
 	switch command {
 	case "benchmark":
 		prefix := fs.String("out", "benchmark", "output path prefix for JSON, CSV and Markdown")
-		profile := fs.String("matrix", "full", "full, competition, search, entropy, hybrid, dictionary, research, balanced, frontier, reference-sweep, balanced-tuning, balanced-layout, balanced-variants, balanced-numerical, headroom-zstd, headroom-tuning, headroom-codec, headroom-index, headroom-combined, headroom-segments, headroom-random or headroom-final")
+		profile := fs.String("matrix", "full", "full, competition, search, entropy, hybrid, dictionary, research, balanced, resource, resource-serial, window-study, frontier, reference-sweep, balanced-tuning, balanced-layout, balanced-variants, balanced-numerical, headroom-zstd, headroom-tuning, headroom-codec, headroom-index, headroom-combined, headroom-segments, headroom-random or headroom-final")
 		baseline := fs.String("baseline", "", "compare an existing Padat executable in balanced mode")
 		repeat := fs.Int("repeat", 1, "measurement repetitions")
 		jobs := fs.Int("jobs", 1, "number of independent benchmark file jobs")

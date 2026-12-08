@@ -28,7 +28,8 @@ type matchWorkspace struct {
 	transform                transformWorkspace
 	streams                  lzBuffers
 	lzPayload                [2][]byte
-	planes                   []byte
+	planes, planePayload     []byte
+	entropyPayload           [2][]byte
 	next                     int
 	rolling                  rollingView
 }

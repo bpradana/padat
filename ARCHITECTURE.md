@@ -41,7 +41,7 @@ flowchart TD
 
 ## Buffer ownership and parallelism
 
-The reader retains a rolling tail and attaches an immutable copy of the relevant prior bytes when dispatching each block. The balanced reader indexes five-byte keys once in input order and stores backward links in a bounded ring. Each block worker reads immutable links in its own range. The block slot owns the candidate and transform scratch until the writer finishes with its output. Other profiles can use block-local indexes. Workers see the same history regardless of scheduling or which representation wins for a preceding block. The writer emits blocks in input order. The search deadline is per block and checked at safe polling points.
+The reader retains a rolling tail and attaches an immutable copy of the relevant prior bytes when dispatching each block. The balanced reader indexes five-byte keys once in input order and stores backward links in a bounded ring. Each block worker reads immutable links in its own range. The block slot owns reusable dictionary, predictor, entropy, and transform scratch until the writer finishes with that slot’s output. Other profiles can use block-local indexes. Workers see the same history regardless of scheduling or which representation wins for a preceding block. The writer emits blocks in input order. The search deadline is per block and checked at safe polling points.
 
 ## Allocation and validation
 

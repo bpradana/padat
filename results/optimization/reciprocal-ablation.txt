@@ -1,0 +1,24 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	2112970381 ns/op	  15.50 MB/s	66751064 B/op	    1033 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	2042746003 ns/op	  16.04 MB/s	66751064 B/op	    1033 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	1959547777 ns/op	  16.72 MB/s	66751064 B/op	    1033 allocs/op
+PASS
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	2007583699 ns/op	  16.32 MB/s	66751064 B/op	    1033 allocs/op
+PASS

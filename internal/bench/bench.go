@@ -32,6 +32,13 @@ type row struct {
 	SearchIterations, Generations, PeakDiversity, MetadataBytes, EntropyOverheadBytes               *uint64
 	EncodeAllocations, EncodeAllocatedBytes, DecodeAllocations, DecodeAllocatedBytes                *uint64
 	SHA256                                                                                          string
+	Samples                                                                                         []trialSample `json:",omitempty"`
+}
+
+type trialSample struct {
+	EncodeWallSeconds, DecodeWallSeconds float64
+	EncodeCPUSeconds, DecodeCPUSeconds   float64
+	EncodePeakRSS, DecodePeakRSS         int64
 }
 
 type report struct {
@@ -128,7 +135,7 @@ func matrix(profile, self string) ([]codec, error) {
 			list = append(list, external("zpaq", level, nil, nil))
 		}
 	}
-	if profile == "balanced" || profile == "frontier" || profile == "headroom-final" {
+	if profile == "balanced" || profile == "frontier" || profile == "headroom-final" || profile == "resource" || profile == "resource-serial" {
 		add("padat", "balanced", "--mode", "balanced")
 	}
 	if profile == "frontier" || profile == "reference-sweep" {
@@ -152,6 +159,44 @@ func matrix(profile, self string) ([]codec, error) {
 			external("lz4", "9-64KiB", []string{"-9", "-c", "-q", "-T1", "-B4", "-BI"}, []string{"-dc", "-q"}),
 			external("brotli", "6-small-window", []string{"-q", "6", "-w", "17", "-c"}, []string{"-dc"}),
 			external("xz", "6-16MiB", []string{"-6", "-c", "-T1", "--memlimit-compress=16MiB"}, []string{"-dc", "--memlimit-decompress=16MiB"}),
+		)
+	}
+
+	if profile == "window-study" {
+		add("padat", "balanced")
+		add("padat-trial", "768KiB", "--window-size", "786432")
+		add("padat-trial", "1MiB", "--window-size", "1048576")
+		add("padat-trial", "1MiB-depth12", "--window-size", "1048576", "--match-depth", "12")
+	}
+
+	if profile == "resource-serial" {
+		for _, window := range []struct{ name, parameters string }{
+			{"512KiB", "windowLog=19,hashLog=16,chainLog=16"},
+			{"1MiB", "windowLog=20,hashLog=17,chainLog=17"},
+		} {
+			for _, level := range []string{"6", "8"} {
+				list = append(list, external("zstd", level+"-"+window.name+"-serial", []string{
+					"-" + level, "-c", "-q", "--single-thread", "--zstd=" + window.parameters,
+				}, []string{"-dc", "-q", "-M4MB"}))
+			}
+		}
+	}
+
+	if profile == "resource" {
+		for _, level := range []string{"3", "6", "8"} {
+			list = append(list, external("zstd", level+"-1MiB", []string{
+				"-" + level, "-c", "-q", "-T1", "--zstd=windowLog=20,hashLog=17,chainLog=17",
+			}, []string{"-dc", "-q", "-M4MB"}))
+		}
+		for _, level := range []string{"fastest", "default", "better"} {
+			list = append(list, codec{name: "klauspost", level: level + "-1MiB", exe: "padat-klauspost",
+				encode: []string{"-level", level, "-window", "1048576"}, decode: []string{"-d", "-window", "1048576"}})
+		}
+		list = append(list,
+			external("lz4", "3", []string{"-3", "-c", "-q", "-T1"}, []string{"-dc", "-q"}),
+			external("gzip", "6", []string{"-6", "-c", "-n"}, []string{"-dc"}),
+			external("brotli", "6-128KiB", []string{"-q", "6", "-w", "17", "-c"}, []string{"-dc"}),
+			external("xz", "2-16MiB", []string{"-2", "-c", "-T1", "--memlimit-compress=16MiB"}, []string{"-dc", "--memlimit-decompress=16MiB"}),
 		)
 	}
 
@@ -401,6 +446,11 @@ func sample(ctx context.Context, c codec, scratch, file, group, name string, siz
 		if !same || n != size || actual != hash {
 			return r, fmt.Errorf("round-trip mismatch")
 		}
+		r.Samples = append(r.Samples, trialSample{
+			EncodeWallSeconds: em.wall, DecodeWallSeconds: dm.wall,
+			EncodeCPUSeconds: em.cpu, DecodeCPUSeconds: dm.cpu,
+			EncodePeakRSS: em.rss, DecodePeakRSS: dm.rss,
+		})
 		encode = append(encode, em.wall)
 		decode = append(decode, dm.wall)
 		r.EncodeCPUSeconds += em.cpu / float64(reps)

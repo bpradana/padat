@@ -6,7 +6,7 @@ out=${2:-results}
 matrix=${3:-full}
 case "$matrix" in
   full) report=heldout ;;
-  competition|search|entropy|hybrid|dictionary|research|balanced|frontier|reference-sweep|balanced-tuning|balanced-layout|balanced-variants|balanced-numerical|headroom-zstd|headroom-tuning|headroom-codec|headroom-index|headroom-combined|headroom-segments|headroom-random|headroom-final) report=$matrix ;;
+  competition|resource|resource-serial|window-study|search|entropy|hybrid|dictionary|research|balanced|frontier|reference-sweep|balanced-tuning|balanced-layout|balanced-variants|balanced-numerical|headroom-zstd|headroom-tuning|headroom-codec|headroom-index|headroom-combined|headroom-segments|headroom-random|headroom-final) report=$matrix ;;
   *) printf 'Unknown benchmark matrix %s\n' "$matrix" >&2; exit 1 ;;
 esac
 mkdir -p "$out" bin

@@ -26,7 +26,7 @@ padat compress - < input.bin > input.pdt
 | `--seed N` | Seed used by randomized search strategies. |
 | `--stats PATH` | Write encoder telemetry as JSON to a separate file. |
 
-Use `--strategy` to isolate a representation such as `lz`, `planes`, `bwt`, or `pattern`. Use `--parser` to select `greedy`, `lazy`, or `optimal`. The command's help lists all experiment flags and entropy policies.
+Use `--strategy` to isolate a representation such as `lz`, `planes`, `bwt`, or `pattern`. Use `--parser` to select `greedy`, `lazy`, or `optimal`. Use `--full-search` to disable balanced-mode candidate screening for comparisons. The command’s help lists the remaining experiment flags and entropy policies.
 
 ## Decompression and compatibility
 
@@ -53,7 +53,7 @@ The [format specification](FORMAT.md) describes the feature flags. When writing 
 padat benchmark datasets/silesia --matrix balanced --jobs 1 --repeat 3 --out results/local
 ```
 
-This writes `results/local.md`, `results/local.csv`, and `results/local.json`. The optional `--baseline PATH` runs another Padat executable. Use `--resume` to reuse matching verified checkpoints or a fresh output prefix to collect new timings. See [Benchmarks](BENCHMARKS.md) for external codec prerequisites and the measurement method.
+This writes `results/local.md`, `results/local.csv`, and `results/local.json`. The optional `--baseline PATH` runs another Padat executable. Use `--resume` to reuse matching verified checkpoints or a fresh output prefix to collect new timings. The `resource` matrix uses constrained Zstandard references and the benchmark-only `padat-klauspost` executable when available. See [Benchmarks](BENCHMARKS.md) for external codec prerequisites and the measurement method.
 
 ## Exit status and errors
 
