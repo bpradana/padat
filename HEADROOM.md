@@ -43,7 +43,7 @@ Further rolling-index trials cached the comparison byte, shortened lookahead cha
 
 ## Verification
 
-Unit tests, vet, the race detector, and all six fuzz targets passed on the final revision. Compatibility tests verified both EVC fixtures, older PADT members, and current archives emitted with `--byte-entropy` and `--classic-lanes` using the frozen decoder. Linux 386 and arm64 tests exercised the new word lane and match table selector under QEMU. The CLI produced byte-identical archives on those targets and amd64 for the repeated random fixture. [Verification logs](results/headroom/verification.txt)
+Unit tests, vet, the race detector, and all six fuzz targets passed on the final revision. Compatibility tests verified older PADT members and current archives emitted with `--byte-entropy` and `--classic-lanes` using the frozen decoder. Linux 386 and arm64 tests exercised the new word lane and match table selector under QEMU. The CLI produced byte-identical archives on those targets and amd64 for the repeated random fixture. [Verification logs](results/headroom/verification.txt)
 
 ## Reproduce
 

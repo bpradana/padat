@@ -11,29 +11,6 @@ import (
 	"time"
 )
 
-func TestLegacyEVCFixture(t *testing.T) {
-	frame, err := os.ReadFile("testdata/legacy-sequence.evc")
-	if err != nil {
-		t.Fatal(err)
-	}
-	var out bytes.Buffer
-	if err := Decompress(t.Context(), &out, bytes.NewReader(frame), DecodeOptions{}); err != nil {
-		t.Fatal(err)
-	}
-	if out.Len() != 393216 {
-		t.Fatal(out.Len())
-	}
-	for i, b := range out.Bytes() {
-		if b != byte(i*13+917) {
-			t.Fatalf("wrong legacy byte at %d", i)
-		}
-	}
-	stats, err := Inspect(t.Context(), bytes.NewReader(frame), DecodeOptions{})
-	if err != nil || stats.Format != "EVC" || stats.Version != 1 || stats.StoredBytes != uint64(len(frame)) {
-		t.Fatalf("%+v %v", stats, err)
-	}
-}
-
 func TestDictionaryHistoryAndModes(t *testing.T) {
 	rng := rand.New(rand.NewPCG(65, 7))
 	b := make([]byte, 4096)
@@ -230,18 +207,6 @@ func BenchmarkDecodeCorpus(b *testing.B) {
 		if err := Decompress(b.Context(), io.Discard, bytes.NewReader(archive.Bytes()), DecodeOptions{}); err != nil {
 			b.Fatal(err)
 		}
-	}
-}
-
-func TestLegacyEntropyFixture(t *testing.T) {
-	frame, err := os.ReadFile("testdata/legacy-mixed.evc")
-	if err != nil {
-		t.Fatal(err)
-	}
-	stats, err := Inspect(t.Context(), bytes.NewReader(frame), DecodeOptions{})
-	if err != nil || stats.Format != "EVC" || stats.ProgramBlocks == 0 || stats.EntropyBlocks == 0 ||
-		stats.SHA256 != "9acbbf1059fc5ca50daf20e8484aaac8b2f4b29fada1d01e0820f8adcac5f2d6" {
-		t.Fatalf("legacy mixed verification: %+v %v", stats, err)
 	}
 }
 

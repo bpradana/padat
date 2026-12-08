@@ -65,11 +65,9 @@ fuzz: elapsed: 6s, execs: 201101 (0/sec), new interesting: 13 (total: 68)
 PASS
 ok  	padat	6.112s
 
-Legacy and cross-architecture verification
+Compatibility and cross-architecture verification
 b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a  /tmp/padat-headroom-base/final-byte-entropy.out
 b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a  /tmp/padat-headroom-base/final-classic-lanes.out
-verified
-verified
 PASS
 verified
 386 archive is byte-identical

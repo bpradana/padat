@@ -2,8 +2,6 @@
 
 See the [benchmark index](BENCHMARKS.md) for current measurements and [Research](RESEARCH.md) for open questions.
 
-- [x] Freeze EVC v1 source and capture a repeated pre-change baseline.
-- [x] Rename public surfaces to Padat and verify legacy archives.
 - [x] Build adaptive dictionary matching, history, parsing, and entropy lanes.
 - [x] Compare block sorting, prediction, generative programs, and contextual rANS.
 - [x] Profile LZ and reduce pattern and lane allocation costs.

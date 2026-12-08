@@ -15,7 +15,6 @@ import (
 )
 
 var header = [6]byte{'P', 'A', 'D', 'T', 1, 0}
-var legacyHeader = [6]byte{'E', 'V', 'C', 0, 1, 0}
 var crcTable = crc32.MakeTable(crc32.Castagnoli)
 
 // EncodeStats counts search work without persisting encoder-dependent telemetry.
@@ -301,7 +300,7 @@ func writeBlock(ctx context.Context, w io.Writer, source []byte, b compressedBlo
 	return write(ctx, w, b.data)
 }
 
-// Decompress verifies one complete Padat or legacy EVC member while streaming its blocks to w.
+// Decompress verifies one complete PADT member while streaming its blocks to w.
 // A final checksum or trailing-data failure can occur after writes to w.
 func Decompress(ctx context.Context, w io.Writer, r io.Reader, options DecodeOptions) error {
 	_, err := readContainer(ctx, w, r, options, false)
@@ -338,18 +337,14 @@ func readContainer(ctx context.Context, w io.Writer, r io.Reader, options Decode
 	if err := full(prefix[:]); err != nil {
 		return stats, err
 	}
-	legacy := prefix == legacyHeader
 	flags := prefix[5]
 	prefix[5] = 0
-	if !legacy && (prefix != header || flags&^byte(7) != 0) {
+	if prefix != header || flags&^byte(7) != 0 {
 		return stats, fmt.Errorf("%w: unsupported magic, version or flags", ErrFormat)
 	}
 	stats.Format, stats.Version = "PADT", prefix[4]
-	if legacy {
-		stats.Format = "EVC"
-	}
 	var history decodedHistory
-	if !legacy && flags&1 != 0 {
+	if flags&1 != 0 {
 		history.data = make([]byte, MaxWindowSize)
 	}
 	stats.MetadataBytes = uint64(len(header))
@@ -358,7 +353,7 @@ func readContainer(ctx context.Context, w io.Writer, r io.Reader, options Decode
 		stats.Codecs = make(map[string]uint64)
 	}
 	digest := sha256.New()
-	decoder := decodeWorkspace{interleaved: !legacy && flags&2 != 0, wordEntropy: !legacy && flags&4 != 0}
+	decoder := decodeWorkspace{interleaved: flags&2 != 0, wordEntropy: flags&4 != 0}
 	for {
 		u, nBytes, err := readInt()
 		if err != nil {
@@ -376,10 +371,10 @@ func readContainer(ctx context.Context, w io.Writer, r io.Reader, options Decode
 		if err := full(tag[:]); err != nil {
 			return stats, err
 		}
-		packedDictionary := !legacy && flags&2 != 0 && tag[0] == lzPackedTag
-		dictionaryBlock := !legacy && tag[0] == lzTag || packedDictionary
-		transformBlock := !legacy && tag[0] == transformTag
-		predictiveBlock := !legacy && tag[0] == predictorTag
+		packedDictionary := flags&2 != 0 && tag[0] == lzPackedTag
+		dictionaryBlock := tag[0] == lzTag || packedDictionary
+		transformBlock := tag[0] == transformTag
+		predictiveBlock := tag[0] == predictorTag
 		if tag[0] > 7 && !dictionaryBlock && !transformBlock && !predictiveBlock {
 			return stats, ErrFormat
 		}

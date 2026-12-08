@@ -2,7 +2,7 @@
 
 Padat is a streaming, lossless compressor written in Go. Its adaptive encoder chooses among dictionary matches, numerical predictors, block sorting, exact generators, and raw storage. Its codec uses the Go standard library and in-tree implementations.
 
-Padat produces `.pdt` files using the PADT v1 format. The current reader also supports earlier PADT v1 members and legacy EVC v1 files. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
+Padat produces `.pdt` files using the PADT v1 format. The reader accepts PADT v1 members, including those using only the original lane encodings. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
 
 ## Quick start
 
@@ -23,7 +23,7 @@ Use `-` to read from standard input. Compression and decompression write to stan
 | Command | Purpose |
 |---|---|
 | `compress` | Encode a file or stream with a selected search profile |
-| `decompress` | Restore a PADT or compatible EVC member |
+| `decompress` | Restore a PADT member |
 | `verify` | Check the member and both integrity layers without saving restored bytes |
 | `inspect` | Verify the archive and report its frames, codecs, and byte accounting as JSON |
 | `analyze` | Report input byte frequencies and adjacent-byte repetition as JSON |

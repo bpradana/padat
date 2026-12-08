@@ -45,7 +45,7 @@ The decoder accepts one member and rejects trailing bytes. `--max-output` limits
 | PADT v1 with feature bits 0 and 1 | `--byte-entropy` |
 | PADT v1 with feature bit 0 only | `--classic-lanes` |
 
-Padat reads EVC v1 and writes PADT v1. The [format specification](FORMAT.md) describes the feature flags. When writing to standard output, check the exit status before treating the received bytes as a complete verified file. A shell pipeline can use `set -o pipefail` where supported.
+The [format specification](FORMAT.md) describes the feature flags. When writing to standard output, check the exit status before treating the received bytes as a complete verified file. A shell pipeline can use `set -o pipefail` where supported.
 
 ## Benchmarks
 

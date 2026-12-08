@@ -18,7 +18,7 @@ Matches reference up to 1 MiB of preceding output, including output from previou
 
 - **Block sorting** sorts cyclic rotations by prefix doubling and stable counting passes over equivalence classes. The last column of the sorted rotation matrix is encoded by move-to-front ranks. Zero ranks use a separate run-length lane. The decoder inverts the rotation order using symbol counts and occurrence links. This path is often slower than LZ and competes by actual size in high and extreme modes.
 - **Byte-plane prediction** deinterleaves widths of two, four, or eight bytes. Each lane can store the original bytes or first differences modulo 256. Sampled per-lane entropy picks a candidate width and predictor mask. Each lane has its own entropy model. This can reduce the effect of alternating high and low halves in numeric data.
-- **Generative programs** retain deterministic repeat, arithmetic, stride, tile, bitpack, and sparse patch operations from the earlier format. The old graph search and evolutionary population are explicit experimental strategies. Exact whole-block generators remain candidates in the new adaptive encoder.
+- **Generative programs** use deterministic repeat, arithmetic, stride, tile, bitpack, and sparse patch operations. The old graph search and evolutionary population are explicit experimental strategies. Exact whole-block generators remain candidates in the new adaptive encoder.
 
 Balanced mode can accept raw storage early for near-uniform blocks with weak sampled matching. It can also accept a validated numerical representation early when two sampled dictionary parses make a full search unlikely to improve the stored size.
 

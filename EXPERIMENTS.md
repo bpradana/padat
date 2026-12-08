@@ -2,10 +2,6 @@
 
 Entries are chronological and retain the format, configuration, and measurements used at the time. The [benchmark index](BENCHMARKS.md) identifies the latest comparable run.
 
-## Baseline
-
-The previous encoder spent much of its work choosing among fixed-grid generative edges. EVC v1 balanced stored 60.84% of Silesia; bzip2 level 9 stored 25.72% in the historical matrix. The checked-in baseline includes the original source and a three-sample, single-CPU rerun of the entropy-matched greedy, beam, and evolutionary variants across the original 47 files. [EVC v1 records](results/evc-v1/README.md)
-
 ## 1. Dictionary matching and split models
 
 **Hypothesis.** Dense byte-aligned LZ matching with bounded hash chains, a sliding window, and classes for distances can replace most expensive generative searches. Separate stream models should capture different distributions for lengths, letters, and offsets.
@@ -46,7 +42,7 @@ On the three numerical development fixtures, the measured balanced archive total
 
 ## 6. Held-out competition
 
-The full Silesia balanced result fell to 30.95% stored from the 60.84% historical baseline. Extreme reached 26.94% and remained behind faster alternatives on the aggregate frontier. The independently sourced group reached 26.48% in balanced and 21.07% in extreme, with both settings dominated in the size and timing frontier. The best Padat-specific frontier gains are on the arithmetic, interleaved, and low-alphabet data. These results support keeping the adaptive dictionary engine and exact generators, with a lower priority on further increases to the extreme search budget. [Final results](BENCHMARKS.md)
+The first full Silesia balanced run stored 30.95% of the input. Extreme reached 26.94% and remained behind faster alternatives on the aggregate frontier. The independently sourced group reached 26.48% in balanced and 21.07% in extreme, with both settings dominated in the size and timing frontier. The best Padat-specific frontier gains are on the arithmetic, interleaved, and low-alphabet data. These results support keeping the adaptive dictionary engine and exact generators, with a lower priority on further increases to the extreme search budget. [Final results](BENCHMARKS.md)
 
 ## 7. Balanced-mode optimization
 

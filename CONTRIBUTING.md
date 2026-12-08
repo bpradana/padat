@@ -17,7 +17,7 @@ With Go installed directly, use `go test ./...`, `go test -race ./...`, and `go 
 ## Work on the codec
 
 - Preserve losslessness, streaming operation, and bounded allocation. Compare original and restored bytes in round-trip checks.
-- When changing a reader or a writer, verify the applicable historical fixtures under `testdata/` and update the [format specification](FORMAT.md) for any wire change.
+- When changing a reader or a writer, run the applicable compatibility and round-trip tests and update the [format specification](FORMAT.md) for any wire change.
 - Keep the CLI and library guides aligned with the actual options and public interfaces.
 - For compression experiments, use separately named development and evaluation runs. Record the input SHA-256, configuration, tool versions, and the build used. Preserve regressions and inconclusive measurements alongside improvements.
 

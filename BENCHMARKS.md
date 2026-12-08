@@ -60,8 +60,6 @@ The measured host ran Debian 13 on Intel Xeon Platinum 8573C. Reference tool ver
 
 A successful trial compares restored bytes directly and verifies original length and SHA-256 independently. Benchmark timers include child startup and file I/O. ZPAQ source staging is outside the intervals, and its reported archive sizes include its archive framing. The report sums stored bytes and per-file median times within each group. It also lists settings on the size, encoding time, and decoding time frontier. CPU time, allocation telemetry, and peak RSS are available separately to evaluate resource trade-offs.
 
-The original benchmark and the isolated pre-change baseline use **EVC v1**. The modern benchmark uses **PADT v1**. Historical files, profiles, and the original buildable source are preserved. [Historical baseline](results/evc-v1/README.md) · [Padat experiments](EXPERIMENTS.md)
-
 ## Historical competition on the first PADT v1 build
 
 The final competition contains 816 file-and-setting measurements from 51 files, for **2,448 verified round trips**. No requested conventional baseline was missing. The files include the four independently sourced held-out inputs.
@@ -86,7 +84,7 @@ The final competition contains 816 file-and-setting measurements from 51 files, 
 | bzip2 9 | 25.72% | 9.04 | 23.96 | 23.4 MiB |
 | XZ 6 | 23.23% | 1.88 | 85.09 | 94.0 MiB |
 
-Balanced went from 128,934,409 stored bytes in EVC v1 to 65,589,050 in PADT v1, reaching the 45% and 35% Silesia milestones. Padat high nearly matched XZ 0 at 29.53%, with slower encoding, faster decoding, and higher peak encode RSS. Zstandard 9 beat balanced on size and both timings. Padat balanced used 21.4 MiB peak encode RSS versus 68.6 MiB for Zstandard 9. XZ 6 beat extreme on size and both timings. No tested Padat mode lies on the Silesia aggregate size, encode-time, and decode-time frontier.
+The first PADT v1 balanced run stored 65,589,050 bytes on Silesia. Padat high nearly matched XZ 0 at 29.53%, with slower encoding, faster decoding, and higher peak encode RSS. Zstandard 9 beat balanced on size and both timings. Padat balanced used 21.4 MiB peak encode RSS versus 68.6 MiB for Zstandard 9. XZ 6 beat extreme on size and both timings. No tested Padat mode lies on the Silesia aggregate size, encode-time, and decode-time frontier.
 
 ### Workload-specific frontier
 

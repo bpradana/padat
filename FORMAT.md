@@ -14,7 +14,7 @@ One member contains a header, zero or more block frames, and a trailer. Byte val
 | Original length | `u(total)` | Sum of restored block lengths |
 | Stream integrity | 32 bytes | SHA-256 of the original bytes in digest order |
 
-End of input immediately follows the digest. Concatenated members and trailing bytes are invalid. Empty input has no frames and occupies 40 bytes. Use `--byte-entropy` for PADT v1 readers that support feature bits 0 and 1, or `--classic-lanes` for readers that only support bit 0. The historical signature `45 56 43 00 01 00` selects EVC version 1. EVC uses the same framing and tags 0 through 7 with independent blocks. Padat encoders write native members. Feature flags describe which encodings may appear in a member. A flag can be set even if the encoder never selects the associated representation.
+End of input immediately follows the digest. Concatenated members and trailing bytes are invalid. Empty input has no frames and occupies 40 bytes. Use `--byte-entropy` for PADT v1 readers that support feature bits 0 and 1, or `--classic-lanes` for readers that only support bit 0. Feature flags describe which encodings may appear in a member. A flag can be set even if the encoder never selects the associated representation.
 
 | Frame field | Encoding |
 |---|---|
@@ -79,9 +79,9 @@ For inversion, count each byte symbol in the last column. Arrange the symbols in
 
 One byte gives width `W`, in {2, 4, 8}, and another byte is a per-lane delta bitmap. Bits at positions `W` and above are zero. Each lane uses codecs 0–3. Lane `j` has `floor((N+W−1−j)/W)` logical bytes and occupies output positions `j, j+W, …`. If bit `j` is set, sum the decoded lane bytes cumulatively modulo 256, starting at zero. Otherwise copy the values as received. These rules permit ragged final words without padding.
 
-## Inherited static models and programs
+## Static entropy coding
 
-The following definitions apply to native and historical payloads where their tags permit them.
+These definitions apply to PADT payloads whose tags select static entropy coding.
 
 ### Static entropy model
 
@@ -119,4 +119,4 @@ The physical accounting partitions the archive into member and lane framing, sto
 
 ## Interoperability checks
 
-Use `padat verify ARCHIVE` to validate a complete member. The `testdata/` directory contains legacy EVC v1 fixtures, and the Go test suite covers native word and byte lanes, malformed inputs, and deterministic archives. The current [verification log](results/headroom/verification.txt) records cross-architecture checks.
+Use `padat verify ARCHIVE` to validate a complete member. The Go test suite covers word and byte lanes, malformed inputs, and deterministic archives. The current [verification log](results/headroom/verification.txt) records cross-architecture checks.

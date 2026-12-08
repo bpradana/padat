@@ -2,7 +2,7 @@
 
 The latest measured baseline and active targets are listed in [Benchmarks](BENCHMARKS.md). Research ideas below describe open questions rather than shipping features.
 
-Padat evaluates compression algorithms by measured stored size, encoding and decoding speed, and memory use. The predecessor research is preserved as historical EVC v1 evidence. That study found a small gain for evolutionary search over deterministic greedy search and no advantage over beam search in the entropy-matched comparisons. The Padat default therefore uses LZ parsing and lets alternative representations compete when their analysis suggests a payoff. [Historical study](results/evc-v1/report.md)
+Padat evaluates compression algorithms by measured stored size, encoding and decoding speed, and memory use. The default mode uses LZ parsing and evaluates alternative representations when the input analysis indicates a likely size benefit.
 
 The checked-in log records experiments, positive and negative results, and measured trade-offs. The benchmarks retain synthetic and real-world grouping and report two independently sourced text documents plus two independently sourced C files separately. [Experiment log](EXPERIMENTS.md) · [Benchmark methodology](BENCHMARKS.md)
 
