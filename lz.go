@@ -93,11 +93,11 @@ func (r *recentOffsets) push(distance int) int {
 	return 3
 }
 
-func packSection(dst, data []byte, policy Entropy, inexpensive, contextual bool) []byte {
-	return packSectionChoice(dst, data, policy, inexpensive, contextual, false, false, nil)
+func packSection(dst, data []byte, policy Entropy, inexpensive bool) []byte {
+	return packSectionChoice(dst, data, policy, inexpensive, false, false, nil)
 }
 
-func packSectionChoice(dst, data []byte, policy Entropy, inexpensive, contextual, interleaved, wordEntropy bool, scratch *[]byte) []byte {
+func packSectionChoice(dst, data []byte, policy Entropy, inexpensive, interleaved, wordEntropy bool, scratch *[]byte) []byte {
 	codec := plain
 	payload := data
 	var tail []byte
@@ -167,9 +167,6 @@ func packSectionChoice(dst, data []byte, policy Entropy, inexpensive, contextual
 			choose(huffman, encodeHuffman(data), nil)
 		}
 	}
-	if contextual && len(data) >= 1024 && (policy == EntropyAuto || policy == EntropyANS) {
-		choose(contextANS, encodeContextANS(data), nil)
-	}
 	dst = append(dst, codec)
 	dst = appendInt(dst, len(payload)+len(tail))
 	if codec != plain {
@@ -212,7 +209,10 @@ func takePackedCommand(c *cursor, left int) (int, int) {
 	return lit, code
 }
 
-type lzBuffers struct{ commands, literals, offsets, extra, ansScratch []byte }
+type lzBuffers struct {
+	commands, literals, offsets, extra, ansScratch []byte
+	clusters                                       literalClusterEncoder
+}
 
 func (b *lzBuffers) encode(dst, data []byte, prefix int, matches []lzMatch, c Config) []byte {
 	if len(matches) == 0 {
@@ -238,26 +238,33 @@ func (b *lzBuffers) encode(dst, data []byte, prefix int, matches []lzMatch, c Co
 	literals = append(literals, data[at:]...)
 	// Offset extras are nearly uniform and can be copied directly.
 	dst = slices.Grow(dst[:0], len(cmds)+len(literals)+len(offsets)+len(extra.data)+16)
-	for i, lane := range [...][]byte{cmds, literals, offsets} {
-		dst = packSectionChoice(dst, lane, c.Entropy, c.Mode == "fast", i == 1 && c.LiteralContext, c.InterleavedEntropy, c.WordEntropy, &b.ansScratch)
+	dst = packSectionChoice(dst, cmds, c.Entropy, c.Mode == "fast", c.InterleavedEntropy, c.WordEntropy, &b.ansScratch)
+	literalStart := len(dst)
+	dst = packSectionChoice(dst, literals, c.Entropy, c.Mode == "fast", c.InterleavedEntropy, c.WordEntropy, &b.ansScratch)
+	if len(literals) >= 4096 && c.Mode != "fast" && !c.NoLiteralContexts && (c.Entropy == EntropyAuto || c.Entropy == EntropyANS) {
+		candidate := b.clusters.encode(data, prefix, len(literals), matches, c, &b.ansScratch)
+		if candidate != nil && len(candidate) < len(dst)-literalStart {
+			dst = append(dst[:literalStart], candidate...)
+		}
 	}
+	dst = packSectionChoice(dst, offsets, c.Entropy, c.Mode == "fast", c.InterleavedEntropy, c.WordEntropy, &b.ansScratch)
 	b.commands, b.literals, b.offsets, b.extra = cmds, literals, offsets, extra.finish()
 
-	return packSection(dst, b.extra, EntropyNone, true, false)
+	return packSection(dst, b.extra, EntropyNone, true)
 }
 
-func section(ctx context.Context, c *cursor, limit int, allowEntropy, allowContext bool, stats *Stats) ([]byte, bool, error) {
-	return sectionInto(ctx, c, limit, allowEntropy, allowContext, false, false, stats, nil)
+func section(ctx context.Context, c *cursor, limit int, allowEntropy bool, stats *Stats) ([]byte, bool, error) {
+	return sectionInto(ctx, c, limit, allowEntropy, false, false, stats, nil)
 }
 
-func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowContext, allowInterleaved, allowWords bool, stats *Stats, reuse *[]byte) ([]byte, bool, error) {
+func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowInterleaved, allowWords bool, stats *Stats, reuse *[]byte) ([]byte, bool, error) {
 	if err := ctx.Err(); err != nil {
 		return nil, false, err
 	}
 	start := c.pos
 	codec := c.byte()
 	stored := c.u(min(limit, len(c.data)))
-	if codec > rleLane || codec == wordANS && !allowWords || codec == contextANS && !allowContext || codec == interleavedANS && !allowInterleaved || !allowEntropy && codec != plain {
+	if codec > rleLane || codec == wordANS && !allowWords || codec == 4 || codec == interleavedANS && !allowInterleaved || !allowEntropy && codec != plain {
 		return nil, false, ErrFormat
 	}
 	if codec == plain {
@@ -275,19 +282,6 @@ func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowC
 	data := c.take(stored)
 	if c.bad || stored == 0 || size <= stored {
 		return nil, false, ErrFormat
-	}
-	if codec == contextANS {
-		out, overhead, err := decodeContextANS(data, size)
-		if err != nil {
-			return nil, false, err
-		}
-		stats.MetadataBytes += uint64(header)
-		stats.EntropyOverheadBytes += uint64(overhead)
-		stats.EntropyPayloadBytes += uint64(stored - overhead)
-		if stats.Codecs != nil {
-			stats.Codecs["context-ans"]++
-		}
-		return out, true, nil
 	}
 	var out []byte
 	var err error
@@ -335,7 +329,7 @@ func sectionInto(ctx context.Context, c *cursor, limit int, allowEntropy, allowC
 	stats.EntropyOverheadBytes += uint64(overhead)
 	stats.EntropyPayloadBytes += uint64(stored - overhead)
 	if stats.Codecs != nil {
-		stats.Codecs[[...]string{"plain", "huffman", "ans", "arithmetic", "context-ans", "interleaved-ans", "word-ans", "rle"}[codec]]++
+		stats.Codecs[[...]string{"plain", "huffman", "ans", "arithmetic", "reserved", "interleaved-ans", "word-ans", "rle"}[codec]]++
 	}
 	return out, true, nil
 }
@@ -345,6 +339,9 @@ type decodeWorkspace struct {
 	interleaved     bool
 	wordEntropy     bool
 	lanes           [8][]byte
+	literalLanes    [4][]byte
+	transformLast   []byte
+	transformLinks  []int32
 }
 
 func decodeLZ(ctx context.Context, payload, history []byte, n int, stats *Stats) ([]byte, error) {
@@ -356,8 +353,19 @@ func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history 
 	var lanes [4][]byte
 	hasEntropy := false
 	maxMatches := n / 3
+	var clusters literalClusterDecoder
+	clustered := false
 	for i, limit := range [...]int{n + 16, n, maxMatches, (maxMatches*20 + 7) / 8} {
-		data, entropy, err := sectionInto(ctx, &c, limit, i < 3, i == 1, w.interleaved, w.wordEntropy, stats, &w.lanes[i])
+		if i == 1 && c.pos < len(c.data) && c.data[c.pos] == clusteredLiterals {
+			var err error
+			clusters, err = w.readLiteralClusters(ctx, &c, n, stats)
+			if err != nil {
+				return nil, err
+			}
+			hasEntropy, clustered = true, true
+			continue
+		}
+		data, entropy, err := sectionInto(ctx, &c, limit, i < 3, w.interleaved, w.wordEntropy, stats, &w.lanes[i])
 		if err != nil {
 			return nil, err
 		}
@@ -390,11 +398,17 @@ func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history 
 			return nil, ErrFormat
 		}
 		if l != 0 {
-			if l > len(literals) {
-				return nil, ErrFormat
+			if clustered {
+				if !clusters.copy(out, at, l) {
+					return nil, ErrFormat
+				}
+			} else {
+				if l > len(literals) {
+					return nil, ErrFormat
+				}
+				copy(out[at:at+l], literals[:l])
+				literals = literals[l:]
 			}
-			copy(out[at:at+l], literals[:l])
-			literals = literals[l:]
 			at += l
 		}
 		if length == 0 {
@@ -458,7 +472,7 @@ func (w *decodeWorkspace) decodeLZ(ctx context.Context, payload []byte, history 
 		}
 		matches++
 	}
-	if at != n || !cmds.done() || len(literals) != 0 || len(offsets) != 0 || !extra.done() {
+	if at != n || !cmds.done() || len(literals) != 0 || clustered && !clusters.done() || len(offsets) != 0 || !extra.done() {
 		return nil, ErrFormat
 	}
 	stats.Matches += matches
@@ -581,7 +595,12 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 	cfg := c.matchOptions(deadline)
 	matches, visits := w.matches, w.onlineVisits
 	if !w.online {
-		matches, visits = w.parse(ctx, data, prefix, cfg)
+		first := cfg
+		if c.Parser == OptimalParser {
+			first.parser, first.maxLength = LazyParser, len(raw)
+			first.depth = min(12, first.depth)
+		}
+		matches, visits = w.parse(ctx, data, prefix, first)
 	}
 
 	try := func(matches []lzMatch, index int) {
@@ -593,13 +612,22 @@ func selectAdaptive(ctx context.Context, c Config, data []byte, prefix int, prog
 	if !searchStopped(ctx, deadline) {
 		try(matches, 0)
 	}
-	if c.Mode == "extreme" && c.Parser == OptimalParser && !searchStopped(ctx, deadline) {
-		cfg.parser = LazyParser
-		cfg.maxLength = len(data)
-		alternative, work := w.parse(ctx, data, prefix, cfg)
-		visits += work
-		if !searchStopped(ctx, deadline) {
-			try(alternative, 1)
+	if c.Parser == OptimalParser && len(matches) != 0 {
+		passes := 1
+		if c.Mode == "extreme" {
+			passes = 2
+		}
+		for pass := 1; pass <= passes && !searchStopped(ctx, deadline); pass++ {
+			prices := pricesFromLanes(&w.streams)
+			alternative, err := w.priced.parse(ctx, data, prefix, cfg.window, min(cfg.depth, 32), prices, deadline)
+			if err != nil {
+				return best, err
+			}
+			if len(alternative) == 0 || searchStopped(ctx, deadline) {
+				break
+			}
+			visits += uint64(len(raw)) // At least one state was examined at each position.
+			try(alternative, pass)
 		}
 	}
 	if !predicted && adaptive && c.Mode != "fast" && !c.NoPredictor && len(raw) >= 4096 && c.Entropy != EntropyNone &&

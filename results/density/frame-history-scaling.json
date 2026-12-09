@@ -1,0 +1,462 @@
+{
+  "InputBytes": 134217728,
+  "SHA256": "7e55b67279697eed70aeaa8384a9873e992d54d4fd64c254e8870aace6dc43bb",
+  "Rows": [
+    {
+      "Executable": "padat",
+      "Workers": 1,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5897521640000605,
+        "FirstByteSeconds": 0.0028336780000017825,
+        "CPUSeconds": 0.583132,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.34780804699994405,
+        "FirstByteSeconds": 0.0035146169999507038,
+        "CPUSeconds": 0.218235,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 1,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.6168089850000342,
+        "FirstByteSeconds": 0.0034124940000310744,
+        "CPUSeconds": 0.605769,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3187866259999055,
+        "FirstByteSeconds": 0.004553817999976673,
+        "CPUSeconds": 0.198633,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 2,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.6296562149999545,
+        "FirstByteSeconds": 0.009289403000025231,
+        "CPUSeconds": 0.648712,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3999818839999989,
+        "FirstByteSeconds": 0.004700918000025922,
+        "CPUSeconds": 0.24637399999999998,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 2,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.38771733699991273,
+        "FirstByteSeconds": 0.004796567999960644,
+        "CPUSeconds": 0.60982,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3260462700000062,
+        "FirstByteSeconds": 0.0029845970000224042,
+        "CPUSeconds": 0.204901,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 4,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.6007631339999762,
+        "FirstByteSeconds": 0.0032784359999595836,
+        "CPUSeconds": 0.6246970000000001,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.33738385399999515,
+        "FirstByteSeconds": 0.0022676720000163186,
+        "CPUSeconds": 0.21569899999999997,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 4,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.34235920899993744,
+        "FirstByteSeconds": 0.002007386999935079,
+        "CPUSeconds": 0.769257,
+        "PeakRSSBytes": 21409792
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3752669820000847,
+        "FirstByteSeconds": 0.004030557000078261,
+        "CPUSeconds": 0.24247999999999997,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 8,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.6071291430000656,
+        "FirstByteSeconds": 0.0032455130000244026,
+        "CPUSeconds": 0.6275819999999999,
+        "PeakRSSBytes": 17084416
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.31306519700001445,
+        "FirstByteSeconds": 0.004531595999992533,
+        "CPUSeconds": 0.19064599999999998,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 8,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.3916626449999967,
+        "FirstByteSeconds": 0.0025548209999897153,
+        "CPUSeconds": 0.821788,
+        "PeakRSSBytes": 26521600
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3152798950000033,
+        "FirstByteSeconds": 0.003994316999978764,
+        "CPUSeconds": 0.199907,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 1,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.6030641269999251,
+        "FirstByteSeconds": 0.003654896999933044,
+        "CPUSeconds": 0.606825,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3671240859999898,
+        "FirstByteSeconds": 0.003373399999986759,
+        "CPUSeconds": 0.247824,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 1,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5379898349999621,
+        "FirstByteSeconds": 0.004291234999982407,
+        "CPUSeconds": 0.534294,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.31817131200000404,
+        "FirstByteSeconds": 0.0035352669999610953,
+        "CPUSeconds": 0.194468,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 2,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.3853101319999723,
+        "FirstByteSeconds": 0.0038142759999573173,
+        "CPUSeconds": 0.5983679999999999,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3110213999999587,
+        "FirstByteSeconds": 0.004855207999980848,
+        "CPUSeconds": 0.19277,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 2,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5944282479999856,
+        "FirstByteSeconds": 0.002253431999974964,
+        "CPUSeconds": 0.5989329999999999,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3268745970000282,
+        "FirstByteSeconds": 0.004401118000032511,
+        "CPUSeconds": 0.205121,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 4,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.35595357900001545,
+        "FirstByteSeconds": 0.0021719320000102016,
+        "CPUSeconds": 0.916099,
+        "PeakRSSBytes": 20885504
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3759793379999792,
+        "FirstByteSeconds": 0.002133974000003036,
+        "CPUSeconds": 0.24930799999999997,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 4,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5881644129999586,
+        "FirstByteSeconds": 0.004124074999936056,
+        "CPUSeconds": 0.6235449999999999,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.31838190200005556,
+        "FirstByteSeconds": 0.0035680880000654724,
+        "CPUSeconds": 0.203928,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 8,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.3130303159999812,
+        "FirstByteSeconds": 0.002231905000030565,
+        "CPUSeconds": 0.7715489999999999,
+        "PeakRSSBytes": 27701248
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3078450270000985,
+        "FirstByteSeconds": 0.0019540760000609225,
+        "CPUSeconds": 0.19148099999999998,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 8,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5870730379999713,
+        "FirstByteSeconds": 0.004297493999956714,
+        "CPUSeconds": 0.606248,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.4084657320000815,
+        "FirstByteSeconds": 0.002315901000088161,
+        "CPUSeconds": 0.28335899999999997,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 1,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5092916139999488,
+        "FirstByteSeconds": 0.002080118999970182,
+        "CPUSeconds": 0.505398,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.3150735489999761,
+        "FirstByteSeconds": 0.0019272050000154195,
+        "CPUSeconds": 0.184624,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 1,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.7093092559999832,
+        "FirstByteSeconds": 0.0016997090000359094,
+        "CPUSeconds": 0.678602,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.39389835200006473,
+        "FirstByteSeconds": 0.0047337000000879925,
+        "CPUSeconds": 0.2675,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 2,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5951699790000475,
+        "FirstByteSeconds": 0.0022908209999741302,
+        "CPUSeconds": 0.604622,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.4198556420000159,
+        "FirstByteSeconds": 0.0021916290000945082,
+        "CPUSeconds": 0.30533899999999997,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 2,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.5205902860000151,
+        "FirstByteSeconds": 0.002098141000033138,
+        "CPUSeconds": 0.8433930000000001,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.33527139499994973,
+        "FirstByteSeconds": 0.0021654669999406906,
+        "CPUSeconds": 0.207393,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 4,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.5894369559999859,
+        "FirstByteSeconds": 0.005628150999996251,
+        "CPUSeconds": 0.6101249999999999,
+        "PeakRSSBytes": 17022976
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.30107921300009366,
+        "FirstByteSeconds": 0.003960374000030242,
+        "CPUSeconds": 0.182978,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 4,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.35897744299995793,
+        "FirstByteSeconds": 0.007564368999965154,
+        "CPUSeconds": 0.8956649999999999,
+        "PeakRSSBytes": 19968000
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.36123768899994957,
+        "FirstByteSeconds": 0.0020479470000509536,
+        "CPUSeconds": 0.228102,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 8,
+      "History": "linked",
+      "Encode": {
+        "OutputBytes": 16791003,
+        "WallSeconds": 0.7006158710000818,
+        "FirstByteSeconds": 0.002323828000044159,
+        "CPUSeconds": 0.7039549999999999,
+        "PeakRSSBytes": 17084416
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.4062172520000331,
+        "FirstByteSeconds": 0.003306876999999986,
+        "CPUSeconds": 0.27293599999999996,
+        "PeakRSSBytes": 17022976
+      }
+    },
+    {
+      "Executable": "padat",
+      "Workers": 8,
+      "History": "independent",
+      "Encode": {
+        "OutputBytes": 16809131,
+        "WallSeconds": 0.31213170599994555,
+        "FirstByteSeconds": 0.002597466999986864,
+        "CPUSeconds": 0.754401,
+        "PeakRSSBytes": 28094464
+      },
+      "Decode": {
+        "OutputBytes": 134217728,
+        "WallSeconds": 0.340524407000089,
+        "FirstByteSeconds": 0.004050595000080648,
+        "CPUSeconds": 0.201899,
+        "PeakRSSBytes": 17022976
+      }
+    }
+  ]
+}

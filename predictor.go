@@ -74,7 +74,7 @@ func encodePlanesInto(dst, data []byte, choice planeChoice, c Config, scratch []
 			prior = b
 			next++
 		}
-		dst = packSectionChoice(dst, scratch[:next], c.Entropy, c.Mode == "fast", false, c.InterleavedEntropy, c.WordEntropy, entropy)
+		dst = packSectionChoice(dst, scratch[:next], c.Entropy, c.Mode == "fast", c.InterleavedEntropy, c.WordEntropy, entropy)
 	}
 	return dst, scratch
 }
@@ -95,7 +95,7 @@ func (w *decodeWorkspace) decodePlanes(ctx context.Context, payload []byte, n in
 	hasEntropy := false
 	for lane := range width {
 		length := (n + width - 1 - lane) / width
-		data, entropy, err := sectionInto(ctx, &c, length, true, false, w.interleaved, w.wordEntropy, stats, &w.lanes[lane])
+		data, entropy, err := sectionInto(ctx, &c, length, true, w.interleaved, w.wordEntropy, stats, &w.lanes[lane])
 		if err != nil {
 			return nil, err
 		}

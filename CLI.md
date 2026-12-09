@@ -26,7 +26,7 @@ padat compress - < input.bin > input.pdt
 | `--seed N` | Seed used by randomized search strategies. |
 | `--stats PATH` | Write encoder telemetry as JSON to a separate file. |
 
-Use `--strategy` to isolate a representation such as `lz`, `planes`, `bwt`, or `pattern`. Use `--parser` to select `greedy`, `lazy`, or `optimal`. Use `--full-search` to disable balanced raw screening and standalone entropy pruning. The command’s help lists the remaining experiment flags and entropy policies.
+Use `--strategy` to isolate a representation such as `lz`, `planes`, `bwt`, or `pattern`. Use `--parser` to select `greedy`, `lazy`, or `optimal`. The priced `optimal` mode searches a bounded subset of paths. Use `--no-literal-context` to measure the contribution of clustered literal models. Use `--full-search` to disable balanced raw screening and standalone entropy pruning. The command’s help lists the remaining experiment flags and entropy policies.
 
 ## Decompression
 
@@ -39,7 +39,7 @@ padat analyze input.bin > input.json
 
 The decoder accepts one member and rejects trailing bytes. `--max-output` limits total restored bytes and defaults to 64 GiB. `--max-block` limits the restored block size and defaults to 1 MiB. Both limits take byte counts. Compression and decompression use standard output by default. Use named paths for atomic publication after successful processing. Publishing to an existing output path can replace that file. The input archive and an optional `--stats` JSON report should have distinct paths.
 
-The current decoder reads PADT version 2. Use `--byte-entropy` to benchmark byte-renormalized rANS within this version.
+The current decoder reads PADT version 3. Use `--byte-entropy` to benchmark byte-renormalized rANS within this version.
 
 The [format specification](FORMAT.md) describes the feature flags. When writing to standard output, check the exit status before treating the received bytes as a complete verified file. A shell pipeline can use `set -o pipefail` where supported.
 

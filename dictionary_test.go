@@ -144,32 +144,6 @@ func TestBWTAndPredictivePlanes(t *testing.T) {
 	}
 }
 
-func TestContextualANS(t *testing.T) {
-	rng := rand.New(rand.NewPCG(10, 7))
-	data := make([]byte, 30000)
-	var prior byte
-	for i := range data {
-		prior = (prior & 0xf0) | byte(rng.IntN(6))
-		if i%80 == 0 {
-			prior += 0x10
-		}
-		data[i] = prior
-	}
-	packed := encodeContextANS(data)
-	if len(packed) == 0 {
-		t.Fatal("expected a beneficial model")
-	}
-	out, header, err := decodeContextANS(packed, len(data))
-	if err != nil || !bytes.Equal(data, out) || header < 6 {
-		t.Fatalf("contextual ANS: %v", err)
-	}
-	for _, n := range []int{0, 1, 2, header - 1, len(packed) - 1} {
-		if _, _, err := decodeContextANS(packed[:n], len(data)); !errors.Is(err, ErrFormat) {
-			t.Fatalf("accepted truncation %d: %v", n, err)
-		}
-	}
-}
-
 func FuzzTransforms(f *testing.F) {
 	src := bytes.Repeat([]byte{10, 0, 9, 0, 8, 0}, 20)
 	w := transformWorkspace{}

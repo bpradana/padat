@@ -8,90 +8,8 @@ import (
 const transformTag = 9
 
 type transformWorkspace struct {
-	order, group, shifted, next, counts []int32
-}
-
-// bwt sorts cyclic rotations by doubling their known prefix lengths. Counting
-// sort over equivalence classes keeps each pass linear.
-func (w *transformWorkspace) bwt(ctx context.Context, data []byte, deadline time.Time) ([]byte, int) {
-	n := len(data)
-	if n == 0 {
-		return nil, 0
-	}
-	w.order = resize(w.order, n)
-	w.group = resize(w.group, n)
-	w.shifted = resize(w.shifted, n)
-	w.next = resize(w.next, n)
-	w.counts = resize(w.counts, max(256, n))
-	counts := w.counts[:256]
-	clear(counts)
-	for _, b := range data {
-		counts[b]++
-	}
-	startCounts(counts)
-	for i, b := range data {
-		w.order[counts[b]] = int32(i)
-		counts[b]++
-	}
-	classes := int32(1)
-	w.group[w.order[0]] = 0
-	for i := 1; i < n; i++ {
-		if data[w.order[i]] != data[w.order[i-1]] {
-			classes++
-		}
-		w.group[w.order[i]] = classes - 1
-	}
-	for shift := int32(1); shift < int32(n) && classes < int32(n); shift *= 2 {
-		if searchStopped(ctx, deadline) {
-			return nil, 0
-		}
-		counts = w.counts[:classes]
-		clear(counts)
-		for i, p := range w.order {
-			start := p - shift
-			if start < 0 {
-				start += int32(n)
-			}
-			w.shifted[i] = start
-			counts[w.group[start]]++
-		}
-		startCounts(counts)
-		for _, p := range w.shifted {
-			group := w.group[p]
-			w.order[counts[group]] = p
-			counts[group]++
-		}
-		classes = 1
-		w.next[w.order[0]] = 0
-		prev := w.order[0]
-		prevEnd := prev + shift
-		if prevEnd >= int32(n) {
-			prevEnd -= int32(n)
-		}
-		for _, p := range w.order[1:] {
-			end := p + shift
-			if end >= int32(n) {
-				end -= int32(n)
-			}
-			if w.group[p] != w.group[prev] || w.group[end] != w.group[prevEnd] {
-				classes++
-			}
-			w.next[p] = classes - 1
-			prev, prevEnd = p, end
-		}
-		w.group, w.next = w.next, w.group
-	}
-	primary := 0
-	last := make([]byte, n)
-	for i, start := range w.order {
-		if start == 0 {
-			primary = i
-			last[i] = data[n-1]
-		} else {
-			last[i] = data[start-1]
-		}
-	}
-	return last, primary
+	order, group []int32
+	levels       [22]suffixLevel
 }
 
 func startCounts(counts []int32) {
@@ -109,7 +27,7 @@ func alphabet() (symbols [256]byte) {
 }
 
 func (w *transformWorkspace) encode(ctx context.Context, data []byte, c Config, deadline time.Time) []byte {
-	last, primary := w.bwt(ctx, data, deadline)
+	last, primary := w.sortedTransform(ctx, data, deadline)
 	if last == nil {
 		return nil
 	}
@@ -140,19 +58,23 @@ func (w *transformWorkspace) encode(ctx context.Context, data []byte, c Config, 
 		symbols[0], positions[b] = b, 0
 	}
 	dst := appendInt(nil, primary)
-	dst = packSection(dst, ranks, c.Entropy, c.Mode == "fast", false)
-	return packSection(dst, runs, c.Entropy, c.Mode == "fast", false)
+	dst = packRanks(dst, ranks, c)
+	return packSection(dst, runs, c.Entropy, c.Mode == "fast")
 }
 
 func decodeTransform(ctx context.Context, payload []byte, n int, stats *Stats) ([]byte, error) {
+	return (&decodeWorkspace{}).decodeTransform(ctx, payload, n, stats)
+}
+
+func (w *decodeWorkspace) decodeTransform(ctx context.Context, payload []byte, n int, stats *Stats) ([]byte, error) {
 	c := cursor{data: payload}
-	primary := c.u(n - 1)
+	primary := c.u(n)
 	stats.MetadataBytes += uint64(c.pos)
-	ranks, first, err := section(ctx, &c, n, true, false, stats)
+	ranks, first, err := w.unpackRanks(ctx, &c, n, stats)
 	if err != nil {
 		return nil, err
 	}
-	runs, second, err := section(ctx, &c, n, true, false, stats)
+	runs, second, err := sectionInto(ctx, &c, n, true, false, false, stats, &w.lanes[4])
 	if err != nil {
 		return nil, err
 	}
@@ -163,11 +85,16 @@ func decodeTransform(ctx context.Context, payload []byte, n int, stats *Stats) (
 		stats.EntropyBlocks++
 	}
 	rl := cursor{data: runs}
-	last := make([]byte, n)
+	w.transformLast = resize(w.transformLast, n)
+	last := w.transformLast
 	symbols := alphabet()
 	at := 0
 	var counts [256]int32
-	for i, rank := range ranks {
+	for i := range ranks.left {
+		rank, ok := ranks.next()
+		if !ok {
+			return nil, ErrFormat
+		}
 		if i&4095 == 0 {
 			if err := ctx.Err(); err != nil {
 				return nil, err
@@ -199,21 +126,33 @@ func decodeTransform(ctx context.Context, payload []byte, n int, stats *Stats) (
 		return nil, ErrFormat
 	}
 	startCounts(counts[:])
-	links := make([]int32, n)
+	w.transformLinks = resize(w.transformLinks, n)
+	links := w.transformLinks
 	for i, b := range last {
-		links[i] = counts[b]
+		links[i] = counts[b] + 1
 		counts[b]++
 	}
-	out := make([]byte, n)
-	row := int32(primary)
+	w.output = resize(w.output, n)
+	out := w.output
+	row := 0
 	for i := n - 1; i >= 0; i-- {
 		if i&4095 == 0 {
 			if err := ctx.Err(); err != nil {
 				return nil, err
 			}
 		}
-		out[i] = last[row]
-		row = links[row]
+		if row == primary {
+			return nil, ErrFormat
+		}
+		position := row
+		if row > primary {
+			position--
+		}
+		out[i] = last[position]
+		row = int(links[position])
+	}
+	if row != primary {
+		return nil, ErrFormat
 	}
 	return out, nil
 }

@@ -1,0 +1,55 @@
+go version go1.27.4 linux/amd64
+ok  	padat	1.119s
+ok  	padat/cmd/padat	0.013s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.003s
+ok  	padat	12.777s
+ok  	padat/cmd/padat	1.031s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	1.020s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/7 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 7/7 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 49437 (16474/sec), new interesting: 117 (total: 124)
+fuzz: elapsed: 5s, execs: 81226 (15172/sec), new interesting: 161 (total: 168)
+PASS
+ok  	padat	5.118s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/12 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 12/12 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 70417 (23458/sec), new interesting: 110 (total: 122)
+fuzz: elapsed: 5s, execs: 123048 (25239/sec), new interesting: 115 (total: 127)
+PASS
+ok  	padat	5.092s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 1/1 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 79586 (26524/sec), new interesting: 104 (total: 105)
+fuzz: elapsed: 5s, execs: 131688 (25076/sec), new interesting: 131 (total: 132)
+PASS
+ok  	padat	5.085s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/2 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 2/2 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 85481 (28484/sec), new interesting: 84 (total: 86)
+fuzz: elapsed: 5s, execs: 143645 (28225/sec), new interesting: 142 (total: 144)
+PASS
+ok  	padat	5.068s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 1/1 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 60098 (20027/sec), new interesting: 57 (total: 58)
+fuzz: elapsed: 5s, execs: 104611 (22000/sec), new interesting: 62 (total: 63)
+PASS
+ok  	padat	5.031s
+fuzz: elapsed: 0s, gathering baseline coverage: 0/1 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 1/1 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 80524 (26822/sec), new interesting: 40 (total: 41)
+fuzz: elapsed: 5s, execs: 131805 (24460/sec), new interesting: 40 (total: 41)
+PASS
+ok  	padat	5.103s
+One and four workers produced identical balanced archives
+PASS
+a36c7f0b87848389a535e2f8c37fb8eb342fc77951985eb4948ba8bc3f1bf8e7  /tmp/padat-density/validation/arm64-balanced.pdt
+1ca30c840a19baf9e6f382e706cc020ad445b9516eeff2b95f7eb9af284e6d18  /tmp/padat-density/validation/arm64-high.pdt
+PASS
+a36c7f0b87848389a535e2f8c37fb8eb342fc77951985eb4948ba8bc3f1bf8e7  /tmp/padat-density/validation/386-balanced.pdt
+1ca30c840a19baf9e6f382e706cc020ad445b9516eeff2b95f7eb9af284e6d18  /tmp/padat-density/validation/386-high.pdt
+ARM64 and 386 emulation matched AMD64 PADT v3 archives and restored bytes
+padat: invalid format: unsupported magic, version or flags
+PADT v3 reader rejected the frozen PADT v2 archive

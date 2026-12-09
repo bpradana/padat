@@ -45,3 +45,13 @@ See the [benchmark index](BENCHMARKS.md) for current measurements and [Research]
 - [ ] Reach the Silesia density, encoding, and decoding targets simultaneously.
 - [ ] Measure native ARM64 and hardware cache and branch behavior on a host with those counters.
 - [ ] Evaluate bounded price-aware parsing and shared literal model descriptions on new independent corpora.
+
+## PADT version 3 density study
+
+- [x] Freeze the scalar Go 1.27.4 control and measure its dictionary lanes.
+- [x] Compare expanded match discovery, priced parsing, and a block-sort oracle.
+- [x] Implement clustered literal contexts and induced suffix sorting.
+- [x] Compare recent-offset residuals, phrase-position references, and reversible numerical transforms followed by dictionary compression.
+- [x] Verify the final codec and measure 2 GiB streaming and 1–8 requested workers.
+- [ ] Reach the balanced density and throughput targets simultaneously.
+- [ ] Reduce suffix inversion's random access cost and evaluate independent frame groups.

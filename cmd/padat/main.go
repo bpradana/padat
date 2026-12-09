@@ -86,7 +86,7 @@ func configFlags(fs *flag.FlagSet, c *padat.Config) (strategy, entropy *string) 
 	fs.IntVar(&c.MatchDepth, "match-depth", 0, "maximum dictionary candidates per position")
 	fs.IntVar(&c.HistoryStride, "history-stride", 0, "index older history at stride 1, 2, 4 or 8")
 	fs.BoolVar(&c.NoPredictor, "no-predictor", false, "skip reversible byte-plane prediction")
-	fs.BoolVar(&c.LiteralContext, "literal-context", false, "compare a contextual rANS model for literals")
+	fs.BoolVar(&c.NoLiteralContexts, "no-literal-context", false, "skip clustered literal models")
 	fs.BoolVar(&c.FixedBlocks, "fixed-blocks", false, "disable adaptive segmentation")
 	fs.IntVar(&c.Population, "population", 0, "population size")
 	fs.IntVar(&c.Generations, "generations", 0, "generation limit")
@@ -112,7 +112,7 @@ func run(ctx context.Context, args []string) error {
 	switch command {
 	case "benchmark":
 		prefix := fs.String("out", "benchmark", "output path prefix for JSON, CSV and Markdown")
-		profile := fs.String("matrix", "full", "full, competition, search, entropy, hybrid, dictionary, research, balanced, redesign, resource, resource-serial, window-study, frontier, reference-sweep, headroom-zstd or headroom-final")
+		profile := fs.String("matrix", "full", "full, competition, search, entropy, hybrid, dictionary, research, balanced, redesign, density, resource, resource-serial, window-study, frontier, reference-sweep, headroom-zstd or headroom-final")
 		baseline := fs.String("baseline", "", "compare an existing Padat executable in balanced mode")
 		repeat := fs.Int("repeat", 1, "measurement repetitions")
 		jobs := fs.Int("jobs", 1, "number of independent benchmark file jobs")

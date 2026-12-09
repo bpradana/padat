@@ -339,18 +339,18 @@ func TestVersion2ModelDescriptors(t *testing.T) {
 func TestRunLengthLaneLimits(t *testing.T) {
 	wire := []byte{rleLane, 1, 20, 42}
 	valid := cursor{data: wire}
-	out, encoded, err := section(t.Context(), &valid, 20, true, false, &Stats{})
+	out, encoded, err := section(t.Context(), &valid, 20, true, &Stats{})
 	if err != nil || !encoded || !valid.done() || !bytes.Equal(out, bytes.Repeat([]byte{42}, 20)) {
 		t.Fatalf("valid run-length lane: %v", err)
 	}
 	for _, bad := range [][]byte{wire[:3], {rleLane, 2, 20, 42, 42}, {rleLane, 1, 21, 42}, {rleLane, 1, 1, 42}} {
 		input := cursor{data: bad}
-		if _, _, err := section(t.Context(), &input, 20, true, false, &Stats{}); !errors.Is(err, ErrFormat) {
+		if _, _, err := section(t.Context(), &input, 20, true, &Stats{}); !errors.Is(err, ErrFormat) {
 			t.Fatalf("accepted malformed run-length lane %x: %v", bad, err)
 		}
 	}
 	plainOnly := cursor{data: wire}
-	if _, _, err := section(t.Context(), &plainOnly, 20, false, false, &Stats{}); !errors.Is(err, ErrFormat) {
+	if _, _, err := section(t.Context(), &plainOnly, 20, false, &Stats{}); !errors.Is(err, ErrFormat) {
 		t.Fatalf("accepted run-length coding on a plain lane: %v", err)
 	}
 }

@@ -1,6 +1,15 @@
 # Benchmarks
 
-## Current scalar build
+## Current PADT v3 density results
+
+| Silesia, one worker | Stored | Encode MiB/s | Decode MiB/s | Peak encode / decode RSS |
+|---|---:|---:|---:|---:|
+| Frozen PADT v2, paired | 29.49% | 33.39 | 185.62 | 13.9 / 9.2 MiB |
+| PADT v3 balanced | **29.07%** | **30.32** | **181.30** | **16.4 / 9.2 MiB** |
+
+The paired Go 1.27.4 run saved 898,695 bytes. Encoding was 9.2% slower and decoding was 2.3% slower than the paired control. Peak RSS remained under both ordinary limits. The density and throughput targets are open for balanced. The one-repeat full Silesia sweep reached 25.50% in Extreme at 0.75 MiB/s encoding, 41.51 MiB/s decoding, and 189.9 MiB peak encode RSS. [Research and reproduction](DENSITY.md) · [Raw Silesia samples](results/density/final-silesia.json) · [Per-file comparisons](results/density/silesia-per-file.md) · [Pareto plot](results/density/silesia-pareto.png)
+
+## PADT v2 scalar toolchain comparison
 
 Go 1.27.4 is the selected toolchain. The paired comparison below ran PADT v2 balanced with one worker on all 12 Silesia files, with three repetitions per file and build on one pinned Intel Xeon Platinum 8573C CPU.
 

@@ -82,7 +82,7 @@ type Config struct {
 	ByteEntropy        bool // Use byte-renormalized lanes in balanced mode.
 	FullSearch         bool // Disable balanced raw screening and standalone entropy pruning.
 	NoTransform        bool
-	LiteralContext     bool
+	NoLiteralContexts  bool
 	NoPredictor        bool
 	HistoryStride      int
 	MatchDepth         int
@@ -198,6 +198,9 @@ func (c Config) normalized() (Config, error) {
 	perWorker := int64(workerMemory + (blockMemoryFactor+c.Population*2)*c.BlockSize)
 	if c.usesDictionary() {
 		perWorker = int64(workerMemory + 38*c.BlockSize + 8*c.WindowSize)
+		if c.Parser == OptimalParser {
+			perWorker += int64(40*c.BlockSize + 4*c.WindowSize + (1 << 20))
+		}
 		if c.MatchHashBits > 17 {
 			perWorker += int64(4 * ((1 << c.MatchHashBits) - (1 << 17)))
 		}

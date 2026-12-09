@@ -4,7 +4,6 @@ import (
 	"context"
 	"encoding/binary"
 	"math/bits"
-	"slices"
 	"time"
 )
 
@@ -23,18 +22,18 @@ type parseOptions struct {
 }
 
 type matchWorkspace struct {
-	head, chain              []uint32
-	prices, steps, distances []int32
-	matches                  []lzMatch
-	transform                transformWorkspace
-	streams                  lzBuffers
-	lzPayload                [2][]byte
-	planes, planePayload     []byte
-	entropyPayload           [2][]byte
-	next                     int
-	online                   bool
-	onlineVisits             uint64
-	screenedRaw              bool
+	head, chain          []uint32
+	priced               pricedParser
+	matches              []lzMatch
+	transform            transformWorkspace
+	streams              lzBuffers
+	lzPayload            [3][]byte
+	planes, planePayload []byte
+	entropyPayload       [2][]byte
+	next                 int
+	online               bool
+	onlineVisits         uint64
+	screenedRaw          bool
 }
 
 func resize[T any](b []T, size int) []T {
@@ -130,9 +129,6 @@ func (w *matchWorkspace) parse(ctx context.Context, data []byte, prefix int, cfg
 		}
 	}
 	w.matches = w.matches[:0]
-	if cfg.parser == OptimalParser {
-		return w.optimal(ctx, data, prefix, cfg)
-	}
 	var visits uint64
 	for at := prefix; at+4 <= len(data); {
 		if visits&255 == 0 && searchStopped(ctx, cfg.deadline) {
@@ -157,75 +153,5 @@ func (w *matchWorkspace) parse(ctx context.Context, data []byte, prefix int, cfg
 		w.matches = append(w.matches, best)
 		at = best.at + best.length
 	}
-	return w.matches, visits
-}
-
-// The parser is exactly shortest path for its retained edges and pricing
-// model. Candidate sampling and entropy prices bound the cost of the search.
-func (w *matchWorkspace) optimal(ctx context.Context, data []byte, prefix int, cfg parseOptions) ([]lzMatch, uint64) {
-	n := len(data) - prefix
-	w.prices = resize(w.prices, n+1)
-	w.steps = resize(w.steps, n+1)
-	w.distances = resize(w.distances, n+1)
-	const infinity int32 = 1 << 30
-	for i := 1; i <= n; i++ {
-		w.prices[i] = infinity
-	}
-	w.prices[0] = 0
-	counts := histogram(data[prefix:])
-	var literalCost [256]int32
-	for i, c := range counts {
-		literalCost[i] = max(12, int32(bits.Len(uint(n/max(c, 1)))*8))
-	}
-	relax := func(from, to int, price int32, distance int) {
-		if price < w.prices[to] {
-			w.prices[to], w.steps[to], w.distances[to] = price, int32(from), int32(distance)
-		}
-	}
-	var visits uint64
-	for i := 0; i < n; i++ {
-		if i&255 == 0 && searchStopped(ctx, cfg.deadline) {
-			return nil, visits
-		}
-		at := prefix + i
-		price := w.prices[i]
-		relax(i, i+1, price+literalCost[data[at]], 0)
-		if at+4 > len(data) {
-			continue
-		}
-		best, near := w.lookup(data, at, cfg)
-		if best.length == 0 {
-			continue
-		}
-		options := [2]lzMatch{best, near}
-		count := 1
-		if best.distance != near.distance {
-			count++
-		}
-		for _, m := range options[:count] {
-			// Offset class and length are entropy-coded. These prices express
-			// bits at 1/8 precision and penalize short distant matches.
-			base := price + int32(41+7*bits.Len(uint(m.distance)))
-			edge := func(length int) {
-				visits++
-				relax(i, i+length, base+int32(4*bits.Len(uint(length-2))), m.distance)
-			}
-			for _, length := range [...]int{4, 5, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512} {
-				if length >= m.length {
-					break
-				}
-				edge(length)
-			}
-			edge(m.length)
-		}
-	}
-	for end := n; end > 0; {
-		from := int(w.steps[end])
-		if d := int(w.distances[end]); d != 0 {
-			w.matches = append(w.matches, lzMatch{prefix + from, end - from, d})
-		}
-		end = from
-	}
-	slices.Reverse(w.matches)
 	return w.matches, visits
 }

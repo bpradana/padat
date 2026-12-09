@@ -33,7 +33,7 @@ func Decode(ctx context.Context, dst io.Writer, archive io.Reader) error {
 }
 ```
 
-Readers and writers are owned by the caller. The encoder and decoder do not close them. Both APIs accept non-seekable streams. The encoder produces PADT version 2 and the decoder requires that version. Cancellation is cooperative and requires the underlying reader and writer to return. Zero-valued configuration fields select defaults.
+Readers and writers are owned by the caller. The encoder and decoder do not close them. Both APIs accept non-seekable streams. The encoder produces PADT version 3 and the decoder requires that version. Cancellation is cooperative and requires the underlying reader and writer to return. Zero-valued configuration fields select defaults.
 
 `CompressWithStats` returns encode counters for the same operation. `Inspect` reconstructs and verifies an archive without saving the decoded stream, and returns byte accounting and codec statistics. `Analyze` walks raw input and summarizes byte frequencies.
 

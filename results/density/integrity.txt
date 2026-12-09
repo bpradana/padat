@@ -1,0 +1,11 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkIntegrity/CRC32C         	   15943	     11179 ns/op	23450.52 MB/s	       0 B/op	       0 allocs/op
+BenchmarkIntegrity/CRC32C         	   15970	     11328 ns/op	23141.27 MB/s	       0 B/op	       0 allocs/op
+BenchmarkIntegrity/CRC32C         	   17140	     10458 ns/op	25066.90 MB/s	       0 B/op	       0 allocs/op
+BenchmarkIntegrity/SHA256         	    1101	    159718 ns/op	1641.29 MB/s	       0 B/op	       0 allocs/op
+BenchmarkIntegrity/SHA256         	    1056	    161098 ns/op	1627.23 MB/s	       0 B/op	       0 allocs/op
+BenchmarkIntegrity/SHA256         	    1107	    164764 ns/op	1591.03 MB/s	       0 B/op	       0 allocs/op
+PASS

@@ -121,7 +121,7 @@ func matrix(profile, self string) ([]codec, error) {
 		add("dictionary", "lz-ans", "--mode", "balanced", "--strategy", "lz", "--entropy", "ans")
 		add("dictionary", "greedy", "--mode", "balanced", "--parser", "greedy")
 		add("dictionary", "optimal", "--mode", "balanced", "--parser", "optimal")
-		add("dictionary", "literal-context", "--mode", "balanced", "--literal-context")
+		add("dictionary", "no-literal-context", "--mode", "balanced", "--no-literal-context")
 		add("dictionary", "extreme-no-bwt", "--mode", "extreme", "--no-transform")
 		add("dictionary", "extreme", "--mode", "extreme")
 		add("dictionary", "bwt", "--mode", "high", "--strategy", "bwt")
@@ -221,6 +221,12 @@ func matrix(profile, self string) ([]codec, error) {
 		for _, entry := range constrained {
 			list = append(list, external("zstd", entry.name, []string{entry.level, "-c", "-q", "-T1", "--zstd=" + entry.parameters}, []string{"-dc", "-q", entry.limit}))
 		}
+	}
+	if profile == "density" {
+		add("padat", "balanced", "--mode", "balanced")
+		add("quality", "high", "--mode", "high")
+		add("quality", "extreme", "--mode", "extreme")
+		add("ablation", "no-literal-context", "--mode", "balanced", "--no-literal-context")
 	}
 	if len(list) == 0 {
 		return nil, fmt.Errorf("unknown benchmark matrix %q", profile)

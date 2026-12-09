@@ -1,4 +1,4 @@
-# Padat container version 2
+# Padat container version 3
 
 One member contains a header, zero or more block frames, and a trailer. Byte values are unsigned. Fixed-width integers use little-endian order. The notation `u(v)` denotes minimal unsigned LEB128 of at most 64 bits. Redundant encodings and values outside the field limits are invalid.
 
@@ -7,7 +7,7 @@ One member contains a header, zero or more block frames, and a trailer. Byte val
 | Field | Encoding | Value |
 |---|---|---|
 | Magic | Four bytes | ASCII `PADT`, hex `50 41 44 54` |
-| Version | One byte | `02` |
+| Version | One byte | `03` |
 | Feature flags | One byte | Bit 0 enables cross-block dictionary references. Bit 1 enables byte-renormalized four-state rANS lanes. Bit 2 enables word-renormalized four-state rANS lanes. Other bits are reserved and zero. |
 | Block frames | Variable | See below |
 | Trailer marker | `u(0)` | Zero |
@@ -44,16 +44,19 @@ Dictionary, sorting, and prediction frames have consecutive independent lanes. E
 | 1 | Raw DEFLATE stream. The encoder uses Huffman-only DEFLATE. |
 | 2 | Static order-zero rANS |
 | 3 | Static order-zero arithmetic coding |
-| 4 | Contextual rANS, permitted only for dictionary literals |
+| 4 | Reserved |
 | 5 | Byte-renormalized four-state rANS, permitted in coded dictionary and prediction lanes with feature bit 1 |
 | 6 | Word-renormalized four-state rANS, permitted in coded dictionary and prediction lanes with feature bit 2 |
 | 7 | Run-length lane. The physical payload is exactly one symbol byte. Emit the symbol `L` times. |
+| 8 | Clustered literal bundle, permitted only as the dictionary literal lane |
 
 Byte-renormalized four-state rANS (code 5) transmits the ordinary static model and then four little-endian 32-bit initial states in order. Symbol index `i` uses state `i mod 4`. Renormalization consumes a shared byte stream in forward symbol order. All four states obey the same initial range, transition, and terminal rules as ordinary rANS. The lane must end with all four states at 2²³ and the byte stream exhausted.
 
 Word-renormalized rANS uses the same model and four little-endian initial states. Each initial state is in `[2¹⁵, 2³¹)`. The transition is unchanged. After each transition, if the state is below 2¹⁵, shift it left by 16 and add the next little-endian 16-bit word from the shared stream. At most one word is consumed per symbol. All four terminal states must equal 2¹⁵ and the stream must be exhausted. Odd-length refill streams are invalid.
 
-Contextual rANS starts with a little-endian 16-bit bitmap and one static rANS model for each set bit in ascending context order. Bit 0 is required. The models share one initial 32-bit rANS state and a single renormalization byte stream. The first literal uses context zero. Each later literal uses the high nibble of the preceding literal in the literal lane. The used contexts must equal the transmitted bitmap. Termination uses the ordinary rANS rules.
+A clustered literal bundle begins with one byte giving the number of groups, from 2 through 4. Four little-endian bytes hold sixteen two-bit group IDs. The high nibble of the preceding reconstructed byte indexes the map, with nibble zero used at the beginning of a block. Context zero is also used when the block has prior history. The context uses the last byte produced by a dictionary match when the previous command ended in a match.
+
+The map is followed by one ordinary lane envelope for each group in ascending group order. Group codecs are 0–3 and 5–7 and must satisfy the member feature flags. The sum of the logical group sizes equals the outer lane size. The outer stored length includes the map, the group-count byte, and all child envelopes. Each literal consumes the next byte from its assigned group. All groups and the bundle must be exhausted. Code 8 cannot be nested.
 
 ## Dictionary payload
 
@@ -68,13 +71,17 @@ Distances are positive and at most 1 MiB. A match can overlap its destination an
 
 ## Block sorting payload
 
-A row index `u(primary)` bounded by `N−1` precedes the rank lane and zero-run lane. Both lanes are capped at `N` decoded bytes and use codecs 0–3 and 7. The rank lane consists of move-to-front ranks over the initial alphabet 0 through 255. A nonzero rank emits its symbol once and moves it to the front. Rank zero reads a positive `u(length)` from the run lane and repeats the front symbol for that length. The result is the length-`N` last column of the sorted cyclic rotations.
+The frame starts with `u(primary)`, with `1 ≤ primary ≤ N`. This identifies the position of a virtual sentinel in the last column. The sentinel sorts before every byte value. The encoded last column contains the remaining `N` symbols after omission of the sentinel.
 
-For inversion, count each byte symbol in the last column. Arrange the symbols in numeric order to get the first column. For each last-column position, its link is the first-column start of that symbol plus the number of earlier positions with that symbol. Starting at the primary row, emit the last-column symbol into the output from right to left and follow the link after each emission. All ranks and run values must be consumed.
+A rank-model byte follows the row index. Model 0 is a single rank lane capped at `N` bytes. Model 1 starts with `u(R)`, the total number of ranks, followed by four lane envelopes. Their logical sizes sum to `R`, with `1 ≤ R ≤ N`. A rank consumes the next byte from its group, selected by the previous rank. The four groups correspond to zero, 1–3, 4–15, and 16–255 respectively. The previous rank starts at zero. The next lane after the rank representation is a zero-run lane capped at `N` bytes. All these lanes use codecs 0–3 or 7.
+
+The rank stream uses move-to-front over the initial alphabet 0 through 255. A nonzero rank emits its symbol once and moves it to the front. A zero rank reads a positive `u(length)` from the run lane and repeats the front symbol for that length. Every rank and run value must be consumed, and the reconstructed last column must contain exactly `N` bytes.
+
+For inversion, count each byte symbol in the last column. Row zero of the first column is reserved for the sentinel. Assign each byte symbol the first-column start row given by one plus the sum of counts of smaller symbols. Each last-column occurrence links to this start plus the number of earlier occurrences of the same symbol. Start at row zero and emit symbols into the output from right to left, following the link after each byte. For any row greater than `primary`, subtract one to locate its byte in the compact last column. Reaching `primary` before emitting `N` bytes is invalid, and inversion must end at `primary`.
 
 ## Predictive byte-plane payload
 
-One byte gives width `W`, in {2, 4, 8}, and another byte is a per-lane delta bitmap. Bits at positions `W` and above are zero. Each lane uses codecs 0–3. Lane `j` has `floor((N+W−1−j)/W)` logical bytes and occupies output positions `j, j+W, …`. If bit `j` is set, sum the decoded lane bytes cumulatively modulo 256, starting at zero. Otherwise copy the values as received. These rules permit ragged final words without padding.
+One byte gives width `W`, in {2, 4, 8}, and another byte is a per-lane delta bitmap. Bits at positions `W` and above are zero. Each lane uses codecs 0–3 and 5–7, subject to the member feature flags. Lane `j` has `floor((N+W−1−j)/W)` logical bytes and occupies output positions `j, j+W, …`. If bit `j` is set, sum the decoded lane bytes cumulatively modulo 256, starting at zero. Otherwise copy the values as received. These rules permit ragged final words without padding.
 
 ## Static entropy coding
 
@@ -116,4 +123,4 @@ The physical accounting partitions the archive into member and lane framing, sto
 
 ## Interoperability checks
 
-Use `padat verify ARCHIVE` to validate a complete member. The Go test suite covers word and byte lanes, malformed inputs, and deterministic archives. The current [verification log](results/redesign/selected-verification.txt) records cross-architecture checks. Development archives bearing a different version fail header validation. The corresponding frozen revisions can reproduce their own benchmark results.
+Use `padat verify ARCHIVE` to validate a complete member. The Go test suite covers word and byte lanes, malformed inputs, and deterministic archives. The current [verification log](results/density/verification.txt) records cross-architecture checks. Development archives bearing a different version fail header validation. The corresponding frozen revisions can reproduce their own benchmark results.

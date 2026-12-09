@@ -2,7 +2,7 @@
 
 Padat is a memory-efficient, adaptive lossless compression codec written in pure Go. It combines dictionary matching, numerical prediction, reversible transforms, generative representations, and entropy coding to explore trade-offs between compression density, throughput, and memory consumption.
 
-Padat produces and reads `.pdt` files using PADT version 2. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
+Padat produces and reads `.pdt` files using PADT version 3. The project is a research implementation. The [container specification](FORMAT.md) defines the wire format independently of encoder behavior.
 
 ## Quick start
 
@@ -37,7 +37,7 @@ The module path is currently `padat`. Inside this checkout, import `"padat"`. A 
 
 ## Measured performance
 
-The paired Go 1.27.4 scalar run stored **29.49%** of Silesia in balanced mode with one worker. It encoded at **37.44 MiB/s** and decoded at **249.24 MiB/s**, gains of **3.2%** and **6.1%** over Go 1.25.5 in the same trial. Peak encoding and decoding RSS were **13.7 MiB** and **8.7 MiB**. [Benchmark results](BENCHMARKS.md)
+The paired Go 1.27.4 Silesia run stored **29.07%** in balanced mode with one worker. The encoder reached **30.32 MiB/s** and the decoder reached **181.30 MiB/s**, with **16.4 MiB** and **9.2 MiB** peak RSS. The density study covers reference codecs, measured quality modes, and workloads where Padat stores smaller archives. [Benchmark results](BENCHMARKS.md)
 
 ## Documentation
 
@@ -47,5 +47,5 @@ The paired Go 1.27.4 scalar run stored **29.49%** of Silesia in balanced mode wi
 | Commands and integration | [CLI](CLI.md) and [Go API](API.md) |
 | System design and encoder choices | [Architecture](ARCHITECTURE.md) and [Algorithm](ALGORITHM.md) |
 | Wire protocol and resource limits | [Format](FORMAT.md) and [Security](SECURITY.md) |
-| Evidence and research history | [Benchmarks](BENCHMARKS.md), [Redesign](REDESIGN.md), [Optimization history](OPTIMIZATION.md), and [Research](RESEARCH.md) |
+| Evidence and research history | [Benchmarks](BENCHMARKS.md), [Density study](DENSITY.md), [Redesign history](REDESIGN.md), [Optimization history](OPTIMIZATION.md), and [Research](RESEARCH.md) |
 | License | [MIT](LICENSE) |

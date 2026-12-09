@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-var header = [6]byte{'P', 'A', 'D', 'T', 2, 0}
+var header = [6]byte{'P', 'A', 'D', 'T', 3, 0}
 var crcTable = crc32.MakeTable(crc32.Castagnoli)
 
 // EncodeStats counts search work without persisting encoder-dependent telemetry.
@@ -413,7 +413,7 @@ func readContainer(ctx context.Context, w io.Writer, r io.Reader, options Decode
 			}
 		} else if transformBlock {
 			stats.TransformBlocks++
-			logical, err = decodeTransform(ctx, payload, n, &stats)
+			logical, err = decoder.decodeTransform(ctx, payload, n, &stats)
 			if err != nil {
 				return stats, fmt.Errorf("transform block %d: %w", stats.Blocks, err)
 			}

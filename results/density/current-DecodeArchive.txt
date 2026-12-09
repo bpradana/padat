@@ -1,0 +1,56 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       4	 164893899 ns/op	 198.67 MB/s	 3663840 B/op	     307 allocs/op
+BenchmarkDecodeArchive 	       5	 143020222 ns/op	 229.06 MB/s	 3663840 B/op	     307 allocs/op
+BenchmarkDecodeArchive 	       5	 144649158 ns/op	 226.48 MB/s	 3663840 B/op	     307 allocs/op
+PASS
+File: current.test
+Build ID: 36547fee55724991125fe96d7cbf908cd47de929
+Type: cpu
+Time: 2026-12-09 02:17:03 UTC
+Duration: 2.55s, Total samples = 2.54s (99.51%)
+Showing nodes accounting for 2.46s, 96.85% of 2.54s total
+Dropped 4 nodes (cum <= 0.01s)
+Showing top 18 nodes out of 58
+      flat  flat%   sum%        cum   cum%
+     0.51s 20.08% 20.08%      0.51s 20.08%  padat.(*literalClusterDecoder).copy (inline)
+     0.42s 16.54% 36.61%      1.99s 78.35%  padat.(*decodeWorkspace).decodeLZ
+     0.38s 14.96% 51.57%      0.49s 19.29%  padat.decodeWordANS
+     0.29s 11.42% 62.99%      0.29s 11.42%  crypto/internal/fips140/sha256.blockSHANI
+     0.23s  9.06% 72.05%      0.32s 12.60%  padat.copyMatch (inline)
+     0.11s  4.33% 76.38%      0.11s  4.33%  runtime.memmove
+     0.09s  3.54% 79.92%      0.09s  3.54%  padat.ansAdvance (inline)
+     0.07s  2.76% 82.68%      0.07s  2.76%  padat.(*bitLane).get
+     0.06s  2.36% 85.04%      0.06s  2.36%  encoding/binary.littleEndian.Uint64 (inline)
+     0.05s  1.97% 87.01%      0.11s  4.33%  padat.takePackedCommand
+     0.04s  1.57% 88.58%      0.04s  1.57%  encoding/binary.littleEndian.Uint32 (inline)
+     0.04s  1.57% 90.16%      0.04s  1.57%  runtime.memclrNoHeapPointers
+     0.03s  1.18% 91.34%      0.03s  1.18%  context.(*cancelCtx).Err
+     0.03s  1.18% 92.52%      0.03s  1.18%  hash/crc32.castagnoliSSE42Triple
+     0.03s  1.18% 93.70%      0.03s  1.18%  padat.(*cursor).byte (inline)
+     0.03s  1.18% 94.88%      0.03s  1.18%  padat.(*cursor).u
+     0.03s  1.18% 96.06%      0.57s 22.44%  padat.decodeANSFour
+     0.02s  0.79% 96.85%      0.02s  0.79%  hash/crc32.castagnoliShift
+File: current.test
+Build ID: 36547fee55724991125fe96d7cbf908cd47de929
+Type: alloc_space
+Time: 2026-12-09 02:17:06 UTC
+Showing nodes accounting for 95.35MB, 100% of 95.35MB total
+Showing top 14 nodes out of 41
+      flat  flat%   sum%        cum   cum%
+   37.19MB 39.00% 39.00%    37.19MB 39.00%  padat.resize[go.shape.uint8] (inline)
+   36.12MB 37.88% 76.88%    36.12MB 37.88%  os.readFileContents
+   18.50MB 19.41% 96.29%    55.69MB 58.41%  padat.readContainer
+    1.16MB  1.21% 97.50%     1.16MB  1.21%  runtime/pprof.StartCPUProfile
+    0.67MB  0.71% 98.21%     0.67MB  0.71%  compress/flate.(*fastGen).addBlock
+    0.64MB  0.67% 98.88%     1.21MB  1.27%  compress/flate.NewWriter
+    0.57MB   0.6% 99.48%     0.57MB   0.6%  compress/flate.newFastEnc (inline)
+    0.50MB  0.52%   100%     0.50MB  0.52%  strings.genSplit
+         0     0%   100%     0.67MB  0.71%  compress/flate.(*Writer).Close (inline)
+         0     0%   100%     0.67MB  0.71%  compress/flate.(*compressor).close
+         0     0%   100%     0.67MB  0.71%  compress/flate.(*compressor).deflateFast
+         0     0%   100%     0.57MB   0.6%  compress/flate.(*compressor).init
+         0     0%   100%     0.67MB  0.71%  compress/flate.(*fastEncL1).encode
+         0     0%   100%     0.67MB  0.71%  compress/gzip.(*Writer).Close

@@ -3,6 +3,7 @@ package padat
 import (
 	"context"
 	"encoding/binary"
+	"math/bits"
 )
 
 const (
@@ -51,6 +52,18 @@ func (m *onlineIndex) put(short, long uint32, absolute uint64) {
 	m.long[long>>(32-onlineBucketBits)] = stamp | long<<onlinePositionBits
 }
 
+// Approximate the offset-lane price in quarter bits. A recent distance
+// uses a short class without raw offset bits.
+func onlinePrice(distance int, recent recentOffsets) int {
+	if distance == recent[0] {
+		return 3
+	}
+	if distance == recent[1] || distance == recent[2] {
+		return 7
+	}
+	return bits.Len(uint(distance))*4 + 5
+}
+
 func (m *onlineIndex) lookup(data []byte, at int, base uint64, cfg parseOptions, minimum int, key, largeKey uint32) lzMatch {
 	limit := min(len(data)-at, cfg.maxLength)
 	best := lzMatch{at: at}
@@ -89,6 +102,54 @@ func (m *onlineIndex) lookup(data []byte, at int, base uint64, cfg parseOptions,
 	return best
 }
 
+func (m *onlineIndex) lookupCost(data []byte, at int, base uint64, cfg parseOptions, minimum int, key, largeKey uint32, recent recentOffsets, literalPrice int) lzMatch {
+	limit := min(len(data)-at, cfg.maxLength)
+	best := lzMatch{at: at}
+	if minimum >= limit || (base+uint64(at)+1)>>32 != m.epoch {
+		return best
+	}
+	target := data[at : at+limit]
+	short := m.short[key>>(32-onlineBucketBits)]
+	candidates := [onlineWays + 1]uint32{short[0], m.long[largeKey>>(32-onlineBucketBits)], short[1], short[2], short[3]}
+	maxDistance := uint32(min(at, cfg.window))
+	stamp := uint32(base + uint64(at) + 1)
+	wordKey := word(target)
+	score := minimum*literalPrice - 1000
+	for i, prior := range candidates[:min(cfg.depth, len(candidates))] {
+		d := (stamp - prior) & positionMask
+		fingerprint := key << onlinePositionBits
+		if i == 1 {
+			fingerprint = largeKey << onlinePositionBits
+		}
+		if prior == 0 || prior&^positionMask != fingerprint || d == 0 || d > maxDistance ||
+			i != 0 && (prior^candidates[0])&positionMask == 0 || i > 1 && (prior^candidates[1])&positionMask == 0 {
+			continue
+		}
+		p := at - int(d)
+		// Test only a length that might beat the best score, allowing
+		// cheaper distances to compete with slightly longer matches.
+		required := max(minimum, best.length-4)
+		if d > 2048 && best.distance != 0 && int(d) > best.distance/4 &&
+			int(d) != recent[0] && int(d) != recent[1] && int(d) != recent[2] {
+			required = max(required, best.length)
+		}
+		required = min(limit-1, required)
+		if word(data[p:]) != wordKey || data[p+required] != target[required] {
+			continue
+		}
+		length := 4 + matchLength(target[4:], data[p+4:p+limit])
+		candidate := length*literalPrice - onlinePrice(int(d), recent)
+		if length > minimum && candidate > score {
+			best = lzMatch{at, length, int(d)}
+			score = candidate
+			if length == limit || length >= 96 {
+				break
+			}
+		}
+	}
+	return best
+}
+
 func (m *onlineIndex) parse(ctx context.Context, dst []lzMatch, data []byte, prefix int, start uint64, cfg parseOptions) ([]lzMatch, uint64, bool) {
 	if m.short == nil {
 		m.short = make([][onlineWays]uint32, 1<<onlineBucketBits)
@@ -111,6 +172,8 @@ func (m *onlineIndex) parse(ctx context.Context, dst []lzMatch, data []byte, pre
 	}
 
 	var visits uint64
+	var recent recentOffsets
+	literalPrice := max(12, int(entropyBits(histogram(data[prefix:min(len(data), prefix+512)]), min(512, len(data)-prefix))*4))
 	nextPoll := prefix
 	for at := prefix; at < end; {
 		if at >= nextPoll {
@@ -120,7 +183,7 @@ func (m *onlineIndex) parse(ctx context.Context, dst []lzMatch, data []byte, pre
 			nextPoll = at + 4096
 		}
 		key, longKey := onlineKeys(data[at:])
-		best := m.lookup(data, at, base, cfg, 4, key, longKey)
+		best := m.lookupCost(data, at, base, cfg, 4, key, longKey, recent, literalPrice)
 		visits++
 		m.put(key, longKey, base+uint64(at))
 		next := at + 1
@@ -130,13 +193,20 @@ func (m *onlineIndex) parse(ctx context.Context, dst []lzMatch, data []byte, pre
 		}
 		if cfg.parser == LazyParser && best.length < onlineLazyLimit && next < end {
 			short, long := onlineKeys(data[next:])
-			alt := m.lookup(data, next, base, cfg, best.length+1, short, long)
+			threshold := best.length + 1
+			if best.length < 24 && best.distance >= 512 {
+				threshold = max(4, best.length-2)
+			}
+			alt := m.lookup(data, next, base, cfg, threshold, short, long)
 			visits++
-			if alt.length > 0 {
+			if alt.length > 0 && (alt.length > best.length+2 ||
+				alt.length*literalPrice-onlinePrice(alt.distance, recent) >
+					best.length*literalPrice-onlinePrice(best.distance, recent)+literalPrice/2) {
 				best = alt
 			}
 		}
 		at = best.at + best.length
+		recent.push(best.distance)
 		stop := min(at, end)
 		for i := next; i < stop; {
 			m.add(data[i:], base+uint64(i))

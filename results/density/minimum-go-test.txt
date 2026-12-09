@@ -1,0 +1,4 @@
+ok  	padat	0.790s
+ok  	padat/cmd/padat	0.005s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.003s
