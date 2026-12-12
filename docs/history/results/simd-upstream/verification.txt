@@ -1,0 +1,11 @@
+webster: 740 CSV and JSONL rows
+compat: 196 CSV and JSONL rows
+micro: 950 CSV and JSONL rows
+corpus-heldout: 11760 CSV and JSONL rows
+corpus-silesia: 3360 CSV and JSONL rows
+experiments/micro: 150 CSV and JSONL rows
+experiments/corpus-heldout: 2100 CSV and JSONL rows
+runtime-control/webster: 80 CSV and JSONL rows
+kernel-fallback/webster: 80 CSV and JSONL rows
+runtime-control/immediate-parent/webster: 40 CSV and JSONL rows
+30 build/test logs including the two follow-up prototypes

@@ -1,0 +1,26 @@
+package main
+
+import (
+	"crypto/sha256"
+	"fmt"
+	"simd/archsimd"
+)
+
+//go:noinline
+func scalar(data []byte) byte {
+	return sha256.Sum256(data)[0]
+}
+
+//go:noinline
+func wideThenScalar(x *[8]uint32, data []byte) byte {
+	v := archsimd.LoadUint32x8Array(x)
+	v.Add(archsimd.BroadcastUint32x8(17)).StoreArray(x)
+	return scalar(data)
+}
+
+func main() {
+	if archsimd.X86.AVX2() {
+		var x [8]uint32
+		fmt.Println(wideThenScalar(&x, []byte("Padat boundary probe")), x[0])
+	}
+}

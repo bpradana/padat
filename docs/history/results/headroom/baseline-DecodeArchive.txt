@@ -1,0 +1,55 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       6	 142101805 ns/op	 230.54 MB/s	 4569104 B/op	     290 allocs/op
+BenchmarkDecodeArchive 	       6	 146803974 ns/op	 223.16 MB/s	 4571965 B/op	     289 allocs/op
+BenchmarkDecodeArchive 	       6	 144559906 ns/op	 226.62 MB/s	 4570002 B/op	     289 allocs/op
+PASS
+File: profile.test
+Build ID: 77ca4be74620b06668aac6b827d394120f56d31d
+Type: cpu
+Time: 2026-12-08 01:35:56 UTC
+Duration: 3.23s, Total samples = 3.04s (94.25%)
+Showing nodes accounting for 3.01s, 99.01% of 3.04s total
+Dropped 12 nodes (cum <= 0.02s)
+Showing top 18 nodes out of 43
+      flat  flat%   sum%        cum   cum%
+     0.64s 21.05% 21.05%      2.05s 67.43%  padat.(*decodeWorkspace).decodeLZ
+     0.47s 15.46% 36.51%      0.47s 15.46%  crypto/internal/fips140/sha256.blockSHANI
+     0.43s 14.14% 50.66%      0.98s 32.24%  padat.decodeInterleavedANS
+     0.30s  9.87% 60.53%      0.30s  9.87%  runtime.memmove
+     0.24s  7.89% 68.42%      0.24s  7.89%  padat.renormalizeANS (inline)
+     0.23s  7.57% 75.99%      0.23s  7.57%  padat.(*bitLane).get
+     0.23s  7.57% 83.55%      0.23s  7.57%  padat.ansAdvance (inline)
+     0.11s  3.62% 87.17%      0.11s  3.62%  padat.(*cursor).take (inline)
+     0.07s  2.30% 89.47%      0.07s  2.30%  padat.(*model).transitions (inline)
+     0.06s  1.97% 91.45%      0.08s  2.63%  padat.takePackedCommand
+     0.05s  1.64% 93.09%      0.38s 12.50%  padat.(*decodeWorkspace).decodePlanes
+     0.04s  1.32% 94.41%      0.17s  5.59%  padat.historyView.copyFrom (inline)
+     0.03s  0.99% 95.39%      0.03s  0.99%  hash/crc32.castagnoliSSE42Triple
+     0.03s  0.99% 96.38%      0.03s  0.99%  padat.(*cursor).byte (inline)
+     0.02s  0.66% 97.04%      0.02s  0.66%  padat.(*cursor).u
+     0.02s  0.66% 97.70%      0.02s  0.66%  padat.(*recentOffsets).push (inline)
+     0.02s  0.66% 98.36%      0.02s  0.66%  padat.historyView.size (inline)
+     0.02s  0.66% 99.01%      0.02s  0.66%  runtime.memclrNoHeapPointers
+File: profile.test
+Build ID: 77ca4be74620b06668aac6b827d394120f56d31d
+Type: alloc_space
+Time: 2026-12-08 01:35:59 UTC
+Showing nodes accounting for 127.34MB, 99.61% of 127.84MB total
+Dropped 1 node (cum <= 0.64MB)
+Showing top 12 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+   65.03MB 50.86% 50.86%    65.03MB 50.86%  padat.resize[go.shape.uint8] (inline)
+   37.15MB 29.06% 79.92%    37.15MB 29.06%  os.readFileContents
+   23.13MB 18.09% 98.01%    88.16MB 68.96%  padat.readContainer
+    1.16MB   0.9% 98.92%     1.16MB   0.9%  runtime/pprof.StartCPUProfile
+    0.88MB  0.69% 99.61%     0.88MB  0.69%  compress/flate.NewWriter (inline)
+         0     0% 99.61%     0.88MB  0.69%  compress/gzip.(*Writer).Write
+         0     0% 99.61%     1.16MB   0.9%  main.main
+         0     0% 99.61%    37.15MB 29.06%  os.ReadFile
+         0     0% 99.61%    25.99MB 20.33%  padat.(*decodeWorkspace).decodeLZ
+         0     0% 99.61%     5.65MB  4.42%  padat.(*decodeWorkspace).decodePlanes
+         0     0% 99.61%   125.31MB 98.01%  padat.BenchmarkDecodeArchive
+         0     0% 99.61%    74.84MB 58.54%  padat.Decompress

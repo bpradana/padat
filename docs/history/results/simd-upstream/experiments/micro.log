@@ -1,0 +1,500 @@
+dec10-flag, trial 1
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	12165768	         9.563 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4654131	        25.48 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     225	    533517 ns/op	 491.35 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 1
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10565384	        10.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4331690	        28.02 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     212	    547576 ns/op	 478.74 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 1
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10867550	        10.13 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4418888	        26.65 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     211	    547447 ns/op	 478.85 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 1
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11730775	         9.425 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4687886	        26.21 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     100	   1293618 ns/op	 202.64 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 1
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10975293	        10.59 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4409904	        26.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     127	    948117 ns/op	 276.49 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 2
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11531004	         9.483 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4739190	        25.46 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     219	    541114 ns/op	 484.45 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 2
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11541715	         9.495 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4721504	        25.59 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     136	    876533 ns/op	 299.07 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 2
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11407351	         9.379 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4764786	        25.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	      97	   1226969 ns/op	 213.65 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 2
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10946203	        10.14 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4467756	        26.92 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     210	    655700 ns/op	 399.79 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 2
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10769725	        10.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4273101	        28.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     220	    541182 ns/op	 484.39 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 3
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10817424	        10.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4400227	        27.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     217	    545303 ns/op	 480.73 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 3
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11456829	         9.663 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4493990	        25.62 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	      91	   1187322 ns/op	 220.79 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 3
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11347616	         9.411 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4740126	        25.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     130	    915327 ns/op	 286.39 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 3
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10427737	        10.17 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4730956	        25.37 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     217	    547985 ns/op	 478.38 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 3
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10837472	        10.82 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4297534	        27.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     222	    534753 ns/op	 490.22 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 4
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10094912	        10.30 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4518412	        26.56 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     206	    577162 ns/op	 454.19 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 4
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10216636	        10.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4236534	        27.98 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     223	    536233 ns/op	 488.86 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 4
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11332638	         9.406 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4763778	        25.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     223	    534449 ns/op	 490.49 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 4
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11326168	         9.420 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4385156	        25.80 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     134	    889865 ns/op	 294.59 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 4
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11555586	         9.432 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4738627	        25.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     100	   1556044 ns/op	 168.47 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 5
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11017287	         9.715 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4741916	        26.20 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     129	    912137 ns/op	 287.40 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 5
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11512586	         9.698 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4733781	        25.71 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     217	    538371 ns/op	 486.92 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 5
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10685298	        10.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4358367	        27.78 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     222	    535196 ns/op	 489.81 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 5
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10981496	        10.07 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4483581	        26.74 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     217	    539640 ns/op	 485.78 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 5
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11508302	         9.355 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4683439	        25.12 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     100	   1173944 ns/op	 223.30 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 6
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10321426	        11.10 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4701334	        25.33 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     135	    880679 ns/op	 297.66 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 6
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11543295	         9.487 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4675888	        25.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	      96	   1189426 ns/op	 220.40 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 6
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10927954	        10.03 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4525436	        26.88 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     218	    538931 ns/op	 486.41 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 6
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10598794	        10.25 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4321864	        27.74 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     213	    546760 ns/op	 479.45 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 6
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11357982	         9.466 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4785572	        25.43 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     222	    535578 ns/op	 489.46 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 7
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10619851	        10.18 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4334924	        33.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     222	    532179 ns/op	 492.59 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 7
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10944009	        10.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4472323	        26.85 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     214	    544298 ns/op	 481.62 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 7
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11722636	         9.496 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4701849	        25.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     100	   1181160 ns/op	 221.94 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 7
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11686533	         9.421 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4620073	        25.94 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     135	    881796 ns/op	 297.28 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 7
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11055520	         9.516 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4793078	        25.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     220	    547533 ns/op	 478.77 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 8
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10770163	        14.55 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4286023	        27.91 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     170	    636036 ns/op	 412.15 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 8
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11897239	         9.382 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4708534	        25.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     226	    530150 ns/op	 494.47 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 8
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10975399	         9.616 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4732509	        25.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     135	    877656 ns/op	 298.69 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 8
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11718363	         9.382 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4699220	        25.29 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     100	   1183296 ns/op	 221.54 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 8
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10533018	        10.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4409574	        26.90 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     217	    541842 ns/op	 483.80 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 9
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11804564	         9.561 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4378057	        26.28 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	      99	   1198456 ns/op	 218.73 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 9
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11632932	        11.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4747180	        25.27 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     136	    877469 ns/op	 298.75 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 9
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11381779	         9.402 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4754886	        25.34 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     223	    545057 ns/op	 480.95 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 9
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10632792	        10.15 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4310961	        27.79 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     223	    532387 ns/op	 492.39 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 9
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10523739	        10.19 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4501309	        26.72 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     223	    535195 ns/op	 489.81 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans, trial 10
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11644588	         9.381 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4788561	        25.24 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	      84	   1193336 ns/op	 219.67 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket-fingerprint-only, trial 10
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10820773	        10.16 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4528389	        26.65 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     208	    554636 ns/op	 472.64 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-bucket, trial 10
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	10512880	        10.23 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4233552	        28.04 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     218	    537645 ns/op	 487.58 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-flag, trial 10
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11698100	         9.395 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4802096	        25.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     218	    543655 ns/op	 482.19 MB/s	       0 B/op	       0 allocs/op
+PASS
+
+dec10-rans-register-pack, trial 10
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkStudyBucket/Reject         	11793952	         9.353 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyBucket/Verify         	 4762641	        25.43 ns/op	       0 B/op	       0 allocs/op
+BenchmarkStudyWordANS               	     132	    894013 ns/op	 293.22 MB/s	       0 B/op	       0 allocs/op
+PASS
+

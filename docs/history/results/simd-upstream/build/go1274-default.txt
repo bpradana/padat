@@ -1,0 +1,15 @@
+ok  	padat	4.270s
+ok  	padat/cmd/padat	0.039s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.011s
+/tmp/padat-upstream-check/study/bin/go1274-default: go1.27.4
+	path	padat/cmd/padat
+	mod	padat	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,tlssecpmlkem=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOOS=linux
+	build	GOAMD64=v1

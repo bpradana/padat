@@ -1,0 +1,60 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	1052833552 ns/op	  31.12 MB/s	15578520 B/op	     351 allocs/op
+BenchmarkEncodeCorpus 	       1	1045860480 ns/op	  31.32 MB/s	15556848 B/op	     335 allocs/op
+BenchmarkEncodeCorpus 	       1	1042638958 ns/op	  31.42 MB/s	15578128 B/op	     339 allocs/op
+PASS
+File: final.test
+Build ID: 6516745db8b6de40811f2154aed341c9aeac12c6
+Type: cpu
+Time: 2026-12-08 03:33:46 UTC
+Duration: 3.38s, Total samples = 3.16s (93.59%)
+Showing nodes accounting for 3.12s, 98.73% of 3.16s total
+Dropped 13 nodes (cum <= 0.02s)
+Showing top 20 nodes out of 51
+      flat  flat%   sum%        cum   cum%
+     1.52s 48.10% 48.10%      1.59s 50.32%  padat.rollingView.lookupBeyond
+     0.74s 23.42% 71.52%      0.76s 24.05%  padat.(*rollingIndex).add
+     0.25s  7.91% 79.43%      0.25s  7.91%  padat.encodeANSFour
+     0.12s  3.80% 83.23%      1.78s 56.33%  padat.(*matchWorkspace).parseRolling
+     0.09s  2.85% 86.08%      0.09s  2.85%  crypto/internal/fips140/sha256.blockSHANI
+     0.06s  1.90% 87.97%      0.06s  1.90%  padat.matchLength (inline)
+     0.05s  1.58% 89.56%      0.28s  8.86%  padat.(*lzBuffers).encode
+     0.04s  1.27% 90.82%      0.04s  1.27%  runtime.memmove
+     0.03s  0.95% 91.77%      0.03s  0.95%  internal/runtime/syscall.Syscall6
+     0.03s  0.95% 92.72%      0.03s  0.95%  padat.(*bitLane).put (inline)
+     0.03s  0.95% 93.67%      0.17s  5.38%  padat.encodePlanesInto
+     0.03s  0.95% 94.62%      0.03s  0.95%  padat.histogram (inline)
+     0.03s  0.95% 95.57%      1.12s 35.44%  padat.rollingView.lookup (inline)
+     0.03s  0.95% 96.52%      0.03s  0.95%  runtime.duffcopy
+     0.02s  0.63% 97.15%      0.02s  0.63%  math.archLog
+     0.02s  0.63% 97.78%      0.02s  0.63%  runtime.asyncPreempt
+     0.02s  0.63% 98.42%      0.03s  0.95%  slices.symMergeCmpFunc[go.shape.int]
+     0.01s  0.32% 98.73%      0.03s  0.95%  padat.entropyBits
+         0     0% 98.73%      0.09s  2.85%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 98.73%      0.09s  2.85%  crypto/internal/fips140/sha256.block
+File: final.test
+Build ID: 6516745db8b6de40811f2154aed341c9aeac12c6
+Type: alloc_space
+Time: 2026-12-08 03:33:50 UTC
+Showing nodes accounting for 134.74MB, 98.50% of 136.78MB total
+Dropped 4 nodes (cum <= 0.68MB)
+Showing top 15 nodes out of 34
+      flat  flat%   sum%        cum   cum%
+   93.75MB 68.54% 68.54%    93.75MB 68.54%  os.readFileContents
+   16.08MB 11.75% 80.29%    16.08MB 11.75%  padat.newRollingIndex (inline)
+    9.72MB  7.11% 87.40%     9.72MB  7.11%  padat.(*matchWorkspace).parseRolling
+    3.65MB  2.67% 90.07%     7.83MB  5.73%  padat.packSectionChoice
+    3.27MB  2.39% 92.46%     7.99MB  5.84%  padat.(*lzBuffers).encode
+    2.90MB  2.12% 94.58%    18.97MB 13.87%  padat.CompressWithStats
+    1.73MB  1.26% 95.84%     2.77MB  2.02%  padat.encodeANSFour
+    1.61MB  1.18% 97.01%     1.61MB  1.18%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    1.16MB  0.85% 97.86%     1.16MB  0.85%  runtime/pprof.StartCPUProfile
+    0.88MB  0.64% 98.50%     1.41MB  1.03%  compress/flate.NewWriter (inline)
+         0     0% 98.50%     1.16MB  0.85%  main.main
+         0     0% 98.50%    93.75MB 68.54%  os.ReadFile
+         0     0% 98.50%     9.72MB  7.11%  padat.(*matchWorkspace).parse
+         0     0% 98.50%   112.72MB 82.41%  padat.BenchmarkEncodeCorpus
+         0     0% 98.50%    18.97MB 13.87%  padat.Compress

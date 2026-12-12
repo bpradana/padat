@@ -1,0 +1,41 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	       6	 381117468 ns/op	 108.78 MB/s	 1901808 B/op	     347 allocs/op
+PASS
+File: go1274-flag.test
+Build ID: ee946325546505b49ebb2ce0a41b0cadfc3cac07
+Type: cpu
+Time: 2026-12-11 10:30:56 UTC
+Duration: 2.84s, Total samples = 2.79s (98.18%)
+Showing nodes accounting for 2.74s, 98.21% of 2.79s total
+Dropped 28 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     1.91s 68.46% 68.46%      1.91s 68.46%  crypto/internal/fips140/sha256.blockSHANI
+     0.28s 10.04% 78.49%      0.75s 26.88%  padat.(*decodeWorkspace).decodeLZ
+     0.14s  5.02% 83.51%      0.14s  5.02%  runtime.memmove
+     0.10s  3.58% 87.10%      0.10s  3.58%  padat.(*bitLane).get
+     0.10s  3.58% 90.68%      0.11s  3.94%  padat.decodeWordANS
+     0.07s  2.51% 93.19%      0.11s  3.94%  padat.copyMatch (inline)
+     0.05s  1.79% 94.98%      0.07s  2.51%  padat.takePackedCommand
+     0.04s  1.43% 96.42%      0.04s  1.43%  padat.(*recentOffsets).push (inline)
+     0.02s  0.72% 97.13%      0.02s  0.72%  padat.(*cursor).u
+     0.02s  0.72% 97.85%      0.02s  0.72%  padat.(*model).transitions (inline)
+     0.01s  0.36% 98.21%      0.15s  5.38%  padat.decodeANSFour
+         0     0% 98.21%      0.07s  2.51%  bufio.(*Reader).Read
+         0     0% 98.21%      0.07s  2.51%  bytes.(*Reader).Read
+         0     0% 98.21%      1.91s 68.46%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 98.21%      1.91s 68.46%  crypto/internal/fips140/sha256.block
+         0     0% 98.21%      0.07s  2.51%  io.ReadAtLeast
+         0     0% 98.21%      0.07s  2.51%  io.ReadFull (inline)
+         0     0% 98.21%      0.04s  1.43%  padat.(*decodedHistory).add (inline)
+         0     0% 98.21%      2.78s 99.64%  padat.BenchmarkDecodeArchive
+         0     0% 98.21%      2.25s 80.65%  padat.Decompress (inline)
+         0     0% 98.21%      0.53s 19.00%  padat.Inspect (inline)
+         0     0% 98.21%      0.07s  2.51%  padat.checkedReader.Read
+         0     0% 98.21%      2.78s 99.64%  padat.readContainer
+         0     0% 98.21%      0.07s  2.51%  padat.readContainer.func1
+         0     0% 98.21%      0.15s  5.38%  padat.sectionInto
+         0     0% 98.21%      2.78s 99.64%  testing.(*B).run1.func1
+         0     0% 98.21%      2.78s 99.64%  testing.(*B).runN

@@ -1,0 +1,76 @@
+Build, unit tests, vet and race detector
+go version go1.25.5 linux/amd64
+ok  	padat	1.331s
+ok  	padat/cmd/padat	0.010s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.003s
+ok  	padat	13.262s
+ok  	padat/cmd/padat	1.053s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	1.021s
+
+Six fuzz targets
+
+Container
+fuzz: elapsed: 0s, gathering baseline coverage: 0/266 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 266/266 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 33209 (11067/sec), new interesting: 36 (total: 302)
+fuzz: elapsed: 6s, execs: 82876 (16558/sec), new interesting: 65 (total: 331)
+fuzz: elapsed: 6s, execs: 82876 (0/sec), new interesting: 65 (total: 331)
+PASS
+ok  	padat	6.196s
+
+Program
+fuzz: elapsed: 0s, gathering baseline coverage: 0/146 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 146/146 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 118545 (39512/sec), new interesting: 1 (total: 147)
+fuzz: elapsed: 6s, execs: 227612 (36352/sec), new interesting: 6 (total: 152)
+fuzz: elapsed: 6s, execs: 227612 (0/sec), new interesting: 6 (total: 152)
+PASS
+ok  	padat	6.083s
+
+DictionaryBlock
+fuzz: elapsed: 0s, gathering baseline coverage: 0/149 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 149/149 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 97520 (32497/sec), new interesting: 5 (total: 154)
+fuzz: elapsed: 6s, execs: 190456 (30959/sec), new interesting: 8 (total: 157)
+fuzz: elapsed: 6s, execs: 190456 (0/sec), new interesting: 8 (total: 157)
+PASS
+ok  	padat	6.081s
+
+Transforms
+fuzz: elapsed: 0s, gathering baseline coverage: 0/178 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 178/178 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 81042 (27007/sec), new interesting: 3 (total: 181)
+fuzz: elapsed: 6s, execs: 161120 (26692/sec), new interesting: 5 (total: 183)
+fuzz: elapsed: 6s, execs: 161120 (0/sec), new interesting: 5 (total: 183)
+PASS
+ok  	padat	6.149s
+
+PackedDictionary
+fuzz: elapsed: 0s, gathering baseline coverage: 0/89 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 89/89 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 49035 (16340/sec), new interesting: 4 (total: 93)
+fuzz: elapsed: 6s, execs: 126779 (25917/sec), new interesting: 14 (total: 103)
+fuzz: elapsed: 6s, execs: 126779 (0/sec), new interesting: 14 (total: 103)
+PASS
+ok  	padat	6.142s
+
+WordEntropy
+fuzz: elapsed: 0s, gathering baseline coverage: 0/55 completed
+fuzz: elapsed: 0s, gathering baseline coverage: 55/55 completed, now fuzzing with 2 workers
+fuzz: elapsed: 3s, execs: 97993 (32660/sec), new interesting: 2 (total: 57)
+fuzz: elapsed: 6s, execs: 201101 (34368/sec), new interesting: 13 (total: 68)
+fuzz: elapsed: 6s, execs: 201101 (0/sec), new interesting: 13 (total: 68)
+PASS
+ok  	padat	6.112s
+
+Compatibility and cross-architecture verification
+b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a  /tmp/padat-headroom-base/final-byte-entropy.out
+b24c37886142e11d0ee687db6ab06f936207aa7f2ea1fd1d9a36763c7a507e6a  /tmp/padat-headroom-base/final-classic-lanes.out
+PASS
+verified
+386 archive is byte-identical
+PASS
+verified
+arm64 archive is byte-identical

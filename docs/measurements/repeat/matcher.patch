@@ -1,0 +1,113 @@
+--- a/src/block.rs
++++ b/src/block.rs
+@@ -22,6 +22,7 @@
+ 
+ #[derive(Default)]
+ pub(crate) struct Encoder {
++    shallow: Vec<[u32; 2]>,
+     heads: Vec<[u32; 4]>,
+     long: Vec<u32>,
+     lanes: [Vec<u8>; 3],
+@@ -121,7 +122,7 @@
+     (word.wrapping_mul(0x9e37_79b1) >> 16) as usize
+ }
+ 
+-fn insert(entry: &mut [u32; 4], pos: usize, depth: usize) {
++fn insert(entry: &mut [u32], pos: usize, depth: usize) {
+     for i in (1..depth).rev() {
+         entry[i] = entry[i - 1];
+     }
+@@ -155,23 +156,39 @@
+         if let Some(block) = structured(input) {
+             return block;
+         }
+-        if mode == Mode::Fast && noise(input) {
++        if input.len() <= 12 || (mode == Mode::Fast && noise(input)) {
+             return Block {
+                 kind: RAW,
+                 payload: input.to_vec(),
+             };
+         }
+-        let depth = match mode {
+-            Mode::Fast => 1,
+-            Mode::Balanced => 2,
+-            Mode::High | Mode::Extreme => 4,
++        match mode {
++            Mode::Fast => self.encode_lz::<1, false>(input),
++            Mode::Balanced => self.encode_lz::<2, false>(input),
++            Mode::High => self.encode_lz::<4, false>(input),
++            Mode::Extreme => self.encode_lz::<4, true>(input),
++        }
++    }
++
++    fn encode_lz<const DEPTH: usize, const EXTREME: bool>(&mut self, input: &[u8]) -> Block {
++        let deep = DEPTH == 4;
++        let mode = if EXTREME {
++            Mode::Extreme
++        } else if deep {
++            Mode::High
++        } else if DEPTH == 2 {
++            Mode::Balanced
++        } else {
++            Mode::Fast
+         };
+-        let deep = matches!(mode, Mode::High | Mode::Extreme);
+-        self.heads.resize(TABLE, [0; 4]);
+-        self.heads.fill([0; 4]);
+         if deep {
++            self.heads.resize(TABLE, [0; 4]);
++            self.heads.fill([0; 4]);
+             self.long.resize(TABLE, 0);
+             self.long.fill(0);
++        } else {
++            self.shallow.resize(TABLE, [0; 2]);
++            self.shallow.fill([0; 2]);
+         }
+         for lane in &mut self.lanes {
+             lane.clear();
+@@ -181,9 +198,15 @@
+         let mut literal = 0;
+         while input.len() - at >= MATCH_MIN {
+             let word = read_word(&input[at..]);
+-            let entry = &mut self.heads[slot(word)];
+-            let prior = *entry;
+-            insert(entry, at, depth);
++            let key = slot(word);
++            let mut prior = [0; 4];
++            let entry: &mut [u32] = if deep {
++                &mut self.heads[key]
++            } else {
++                &mut self.shallow[key]
++            };
++            prior[..entry.len()].copy_from_slice(entry);
++            insert(entry, at, DEPTH);
+ 
+             let alt = if deep && input.len() - at >= 8 {
+                 std::mem::replace(&mut self.long[long_slot(&input[at..])], at as u32 + 1)
+@@ -197,9 +220,9 @@
+             };
+             let deep_candidates = [repeat, prior[0], alt, prior[1], prior[2], prior[3]];
+             let candidates = if deep {
+-                &deep_candidates[..depth + 2]
+-            } else {
+-                &prior[..depth]
++                &deep_candidates[..DEPTH + 2]
++            } else {
++                &prior[..DEPTH]
+             };
+             let mut best = 0;
+             let mut distance = 0;
+@@ -260,7 +283,12 @@
+             };
+             for p in (at + 1..limit).step_by(step) {
+                 let key = slot(read_word(&input[p..]));
+-                insert(&mut self.heads[key], p, depth);
++                let entry: &mut [u32] = if deep {
++                    &mut self.heads[key]
++                } else {
++                    &mut self.shallow[key]
++                };
++                insert(entry, p, DEPTH);
+                 if deep && input.len() - p >= 8 {
+                     self.long[long_slot(&input[p..])] = p as u32 + 1;
+                 }

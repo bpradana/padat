@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Run the isolated AMD64 Padat SIMD matrix, preserving verified raw samples."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+DIAGNOSTICS = {
+    "default": "",
+    "sha-off": "cpu.sha=off",
+    "preempt-off": "asyncpreemptoff=1",
+    "sha-preempt-off": "cpu.sha=off,asyncpreemptoff=1",
+    "avx2-off": "cpu.avx2=off",
+    "xsavec-off": "cpu.xsavec=off",
+}
+MODES = ("default", "flag", "bucket", "rans", "combined", "nosimdstable")
+
+
+def command(args, env=None, stderr=subprocess.PIPE):
+    result = subprocess.run(args, env=env, stdout=subprocess.PIPE, stderr=stderr, text=True)
+    if result.returncode:
+        raise RuntimeError(f"{shlex.join(map(str, args))}: {result.stderr or result.returncode}")
+    return result.stdout
+
+
+def digest(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def verify(original, restored, expected):
+    subprocess.run(["cmp", "--", original, restored], check=True)
+    if digest(restored) != expected:
+        raise RuntimeError(f"SHA-256 mismatch for {original}")
+
+
+def ordered(items, run):
+    offset = run % len(items)
+    rotated = items[offset:] + items[:offset]
+    return rotated if run % 2 == 0 else rotated[::-1]
+
+
+class Study:
+    def __init__(self, args, scratch):
+        self.args = args
+        self.scratch = scratch
+        self.out = args.out.resolve()
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.archive = scratch / "sample.pdt"
+        self.restored = scratch / "restored"
+        self.telemetry = scratch / "telemetry.json"
+        self.environment = dict(os.environ, GOMAXPROCS="1")
+        self.pin = ["taskset", "-c", str(args.cpu)]
+        self.timer = args.bin.resolve() / "time-linux"
+        self.variants = {}
+        modes = ("default", "flag", "nosimdstable") if args.phase == "webster" else MODES
+        if args.variants:
+            modes = args.variants
+        for label in args.labels:
+            for mode in modes:
+                exe = args.bin.resolve() / f"{label}-{mode}"
+                if exe.is_file():
+                    self.variants[(label, mode)] = exe
+                elif mode != "nosimdstable":
+                    raise FileNotFoundError(exe)
+        if not self.variants:
+            raise ValueError("no selected build variants were found")
+        (self.out / f"host-{args.phase}.txt").write_text(
+            shlex.join(sys.argv) + "\n" + command(self.pin + ["lscpu"]))
+        self.unsupported = set()
+        if args.phase in ("webster", "compat"):
+            empty = scratch / "empty"
+            empty.touch()
+            fixture = scratch / "features.pdt"
+            codec = next(iter(self.variants.values()))
+            command(self.pin + [codec, "compress", empty, "-o", fixture,
+                               "--workers", "1", "--mode", "balanced", "--seed", "42"],
+                    self.env(""))
+            for select, exe in self.variants.items():
+                for mode, setting in DIAGNOSTICS.items():
+                    if args.diagnostics and mode not in args.diagnostics:
+                        continue
+                    probe = subprocess.run(self.pin + [exe, "verify", fixture],
+                                           env=self.env(setting), text=True, capture_output=True)
+                    if re.search(r"GODEBUG:.*(?:unknown cpu feature|can(?: ?not) (?:enable|disable))",
+                                 probe.stderr, re.IGNORECASE):
+                        self.unsupported.add((select, mode))
+                        with (self.out / "unsupported.txt").open("a") as f:
+                            print(args.phase, select, mode, probe.stderr.strip(), file=f)
+                    elif probe.returncode:
+                        raise RuntimeError(f"verify failed for {exe}: {probe.stderr}")
+
+    def env(self, debug):
+        return dict(self.environment, GODEBUG=debug)
+
+    def timed(self, exe, operation, source, destination, debug, original_size=0):
+        argv = [exe, operation, source, "-o", destination]
+        if operation == "compress":
+            argv += ["--mode", "balanced", "--workers", "1", "--seed", "42"]
+        else:
+            argv += ["--max-output", str(max(1, original_size))]
+        return json.loads(command(self.pin + [self.timer] + argv, self.env(debug)))
+
+    def allocations(self, exe, original, source_hash, debug):
+        result = {}
+        for op, source, dest in (("compress", original, self.archive),
+                                 ("decompress", self.archive, self.restored)):
+            argv = [exe, op, source, "-o", dest, "--stats", self.telemetry]
+            if op == "compress":
+                argv += ["--mode", "balanced", "--workers", "1", "--seed", "42"]
+            else:
+                argv += ["--max-output", str(max(1, original.stat().st_size))]
+            command(self.pin + argv, self.env(debug))
+            stats = json.loads(self.telemetry.read_text())
+            result[op] = {key: stats[key] for key in ("Allocations", "AllocatedBytes")}
+        verify(original, self.restored, source_hash)
+        return result
+
+    def webster(self):
+        args = self.args
+        size = args.original.stat().st_size
+        source_hash = digest(args.original)
+        archive_hash = digest(args.archive)
+        cases = [(label, mode, debug) for label, mode in self.variants
+                 for debug in DIAGNOSTICS
+                 if (not args.diagnostics or debug in args.diagnostics)
+                 and ((label, mode), debug) not in self.unsupported]
+        if not cases:
+            raise ValueError("no selected diagnostics are supported")
+        for run in range(args.repeat):
+            for label, mode, debug in ordered(cases, run):
+                row = self.timed(self.variants[(label, mode)], "decompress", args.archive,
+                                 self.restored, DIAGNOSTICS[debug], size)
+                verify(args.original, self.restored, source_hash)
+                yield dict(row, phase="webster", file="webster", toolchain=label, variant=mode,
+                           diagnostic=debug, trial=run + 1, original_bytes=size,
+                           archive_bytes=args.archive.stat().st_size, archive_sha256=archive_hash,
+                           original_sha256=source_hash, throughput_mib_s=size / 2**20 / row["wall_s"])
+
+    def corpus(self):
+        args = self.args
+        hashes = {}
+        allocation_stats = {}
+        inputs = sorted(p for p in args.corpus.rglob("*") if p.is_file() and not p.name.startswith("."))
+        if not inputs:
+            raise ValueError(f"no corpus files found in {args.corpus}")
+        for i, original in enumerate(inputs):
+            data_hash = digest(original)
+            size = original.stat().st_size
+            representatives = {}
+            print(f"{args.corpus.name}/{original.relative_to(args.corpus)}", flush=True)
+            for run in range(args.repeat):
+                for label, mode in ordered(list(self.variants), i + run):
+                    exe = self.variants[label, mode]
+                    ey = (label, mode)
+                    if run == 0:
+                        allocation_stats[ey] = self.allocations(exe, original, data_hash, "")
+                    enc = self.timed(exe, "compress", original, self.archive, "")
+                    archive_hash = digest(self.archive)
+                    expected = hashes.setdefault((label, original), archive_hash)
+                    if expected != archive_hash:
+                        raise RuntimeError(f"archive differs within {label}: {original} ({mode})")
+                    archived = self.archive.stat().st_size
+                    if run == 0 and mode == "default" and archive_hash not in representatives:
+                        candidate = self.scratch / f"representative-{label}.pdt"
+                        shutil.copyfile(self.archive, candidate)
+                        representatives[archive_hash] = (label, candidate)
+                    dec = self.timed(exe, "decompress", self.archive, self.restored, "", size)
+                    verify(original, self.restored, data_hash)
+                    for op, row in (("compress", enc), ("decompress", dec)):
+                        yield dict(row, phase=op, file=str(original.relative_to(args.corpus)),
+                                   toolchain=label, variant=mode, diagnostic="default", trial=run + 1,
+                                   original_bytes=size, archive_bytes=archived,
+                                   original_sha256=data_hash, archive_sha256=archive_hash,
+                                   throughput_mib_s=size / 2**20 / row["wall_s"],
+                                   **allocation_stats[ey][op])
+            # Archives identical across toolchains are already covered by every
+            # decoder. Explicitly cross-check every distinct representation.
+            if len(representatives) > 1:
+                for archive_hash, (origin, archive) in representatives.items():
+                    inspector = self.variants[(origin, "default")]
+                    metadata = command(self.pin + [inspector, "inspect", archive], self.env(""))
+                    with (self.out / f"cross-format-{args.corpus.name}.jsonl").open("a") as f:
+                        json.dump({"file": str(original.relative_to(args.corpus)), "toolchain": origin,
+                                   "archive_sha256": archive_hash, "inspection": json.loads(metadata)}, f)
+                        f.write("\n")
+                    for (label, mode), exe in self.variants.items():
+                        self.timed(exe, "decompress", archive, self.restored, "", size)
+                        verify(original, self.restored, data_hash)
+                        yield dict(phase="cross-decode", file=str(original.relative_to(args.corpus)),
+                                   toolchain=label, variant=mode, diagnostic=origin,
+                                   original_bytes=size, original_sha256=data_hash,
+                                   archive_bytes=archive.stat().st_size, archive_sha256=archive_hash)
+            for _, archive in representatives.values():
+                archive.unlink()
+
+    def compat(self):
+        args = self.args
+        expected = digest(args.original)
+        size = args.original.stat().st_size
+        by_label = {}
+        preserved = {}
+        for (label, mode), exe in self.variants.items():
+            for debug in ("default", "avx2-off"):
+                if ((label, mode), debug) in self.unsupported:
+                    continue
+                self.timed(exe, "compress", args.original, self.archive, DIAGNOSTICS[debug])
+                encoded = digest(self.archive)
+                if by_label.setdefault(label, encoded) != encoded:
+                    raise RuntimeError(f"archive changed in {label}-{mode} {debug}")
+                self.timed(exe, "decompress", self.archive, self.restored, DIAGNOSTICS[debug], size)
+                verify(args.original, self.restored, expected)
+                if debug == "default" and label not in preserved:
+                    file = self.scratch / f"{label}.pdt"
+                    self.archive.replace(file)
+                    preserved[label] = file
+                yield {"phase": "roundtrip", "toolchain": label, "variant": mode,
+                       "diagnostic": debug, "archive_sha256": encoded, "original_sha256": expected}
+        for origin, archive in preserved.items():
+            for (label, mode), exe in self.variants.items():
+                self.timed(exe, "decompress", archive, self.restored, "", size)
+                verify(args.original, self.restored, expected)
+                yield {"phase": "cross-decode", "toolchain": label, "variant": mode,
+                       "diagnostic": origin, "archive_sha256": by_label[origin],
+                       "original_sha256": expected}
+
+    def micro(self):
+        self.environment["PADAT_STUDY_ORIGINAL"] = str(self.args.original.resolve())
+        controls = {"default", "flag", "nosimdstable"}
+        if self.args.bench:
+            cases = [(label, mode, self.args.bench) for label, mode in self.variants]
+        else:
+            # SHA after a long fill can leave a different register state on
+            # affected runtimes. Give each kernel its own test process.
+            plan = {
+                "^BenchmarkStudySHA$": controls,
+                "^BenchmarkStudyBucket$": controls | {"bucket", "combined"},
+                "^BenchmarkStudyWordANS$": controls | {"rans", "combined"},
+            }
+            cases = [(label, mode, pattern) for label, mode in self.variants
+                     for pattern, modes in plan.items() if mode in modes]
+        if not cases:
+            raise ValueError("no selected builds match the microbenchmark plan")
+        with (self.out / "micro.log").open("w") as logs:
+            for run in range(self.args.repeat):
+                for label, mode, pattern in ordered(cases, run):
+                    exe = self.variants[(label, mode)]
+                    bench = [f"{exe}.test", "-test.run=^$", f"-test.bench={pattern}",
+                             "-test.benchtime=100ms", "-test.benchmem"]
+                    result = command(self.pin + bench, self.env(""))
+                    print(f"{label}-{mode}, trial {run + 1}\n{result}", file=logs, flush=True)
+                    for line in result.splitlines():
+                        if not line.startswith("Benchmark"):
+                            continue
+                        parts = line.split()
+                        metrics = {name: float(value) for value, name in
+                                   zip(parts[2::2], parts[3::2], strict=True)}
+                        yield {"phase": "micro", "toolchain": label, "variant": mode, "trial": run + 1,
+                               "file": parts[0], "iterations": int(parts[1]), **metrics}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", choices=["webster", "corpus", "compat", "micro"])
+    parser.add_argument("--bin", type=Path, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--cpu", type=int, required=True)
+    parser.add_argument("--labels", nargs="+", required=True)
+    parser.add_argument("--original", type=Path)
+    parser.add_argument("--archive", type=Path)
+    parser.add_argument("--corpus", type=Path)
+    parser.add_argument("--repeat", type=int)
+    parser.add_argument("--variants", nargs="+", help="override the default build variants")
+    parser.add_argument("--bench", help="override the default Go microbenchmark plan")
+    parser.add_argument("--diagnostics", choices=tuple(DIAGNOSTICS), nargs="+",
+                        help="limit Webster to these diagnostics")
+    args = parser.parse_args()
+    if args.repeat is None:
+        args.repeat = 5 if args.phase == "corpus" else 10
+    if args.repeat < 1 or args.cpu not in os.sched_getaffinity(0):
+        parser.error("repeat must be positive and the selected CPU must be available")
+    if args.diagnostics and args.phase != "webster":
+        parser.error("--diagnostics is only available for Webster")
+    for labels in (args.labels, args.variants or []):
+        if len(labels) != len(set(labels)) or any(
+                not re.fullmatch(r"[A-Za-z0-9._-]+", name) for name in labels):
+            parser.error("build labels must be distinct and contain only letters, digits, . _ or -")
+    if os.uname().sysname != "Linux" or os.uname().machine != "x86_64":
+        parser.error("native Linux AMD64 is required")
+    if args.phase in ("webster", "compat") and not (args.original and args.archive):
+        parser.error("--original and --archive are required")
+    if args.phase == "micro" and args.original is None:
+        parser.error("--original is required")
+    if args.phase == "corpus" and not (args.corpus and args.corpus.is_dir()):
+        parser.error("a corpus directory is required")
+    prefix = f"corpus-{args.corpus.name}" if args.corpus else args.phase
+    jsonl = args.out / f"{prefix}.jsonl"
+    with tempfile.TemporaryDirectory() as scratch:
+        study = Study(args, Path(scratch))
+        with jsonl.open("w") as f:
+            for row in getattr(study, args.phase)():
+                print(json.dumps(row), file=f, flush=True)
+    with jsonl.open() as f:
+        rows = [json.loads(line) for line in f]
+    columns = sorted({key for row in rows for key in row})
+    with (args.out / f"{prefix}.csv").open("w", newline="") as f:
+        table = csv.DictWriter(f, fieldnames=columns)
+        table.writeheader()
+        table.writerows(rows)
+
+
+if __name__ == "__main__":
+    main()

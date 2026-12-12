@@ -1,0 +1,1117 @@
+0000000000489980 <runtime.asyncPreempt.abi0>:
+  489980:	55                   	push   %rbp
+  489981:	48 89 e5             	mov    %rsp,%rbp
+  489984:	9c                   	pushf
+  489985:	48 83 ec 70          	sub    $0x70,%rsp
+  489989:	48 89 04 24          	mov    %rax,(%rsp)
+  48998d:	48 89 4c 24 08       	mov    %rcx,0x8(%rsp)
+  489992:	48 89 54 24 10       	mov    %rdx,0x10(%rsp)
+  489997:	48 89 5c 24 18       	mov    %rbx,0x18(%rsp)
+  48999c:	48 89 74 24 20       	mov    %rsi,0x20(%rsp)
+  4899a1:	48 89 7c 24 28       	mov    %rdi,0x28(%rsp)
+  4899a6:	4c 89 44 24 30       	mov    %r8,0x30(%rsp)
+  4899ab:	4c 89 4c 24 38       	mov    %r9,0x38(%rsp)
+  4899b0:	4c 89 54 24 40       	mov    %r10,0x40(%rsp)
+  4899b5:	4c 89 5c 24 48       	mov    %r11,0x48(%rsp)
+  4899ba:	4c 89 64 24 50       	mov    %r12,0x50(%rsp)
+  4899bf:	4c 89 6c 24 58       	mov    %r13,0x58(%rsp)
+  4899c4:	4c 89 74 24 60       	mov    %r14,0x60(%rsp)
+  4899c9:	4c 89 7c 24 68       	mov    %r15,0x68(%rsp)
+  4899ce:	64 4c 8b 34 25 f8 ff 	mov    %fs:0xfffffffffffffff8,%r14
+  4899d5:	ff ff 
+  4899d7:	49 8b 46 30          	mov    0x30(%r14),%rax
+  4899db:	48 8b 80 d0 00 00 00 	mov    0xd0(%rax),%rax
+  4899e2:	80 3d 0f 51 30 00 01 	cmpb   $0x1,0x30510f(%rip)        # 78eaf8 <runtime.useXSAVEC>
+  4899e9:	75 22                	jne    489a0d <runtime.asyncPreempt.abi0+0x8d>
+  4899eb:	48 8d b8 1f 36 00 00 	lea    0x361f(%rax),%rdi
+  4899f2:	48 83 e7 c0          	and    $0xffffffffffffffc0,%rdi
+  4899f6:	8b 05 60 51 30 00    	mov    0x305160(%rip),%eax        # 78eb5c <runtime.xsaveMask>
+  4899fc:	31 d2                	xor    %edx,%edx
+  4899fe:	48 0f c7 27          	xsavec64 (%rdi)
+  489a02:	8b 9f 00 02 00 00    	mov    0x200(%rdi),%ebx
+  489a08:	e9 40 02 00 00       	jmp    489c4d <runtime.asyncPreempt.abi0+0x2cd>
+  489a0d:	48 8d 80 e0 35 00 00 	lea    0x35e0(%rax),%rax
+  489a14:	80 3d aa 5c 30 00 01 	cmpb   $0x1,0x305caa(%rip)        # 78f6c5 <internal/cpu.X86+0x45>
+  489a1b:	0f 84 00 01 00 00    	je     489b21 <runtime.asyncPreempt.abi0+0x1a1>
+  489a21:	80 3d 9a 5c 30 00 01 	cmpb   $0x1,0x305c9a(%rip)        # 78f6c2 <internal/cpu.X86+0x42>
+  489a28:	74 76                	je     489aa0 <runtime.asyncPreempt.abi0+0x120>
+  489a2a:	0f 11 00             	movups %xmm0,(%rax)
+  489a2d:	0f 11 48 40          	movups %xmm1,0x40(%rax)
+  489a31:	0f 11 90 80 00 00 00 	movups %xmm2,0x80(%rax)
+  489a38:	0f 11 98 c0 00 00 00 	movups %xmm3,0xc0(%rax)
+  489a3f:	0f 11 a0 00 01 00 00 	movups %xmm4,0x100(%rax)
+  489a46:	0f 11 a8 40 01 00 00 	movups %xmm5,0x140(%rax)
+  489a4d:	0f 11 b0 80 01 00 00 	movups %xmm6,0x180(%rax)
+  489a54:	0f 11 b8 c0 01 00 00 	movups %xmm7,0x1c0(%rax)
+  489a5b:	44 0f 11 80 00 02 00 	movups %xmm8,0x200(%rax)
+  489a62:	00 
+  489a63:	44 0f 11 88 40 02 00 	movups %xmm9,0x240(%rax)
+  489a6a:	00 
+  489a6b:	44 0f 11 90 80 02 00 	movups %xmm10,0x280(%rax)
+  489a72:	00 
+  489a73:	44 0f 11 98 c0 02 00 	movups %xmm11,0x2c0(%rax)
+  489a7a:	00 
+  489a7b:	44 0f 11 a0 00 03 00 	movups %xmm12,0x300(%rax)
+  489a82:	00 
+  489a83:	44 0f 11 a8 40 03 00 	movups %xmm13,0x340(%rax)
+  489a8a:	00 
+  489a8b:	44 0f 11 b0 80 03 00 	movups %xmm14,0x380(%rax)
+  489a92:	00 
+  489a93:	44 0f 11 b8 c0 03 00 	movups %xmm15,0x3c0(%rax)
+  489a9a:	00 
+  489a9b:	e9 50 02 00 00       	jmp    489cf0 <runtime.asyncPreempt.abi0+0x370>
+  489aa0:	c5 fe 7f 00          	vmovdqu %ymm0,(%rax)
+  489aa4:	c5 fe 7f 48 40       	vmovdqu %ymm1,0x40(%rax)
+  489aa9:	c5 fe 7f 90 80 00 00 	vmovdqu %ymm2,0x80(%rax)
+  489ab0:	00 
+  489ab1:	c5 fe 7f 98 c0 00 00 	vmovdqu %ymm3,0xc0(%rax)
+  489ab8:	00 
+  489ab9:	c5 fe 7f a0 00 01 00 	vmovdqu %ymm4,0x100(%rax)
+  489ac0:	00 
+  489ac1:	c5 fe 7f a8 40 01 00 	vmovdqu %ymm5,0x140(%rax)
+  489ac8:	00 
+  489ac9:	c5 fe 7f b0 80 01 00 	vmovdqu %ymm6,0x180(%rax)
+  489ad0:	00 
+  489ad1:	c5 fe 7f b8 c0 01 00 	vmovdqu %ymm7,0x1c0(%rax)
+  489ad8:	00 
+  489ad9:	c5 7e 7f 80 00 02 00 	vmovdqu %ymm8,0x200(%rax)
+  489ae0:	00 
+  489ae1:	c5 7e 7f 88 40 02 00 	vmovdqu %ymm9,0x240(%rax)
+  489ae8:	00 
+  489ae9:	c5 7e 7f 90 80 02 00 	vmovdqu %ymm10,0x280(%rax)
+  489af0:	00 
+  489af1:	c5 7e 7f 98 c0 02 00 	vmovdqu %ymm11,0x2c0(%rax)
+  489af8:	00 
+  489af9:	c5 7e 7f a0 00 03 00 	vmovdqu %ymm12,0x300(%rax)
+  489b00:	00 
+  489b01:	c5 7e 7f a8 40 03 00 	vmovdqu %ymm13,0x340(%rax)
+  489b08:	00 
+  489b09:	c5 7e 7f b0 80 03 00 	vmovdqu %ymm14,0x380(%rax)
+  489b10:	00 
+  489b11:	c5 7e 7f b8 c0 03 00 	vmovdqu %ymm15,0x3c0(%rax)
+  489b18:	00 
+  489b19:	c5 f8 77             	vzeroupper
+  489b1c:	e9 cf 01 00 00       	jmp    489cf0 <runtime.asyncPreempt.abi0+0x370>
+  489b21:	62 f1 fe 48 7f 00    	vmovdqu64 %zmm0,(%rax)
+  489b27:	62 f1 fe 48 7f 48 01 	vmovdqu64 %zmm1,0x40(%rax)
+  489b2e:	62 f1 fe 48 7f 50 02 	vmovdqu64 %zmm2,0x80(%rax)
+  489b35:	62 f1 fe 48 7f 58 03 	vmovdqu64 %zmm3,0xc0(%rax)
+  489b3c:	62 f1 fe 48 7f 60 04 	vmovdqu64 %zmm4,0x100(%rax)
+  489b43:	62 f1 fe 48 7f 68 05 	vmovdqu64 %zmm5,0x140(%rax)
+  489b4a:	62 f1 fe 48 7f 70 06 	vmovdqu64 %zmm6,0x180(%rax)
+  489b51:	62 f1 fe 48 7f 78 07 	vmovdqu64 %zmm7,0x1c0(%rax)
+  489b58:	62 71 fe 48 7f 40 08 	vmovdqu64 %zmm8,0x200(%rax)
+  489b5f:	62 71 fe 48 7f 48 09 	vmovdqu64 %zmm9,0x240(%rax)
+  489b66:	62 71 fe 48 7f 50 0a 	vmovdqu64 %zmm10,0x280(%rax)
+  489b6d:	62 71 fe 48 7f 58 0b 	vmovdqu64 %zmm11,0x2c0(%rax)
+  489b74:	62 71 fe 48 7f 60 0c 	vmovdqu64 %zmm12,0x300(%rax)
+  489b7b:	62 71 fe 48 7f 68 0d 	vmovdqu64 %zmm13,0x340(%rax)
+  489b82:	62 71 fe 48 7f 70 0e 	vmovdqu64 %zmm14,0x380(%rax)
+  489b89:	62 71 fe 48 7f 78 0f 	vmovdqu64 %zmm15,0x3c0(%rax)
+  489b90:	62 e1 fe 48 7f 40 10 	vmovdqu64 %zmm16,0x400(%rax)
+  489b97:	62 e1 fe 48 7f 48 11 	vmovdqu64 %zmm17,0x440(%rax)
+  489b9e:	62 e1 fe 48 7f 50 12 	vmovdqu64 %zmm18,0x480(%rax)
+  489ba5:	62 e1 fe 48 7f 58 13 	vmovdqu64 %zmm19,0x4c0(%rax)
+  489bac:	62 e1 fe 48 7f 60 14 	vmovdqu64 %zmm20,0x500(%rax)
+  489bb3:	62 e1 fe 48 7f 68 15 	vmovdqu64 %zmm21,0x540(%rax)
+  489bba:	62 e1 fe 48 7f 70 16 	vmovdqu64 %zmm22,0x580(%rax)
+  489bc1:	62 e1 fe 48 7f 78 17 	vmovdqu64 %zmm23,0x5c0(%rax)
+  489bc8:	62 61 fe 48 7f 40 18 	vmovdqu64 %zmm24,0x600(%rax)
+  489bcf:	62 61 fe 48 7f 48 19 	vmovdqu64 %zmm25,0x640(%rax)
+  489bd6:	62 61 fe 48 7f 50 1a 	vmovdqu64 %zmm26,0x680(%rax)
+  489bdd:	62 61 fe 48 7f 58 1b 	vmovdqu64 %zmm27,0x6c0(%rax)
+  489be4:	62 61 fe 48 7f 60 1c 	vmovdqu64 %zmm28,0x700(%rax)
+  489beb:	62 61 fe 48 7f 68 1d 	vmovdqu64 %zmm29,0x740(%rax)
+  489bf2:	62 61 fe 48 7f 70 1e 	vmovdqu64 %zmm30,0x780(%rax)
+  489bf9:	62 61 fe 48 7f 78 1f 	vmovdqu64 %zmm31,0x7c0(%rax)
+  489c00:	c4 e1 f8 91 80 00 08 	kmovq  %k0,0x800(%rax)
+  489c07:	00 00 
+  489c09:	c4 e1 f8 91 88 08 08 	kmovq  %k1,0x808(%rax)
+  489c10:	00 00 
+  489c12:	c4 e1 f8 91 90 10 08 	kmovq  %k2,0x810(%rax)
+  489c19:	00 00 
+  489c1b:	c4 e1 f8 91 98 18 08 	kmovq  %k3,0x818(%rax)
+  489c22:	00 00 
+  489c24:	c4 e1 f8 91 a0 20 08 	kmovq  %k4,0x820(%rax)
+  489c2b:	00 00 
+  489c2d:	c4 e1 f8 91 a8 28 08 	kmovq  %k5,0x828(%rax)
+  489c34:	00 00 
+  489c36:	c4 e1 f8 91 b0 30 08 	kmovq  %k6,0x830(%rax)
+  489c3d:	00 00 
+  489c3f:	c4 e1 f8 91 b8 38 08 	kmovq  %k7,0x838(%rax)
+  489c46:	00 00 
+  489c48:	bb e4 00 00 00       	mov    $0xe4,%ebx
+  489c4d:	f7 c3 44 00 00 00    	test   $0x44,%ebx
+  489c53:	74 03                	je     489c58 <runtime.asyncPreempt.abi0+0x2d8>
+  489c55:	c5 f8 77             	vzeroupper
+  489c58:	f7 c3 80 00 00 00    	test   $0x80,%ebx
+  489c5e:	74 60                	je     489cc0 <runtime.asyncPreempt.abi0+0x340>
+  489c60:	62 a1 fd 00 ef c0    	vpxorq %xmm16,%xmm16,%xmm16
+  489c66:	62 a1 f5 00 ef c9    	vpxorq %xmm17,%xmm17,%xmm17
+  489c6c:	62 a1 ed 00 ef d2    	vpxorq %xmm18,%xmm18,%xmm18
+  489c72:	62 a1 e5 00 ef db    	vpxorq %xmm19,%xmm19,%xmm19
+  489c78:	62 a1 dd 00 ef e4    	vpxorq %xmm20,%xmm20,%xmm20
+  489c7e:	62 a1 d5 00 ef ed    	vpxorq %xmm21,%xmm21,%xmm21
+  489c84:	62 a1 cd 00 ef f6    	vpxorq %xmm22,%xmm22,%xmm22
+  489c8a:	62 a1 c5 00 ef ff    	vpxorq %xmm23,%xmm23,%xmm23
+  489c90:	62 01 bd 00 ef c0    	vpxorq %xmm24,%xmm24,%xmm24
+  489c96:	62 01 b5 00 ef c9    	vpxorq %xmm25,%xmm25,%xmm25
+  489c9c:	62 01 ad 00 ef d2    	vpxorq %xmm26,%xmm26,%xmm26
+  489ca2:	62 01 a5 00 ef db    	vpxorq %xmm27,%xmm27,%xmm27
+  489ca8:	62 01 9d 00 ef e4    	vpxorq %xmm28,%xmm28,%xmm28
+  489cae:	62 01 95 00 ef ed    	vpxorq %xmm29,%xmm29,%xmm29
+  489cb4:	62 01 8d 00 ef f6    	vpxorq %xmm30,%xmm30,%xmm30
+  489cba:	62 01 85 00 ef ff    	vpxorq %xmm31,%xmm31,%xmm31
+  489cc0:	f7 c3 20 00 00 00    	test   $0x20,%ebx
+  489cc6:	74 28                	je     489cf0 <runtime.asyncPreempt.abi0+0x370>
+  489cc8:	c4 e1 fc 47 c0       	kxorq  %k0,%k0,%k0
+  489ccd:	c4 e1 f4 47 c9       	kxorq  %k1,%k1,%k1
+  489cd2:	c4 e1 ec 47 d2       	kxorq  %k2,%k2,%k2
+  489cd7:	c4 e1 e4 47 db       	kxorq  %k3,%k3,%k3
+  489cdc:	c4 e1 dc 47 e4       	kxorq  %k4,%k4,%k4
+  489ce1:	c4 e1 d4 47 ed       	kxorq  %k5,%k5,%k5
+  489ce6:	c4 e1 cc 47 f6       	kxorq  %k6,%k6,%k6
+  489ceb:	c4 e1 c4 47 ff       	kxorq  %k7,%k7,%k7
+  489cf0:	e8 eb 11 00 00       	call   48aee0 <runtime.asyncPreempt2.abi0>
+  489cf5:	49 8b 46 30          	mov    0x30(%r14),%rax
+  489cf9:	48 8b 80 d0 00 00 00 	mov    0xd0(%rax),%rax
+  489d00:	48 8b 80 a0 3f 00 00 	mov    0x3fa0(%rax),%rax
+  489d07:	80 3d ea 4d 30 00 01 	cmpb   $0x1,0x304dea(%rip)        # 78eaf8 <runtime.useXSAVEC>
+  489d0e:	75 19                	jne    489d29 <runtime.asyncPreempt.abi0+0x3a9>
+  489d10:	48 8d 78 3f          	lea    0x3f(%rax),%rdi
+  489d14:	48 83 e7 c0          	and    $0xffffffffffffffc0,%rdi
+  489d18:	8b 05 3e 4e 30 00    	mov    0x304e3e(%rip),%eax        # 78eb5c <runtime.xsaveMask>
+  489d1e:	31 d2                	xor    %edx,%edx
+  489d20:	48 0f ae 2f          	xrstor64 (%rdi)
+  489d24:	e9 c8 02 00 00       	jmp    489ff1 <runtime.asyncPreempt.abi0+0x671>
+  489d29:	48 8d 00             	lea    (%rax),%rax
+  489d2c:	80 3d 92 59 30 00 01 	cmpb   $0x1,0x305992(%rip)        # 78f6c5 <internal/cpu.X86+0x45>
+  489d33:	0f 84 0a 01 00 00    	je     489e43 <runtime.asyncPreempt.abi0+0x4c3>
+  489d39:	80 3d 82 59 30 00 01 	cmpb   $0x1,0x305982(%rip)        # 78f6c2 <internal/cpu.X86+0x42>
+  489d40:	74 76                	je     489db8 <runtime.asyncPreempt.abi0+0x438>
+  489d42:	44 0f 10 b8 c0 03 00 	movups 0x3c0(%rax),%xmm15
+  489d49:	00 
+  489d4a:	44 0f 10 b0 80 03 00 	movups 0x380(%rax),%xmm14
+  489d51:	00 
+  489d52:	44 0f 10 a8 40 03 00 	movups 0x340(%rax),%xmm13
+  489d59:	00 
+  489d5a:	44 0f 10 a0 00 03 00 	movups 0x300(%rax),%xmm12
+  489d61:	00 
+  489d62:	44 0f 10 98 c0 02 00 	movups 0x2c0(%rax),%xmm11
+  489d69:	00 
+  489d6a:	44 0f 10 90 80 02 00 	movups 0x280(%rax),%xmm10
+  489d71:	00 
+  489d72:	44 0f 10 88 40 02 00 	movups 0x240(%rax),%xmm9
+  489d79:	00 
+  489d7a:	44 0f 10 80 00 02 00 	movups 0x200(%rax),%xmm8
+  489d81:	00 
+  489d82:	0f 10 b8 c0 01 00 00 	movups 0x1c0(%rax),%xmm7
+  489d89:	0f 10 b0 80 01 00 00 	movups 0x180(%rax),%xmm6
+  489d90:	0f 10 a8 40 01 00 00 	movups 0x140(%rax),%xmm5
+  489d97:	0f 10 a0 00 01 00 00 	movups 0x100(%rax),%xmm4
+  489d9e:	0f 10 98 c0 00 00 00 	movups 0xc0(%rax),%xmm3
+  489da5:	0f 10 90 80 00 00 00 	movups 0x80(%rax),%xmm2
+  489dac:	0f 10 48 40          	movups 0x40(%rax),%xmm1
+  489db0:	0f 10 00             	movups (%rax),%xmm0
+  489db3:	e9 39 02 00 00       	jmp    489ff1 <runtime.asyncPreempt.abi0+0x671>
+  489db8:	80 b8 40 08 00 00 00 	cmpb   $0x0,0x840(%rax)
+  489dbf:	0f 84 b0 01 00 00    	je     489f75 <runtime.asyncPreempt.abi0+0x5f5>
+  489dc5:	c5 7e 6f b8 c0 03 00 	vmovdqu 0x3c0(%rax),%ymm15
+  489dcc:	00 
+  489dcd:	c5 7e 6f b0 80 03 00 	vmovdqu 0x380(%rax),%ymm14
+  489dd4:	00 
+  489dd5:	c5 7e 6f a8 40 03 00 	vmovdqu 0x340(%rax),%ymm13
+  489ddc:	00 
+  489ddd:	c5 7e 6f a0 00 03 00 	vmovdqu 0x300(%rax),%ymm12
+  489de4:	00 
+  489de5:	c5 7e 6f 98 c0 02 00 	vmovdqu 0x2c0(%rax),%ymm11
+  489dec:	00 
+  489ded:	c5 7e 6f 90 80 02 00 	vmovdqu 0x280(%rax),%ymm10
+  489df4:	00 
+  489df5:	c5 7e 6f 88 40 02 00 	vmovdqu 0x240(%rax),%ymm9
+  489dfc:	00 
+  489dfd:	c5 7e 6f 80 00 02 00 	vmovdqu 0x200(%rax),%ymm8
+  489e04:	00 
+  489e05:	c5 fe 6f b8 c0 01 00 	vmovdqu 0x1c0(%rax),%ymm7
+  489e0c:	00 
+  489e0d:	c5 fe 6f b0 80 01 00 	vmovdqu 0x180(%rax),%ymm6
+  489e14:	00 
+  489e15:	c5 fe 6f a8 40 01 00 	vmovdqu 0x140(%rax),%ymm5
+  489e1c:	00 
+  489e1d:	c5 fe 6f a0 00 01 00 	vmovdqu 0x100(%rax),%ymm4
+  489e24:	00 
+  489e25:	c5 fe 6f 98 c0 00 00 	vmovdqu 0xc0(%rax),%ymm3
+  489e2c:	00 
+  489e2d:	c5 fe 6f 90 80 00 00 	vmovdqu 0x80(%rax),%ymm2
+  489e34:	00 
+  489e35:	c5 fe 6f 48 40       	vmovdqu 0x40(%rax),%ymm1
+  489e3a:	c5 fe 6f 00          	vmovdqu (%rax),%ymm0
+  489e3e:	e9 ae 01 00 00       	jmp    489ff1 <runtime.asyncPreempt.abi0+0x671>
+  489e43:	c4 e1 f8 90 b8 38 08 	kmovq  0x838(%rax),%k7
+  489e4a:	00 00 
+  489e4c:	c4 e1 f8 90 b0 30 08 	kmovq  0x830(%rax),%k6
+  489e53:	00 00 
+  489e55:	c4 e1 f8 90 a8 28 08 	kmovq  0x828(%rax),%k5
+  489e5c:	00 00 
+  489e5e:	c4 e1 f8 90 a0 20 08 	kmovq  0x820(%rax),%k4
+  489e65:	00 00 
+  489e67:	c4 e1 f8 90 98 18 08 	kmovq  0x818(%rax),%k3
+  489e6e:	00 00 
+  489e70:	c4 e1 f8 90 90 10 08 	kmovq  0x810(%rax),%k2
+  489e77:	00 00 
+  489e79:	c4 e1 f8 90 88 08 08 	kmovq  0x808(%rax),%k1
+  489e80:	00 00 
+  489e82:	c4 e1 f8 90 80 00 08 	kmovq  0x800(%rax),%k0
+  489e89:	00 00 
+  489e8b:	62 61 fe 48 6f 78 1f 	vmovdqu64 0x7c0(%rax),%zmm31
+  489e92:	62 61 fe 48 6f 70 1e 	vmovdqu64 0x780(%rax),%zmm30
+  489e99:	62 61 fe 48 6f 68 1d 	vmovdqu64 0x740(%rax),%zmm29
+  489ea0:	62 61 fe 48 6f 60 1c 	vmovdqu64 0x700(%rax),%zmm28
+  489ea7:	62 61 fe 48 6f 58 1b 	vmovdqu64 0x6c0(%rax),%zmm27
+  489eae:	62 61 fe 48 6f 50 1a 	vmovdqu64 0x680(%rax),%zmm26
+  489eb5:	62 61 fe 48 6f 48 19 	vmovdqu64 0x640(%rax),%zmm25
+  489ebc:	62 61 fe 48 6f 40 18 	vmovdqu64 0x600(%rax),%zmm24
+  489ec3:	62 e1 fe 48 6f 78 17 	vmovdqu64 0x5c0(%rax),%zmm23
+  489eca:	62 e1 fe 48 6f 70 16 	vmovdqu64 0x580(%rax),%zmm22
+  489ed1:	62 e1 fe 48 6f 68 15 	vmovdqu64 0x540(%rax),%zmm21
+  489ed8:	62 e1 fe 48 6f 60 14 	vmovdqu64 0x500(%rax),%zmm20
+  489edf:	62 e1 fe 48 6f 58 13 	vmovdqu64 0x4c0(%rax),%zmm19
+  489ee6:	62 e1 fe 48 6f 50 12 	vmovdqu64 0x480(%rax),%zmm18
+  489eed:	62 e1 fe 48 6f 48 11 	vmovdqu64 0x440(%rax),%zmm17
+  489ef4:	62 e1 fe 48 6f 40 10 	vmovdqu64 0x400(%rax),%zmm16
+  489efb:	80 b8 40 08 00 00 00 	cmpb   $0x0,0x840(%rax)
+  489f02:	74 71                	je     489f75 <runtime.asyncPreempt.abi0+0x5f5>
+  489f04:	62 71 fe 48 6f 78 0f 	vmovdqu64 0x3c0(%rax),%zmm15
+  489f0b:	62 71 fe 48 6f 70 0e 	vmovdqu64 0x380(%rax),%zmm14
+  489f12:	62 71 fe 48 6f 68 0d 	vmovdqu64 0x340(%rax),%zmm13
+  489f19:	62 71 fe 48 6f 60 0c 	vmovdqu64 0x300(%rax),%zmm12
+  489f20:	62 71 fe 48 6f 58 0b 	vmovdqu64 0x2c0(%rax),%zmm11
+  489f27:	62 71 fe 48 6f 50 0a 	vmovdqu64 0x280(%rax),%zmm10
+  489f2e:	62 71 fe 48 6f 48 09 	vmovdqu64 0x240(%rax),%zmm9
+  489f35:	62 71 fe 48 6f 40 08 	vmovdqu64 0x200(%rax),%zmm8
+  489f3c:	62 f1 fe 48 6f 78 07 	vmovdqu64 0x1c0(%rax),%zmm7
+  489f43:	62 f1 fe 48 6f 70 06 	vmovdqu64 0x180(%rax),%zmm6
+  489f4a:	62 f1 fe 48 6f 68 05 	vmovdqu64 0x140(%rax),%zmm5
+  489f51:	62 f1 fe 48 6f 60 04 	vmovdqu64 0x100(%rax),%zmm4
+  489f58:	62 f1 fe 48 6f 58 03 	vmovdqu64 0xc0(%rax),%zmm3
+  489f5f:	62 f1 fe 48 6f 50 02 	vmovdqu64 0x80(%rax),%zmm2
+  489f66:	62 f1 fe 48 6f 48 01 	vmovdqu64 0x40(%rax),%zmm1
+  489f6d:	62 f1 fe 48 6f 00    	vmovdqu64 (%rax),%zmm0
+  489f73:	eb 7c                	jmp    489ff1 <runtime.asyncPreempt.abi0+0x671>
+  489f75:	c5 7a 6f b8 c0 03 00 	vmovdqu 0x3c0(%rax),%xmm15
+  489f7c:	00 
+  489f7d:	c5 7a 6f b0 80 03 00 	vmovdqu 0x380(%rax),%xmm14
+  489f84:	00 
+  489f85:	c5 7a 6f a8 40 03 00 	vmovdqu 0x340(%rax),%xmm13
+  489f8c:	00 
+  489f8d:	c5 7a 6f a0 00 03 00 	vmovdqu 0x300(%rax),%xmm12
+  489f94:	00 
+  489f95:	c5 7a 6f 98 c0 02 00 	vmovdqu 0x2c0(%rax),%xmm11
+  489f9c:	00 
+  489f9d:	c5 7a 6f 90 80 02 00 	vmovdqu 0x280(%rax),%xmm10
+  489fa4:	00 
+  489fa5:	c5 7a 6f 88 40 02 00 	vmovdqu 0x240(%rax),%xmm9
+  489fac:	00 
+  489fad:	c5 7a 6f 80 00 02 00 	vmovdqu 0x200(%rax),%xmm8
+  489fb4:	00 
+  489fb5:	c5 fa 6f b8 c0 01 00 	vmovdqu 0x1c0(%rax),%xmm7
+  489fbc:	00 
+  489fbd:	c5 fa 6f b0 80 01 00 	vmovdqu 0x180(%rax),%xmm6
+  489fc4:	00 
+  489fc5:	c5 fa 6f a8 40 01 00 	vmovdqu 0x140(%rax),%xmm5
+  489fcc:	00 
+  489fcd:	c5 fa 6f a0 00 01 00 	vmovdqu 0x100(%rax),%xmm4
+  489fd4:	00 
+  489fd5:	c5 fa 6f 98 c0 00 00 	vmovdqu 0xc0(%rax),%xmm3
+  489fdc:	00 
+  489fdd:	c5 fa 6f 90 80 00 00 	vmovdqu 0x80(%rax),%xmm2
+  489fe4:	00 
+  489fe5:	c5 fa 6f 48 40       	vmovdqu 0x40(%rax),%xmm1
+  489fea:	c5 fa 6f 00          	vmovdqu (%rax),%xmm0
+  489fee:	c5 f8 77             	vzeroupper
+  489ff1:	4c 8b 7c 24 68       	mov    0x68(%rsp),%r15
+  489ff6:	4c 8b 74 24 60       	mov    0x60(%rsp),%r14
+  489ffb:	4c 8b 6c 24 58       	mov    0x58(%rsp),%r13
+  48a000:	4c 8b 64 24 50       	mov    0x50(%rsp),%r12
+  48a005:	4c 8b 5c 24 48       	mov    0x48(%rsp),%r11
+  48a00a:	4c 8b 54 24 40       	mov    0x40(%rsp),%r10
+  48a00f:	4c 8b 4c 24 38       	mov    0x38(%rsp),%r9
+  48a014:	4c 8b 44 24 30       	mov    0x30(%rsp),%r8
+  48a019:	48 8b 7c 24 28       	mov    0x28(%rsp),%rdi
+  48a01e:	48 8b 74 24 20       	mov    0x20(%rsp),%rsi
+  48a023:	48 8b 5c 24 18       	mov    0x18(%rsp),%rbx
+  48a028:	48 8b 54 24 10       	mov    0x10(%rsp),%rdx
+  48a02d:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+  48a032:	48 8b 04 24          	mov    (%rsp),%rax
+  48a036:	48 83 c4 70          	add    $0x70,%rsp
+  48a03a:	9d                   	popf
+  48a03b:	5d                   	pop    %rbp
+  48a03c:	c3                   	ret
+  48a03d:	cc                   	int3
+  48a03e:	cc                   	int3
+  48a03f:	cc                   	int3
+
+0000000000568880 <padat.wordANSVector>:
+  568880:	55                   	push   %rbp
+  568881:	48 89 e5             	mov    %rsp,%rbp
+  568884:	48 83 ec 10          	sub    $0x10,%rsp
+  568888:	48 89 44 24 40       	mov    %rax,0x40(%rsp)
+  56888d:	48 89 7c 24 58       	mov    %rdi,0x58(%rsp)
+  568892:	48 89 5c 24 48       	mov    %rbx,0x48(%rsp)
+  568897:	48 8d 54 24 30       	lea    0x30(%rsp),%rdx
+  56889c:	c5 78 11 3a          	vmovups %xmm15,(%rdx)
+  5688a0:	ba ff 0f 00 00       	mov    $0xfff,%edx
+  5688a5:	c5 f9 6e c2          	vmovd  %edx,%xmm0
+  5688a9:	ba 00 80 00 00       	mov    $0x8000,%edx
+  5688ae:	c5 f9 6e ca          	vmovd  %edx,%xmm1
+  5688b2:	c5 fa 6f 54 24 20    	vmovdqu 0x20(%rsp),%xmm2
+  5688b8:	90                   	nop
+  5688b9:	90                   	nop
+  5688ba:	c5 f9 70 c0 00       	vpshufd $0x0,%xmm0,%xmm0
+  5688bf:	c5 f9 70 c9 00       	vpshufd $0x0,%xmm1,%xmm1
+  5688c4:	31 d2                	xor    %edx,%edx
+  5688c6:	eb 1e                	jmp    5688e6 <padat.wordANSVector+0x66>
+  5688c8:	49 29 d0             	sub    %rdx,%r8
+  5688cb:	4d 89 c4             	mov    %r8,%r12
+  5688ce:	49 f7 dc             	neg    %r12
+  5688d1:	49 c1 fc 3f          	sar    $0x3f,%r12
+  5688d5:	49 21 d4             	and    %rdx,%r12
+  5688d8:	48 29 d6             	sub    %rdx,%rsi
+  5688db:	4c 01 e7             	add    %r12,%rdi
+  5688de:	48 8b 5c 24 48       	mov    0x48(%rsp),%rbx
+  5688e3:	4c 89 d2             	mov    %r10,%rdx
+  5688e6:	4c 8d 52 04          	lea    0x4(%rdx),%r10
+  5688ea:	4c 39 d3             	cmp    %r10,%rbx
+  5688ed:	0f 8c 07 01 00 00    	jl     5689fa <padat.wordANSVector+0x17a>
+  5688f3:	48 83 fe 08          	cmp    $0x8,%rsi
+  5688f7:	0f 8c fd 00 00 00    	jl     5689fa <padat.wordANSVector+0x17a>
+  5688fd:	c5 e9 db d8          	vpand  %xmm0,%xmm2,%xmm3
+  568901:	c4 c3 79 16 db 00    	vpextrd $0x0,%xmm3,%r11d
+  568907:	41 81 e3 ff 0f 00 00 	and    $0xfff,%r11d
+  56890e:	c4 c3 79 16 dc 01    	vpextrd $0x1,%xmm3,%r12d
+  568914:	41 81 e4 ff 0f 00 00 	and    $0xfff,%r12d
+  56891b:	c4 c3 79 16 dd 02    	vpextrd $0x2,%xmm3,%r13d
+  568921:	41 81 e5 ff 0f 00 00 	and    $0xfff,%r13d
+  568928:	c4 c3 79 16 df 03    	vpextrd $0x3,%xmm3,%r15d
+  56892e:	41 81 e7 ff 0f 00 00 	and    $0xfff,%r15d
+  568935:	48 8d 1c 24          	lea    (%rsp),%rbx
+  568939:	c5 78 11 3b          	vmovups %xmm15,(%rbx)
+  56893d:	41 84 01             	test   %al,(%r9)
+  568940:	43 8b 1c 99          	mov    (%r9,%r11,4),%ebx
+  568944:	89 1c 24             	mov    %ebx,(%rsp)
+  568947:	47 8b 1c a1          	mov    (%r9,%r12,4),%r11d
+  56894b:	44 89 5c 24 04       	mov    %r11d,0x4(%rsp)
+  568950:	47 8b 24 a9          	mov    (%r9,%r13,4),%r12d
+  568954:	44 89 64 24 08       	mov    %r12d,0x8(%rsp)
+  568959:	47 8b 2c b9          	mov    (%r9,%r15,4),%r13d
+  56895d:	44 89 6c 24 0c       	mov    %r13d,0xc(%rsp)
+  568962:	4c 39 d1             	cmp    %r10,%rcx
+  568965:	0f 82 d3 00 00 00    	jb     568a3e <padat.wordANSVector+0x1be>
+  56896b:	4c 39 d2             	cmp    %r10,%rdx
+  56896e:	0f 87 c5 00 00 00    	ja     568a39 <padat.wordANSVector+0x1b9>
+  568974:	c5 fa 6f 1c 24       	vmovdqu (%rsp),%xmm3
+  568979:	88 1c 10             	mov    %bl,(%rax,%rdx,1)
+  56897c:	44 88 5c 10 01       	mov    %r11b,0x1(%rax,%rdx,1)
+  568981:	44 88 64 10 02       	mov    %r12b,0x2(%rax,%rdx,1)
+  568986:	44 88 6c 10 03       	mov    %r13b,0x3(%rax,%rdx,1)
+  56898b:	c5 d9 72 d3 14       	vpsrld $0x14,%xmm3,%xmm4
+  568990:	c5 e9 72 d2 0c       	vpsrld $0xc,%xmm2,%xmm2
+  568995:	c4 e2 59 40 d2       	vpmulld %xmm2,%xmm4,%xmm2
+  56899a:	c5 e1 72 d3 08       	vpsrld $0x8,%xmm3,%xmm3
+  56899f:	c5 e1 db d8          	vpand  %xmm0,%xmm3,%xmm3
+  5689a3:	c5 e9 fe d3          	vpaddd %xmm3,%xmm2,%xmm2
+  5689a7:	c5 e1 72 f2 10       	vpslld $0x10,%xmm2,%xmm3
+  5689ac:	c5 f1 66 e2          	vpcmpgtd %xmm2,%xmm1,%xmm4
+  5689b0:	c5 f8 50 d4          	vmovmskps %xmm4,%edx
+  5689b4:	89 d3                	mov    %edx,%ebx
+  5689b6:	83 e2 0f             	and    $0xf,%edx
+  5689b9:	48 c1 e2 04          	shl    $0x4,%rdx
+  5689bd:	4c 8d 1d 7c 6f 22 00 	lea    0x226f7c(%rip),%r11        # 78f940 <padat.wordShuffle>
+  5689c4:	4c 01 da             	add    %r11,%rdx
+  5689c7:	c4 e1 f9 6e 2f       	vmovq  (%rdi),%xmm5
+  5689cc:	c4 e2 51 00 2a       	vpshufb (%rdx),%xmm5,%xmm5
+  5689d1:	c5 e1 eb dd          	vpor   %xmm5,%xmm3,%xmm3
+  5689d5:	48 8d 15 fb ca 04 00 	lea    0x4cafb(%rip),%rdx        # 5b54d7 <go:string.*+0xf4d7>
+  5689dc:	0f b6 14 1a          	movzbl (%rdx,%rbx,1),%edx
+  5689e0:	48 01 d2             	add    %rdx,%rdx
+  5689e3:	90                   	nop
+  5689e4:	90                   	nop
+  5689e5:	90                   	nop
+  5689e6:	90                   	nop
+  5689e7:	90                   	nop
+  5689e8:	90                   	nop
+  5689e9:	c4 e3 69 4c d3 40    	vpblendvb %xmm4,%xmm3,%xmm2,%xmm2
+  5689ef:	48 39 d6             	cmp    %rdx,%rsi
+  5689f2:	0f 83 d0 fe ff ff    	jae    5688c8 <padat.wordANSVector+0x48>
+  5689f8:	eb 3a                	jmp    568a34 <padat.wordANSVector+0x1b4>
+  5689fa:	c4 c3 79 16 d1 00    	vpextrd $0x0,%xmm2,%r9d
+  568a00:	c4 c3 79 16 d2 01    	vpextrd $0x1,%xmm2,%r10d
+  568a06:	c4 c3 79 16 d3 02    	vpextrd $0x2,%xmm2,%r11d
+  568a0c:	c4 c3 79 16 d4 03    	vpextrd $0x3,%xmm2,%r12d
+  568a12:	44 89 4c 24 30       	mov    %r9d,0x30(%rsp)
+  568a17:	44 89 54 24 34       	mov    %r10d,0x34(%rsp)
+  568a1c:	44 89 5c 24 38       	mov    %r11d,0x38(%rsp)
+  568a21:	44 89 64 24 3c       	mov    %r12d,0x3c(%rsp)
+  568a26:	48 89 d0             	mov    %rdx,%rax
+  568a29:	48 89 fb             	mov    %rdi,%rbx
+  568a2c:	48 89 f1             	mov    %rsi,%rcx
+  568a2f:	4c 89 c7             	mov    %r8,%rdi
+  568a32:	c9                   	leave
+  568a33:	c3                   	ret
+  568a34:	e8 a7 04 f2 ff       	call   488ee0 <runtime.panicBounds>
+  568a39:	e8 a2 04 f2 ff       	call   488ee0 <runtime.panicBounds>
+  568a3e:	66 90                	xchg   %ax,%ax
+  568a40:	e8 9b 04 f2 ff       	call   488ee0 <runtime.panicBounds>
+  568a45:	90                   	nop
+  568a46:	cc                   	int3
+  568a47:	cc                   	int3
+  568a48:	cc                   	int3
+  568a49:	cc                   	int3
+  568a4a:	cc                   	int3
+  568a4b:	cc                   	int3
+  568a4c:	cc                   	int3
+  568a4d:	cc                   	int3
+  568a4e:	cc                   	int3
+  568a4f:	cc                   	int3
+  568a50:	cc                   	int3
+  568a51:	cc                   	int3
+  568a52:	cc                   	int3
+  568a53:	cc                   	int3
+  568a54:	cc                   	int3
+  568a55:	cc                   	int3
+  568a56:	cc                   	int3
+  568a57:	cc                   	int3
+  568a58:	cc                   	int3
+  568a59:	cc                   	int3
+  568a5a:	cc                   	int3
+  568a5b:	cc                   	int3
+  568a5c:	cc                   	int3
+  568a5d:	cc                   	int3
+  568a5e:	cc                   	int3
+  568a5f:	cc                   	int3
+
+00000000005702a0 <padat.(*onlineIndex).lookup>:
+  5702a0:	4c 8d 64 24 e0       	lea    -0x20(%rsp),%r12
+  5702a5:	4d 3b 66 10          	cmp    0x10(%r14),%r12
+  5702a9:	0f 86 77 05 00 00    	jbe    570826 <padat.(*onlineIndex).lookup+0x586>
+  5702af:	55                   	push   %rbp
+  5702b0:	48 89 e5             	mov    %rsp,%rbp
+  5702b3:	48 81 ec 98 00 00 00 	sub    $0x98,%rsp
+  5702ba:	48 89 9c 24 08 01 00 	mov    %rbx,0x108(%rsp)
+  5702c1:	00 
+  5702c2:	48 89 ca             	mov    %rcx,%rdx
+  5702c5:	48 29 f1             	sub    %rsi,%rcx
+  5702c8:	4c 8b a4 24 d8 00 00 	mov    0xd8(%rsp),%r12
+  5702cf:	00 
+  5702d0:	49 39 cc             	cmp    %rcx,%r12
+  5702d3:	49 0f 4c cc          	cmovl  %r12,%rcx
+  5702d7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  5702de:	00 00 
+  5702e0:	49 39 c9             	cmp    %rcx,%r9
+  5702e3:	0f 8d 0e 02 00 00    	jge    5704f7 <padat.(*onlineIndex).lookup+0x257>
+  5702e9:	4d 8d 44 30 01       	lea    0x1(%r8,%rsi,1),%r8
+  5702ee:	4d 89 c4             	mov    %r8,%r12
+  5702f1:	49 c1 e8 20          	shr    $0x20,%r8
+  5702f5:	4c 39 40 38          	cmp    %r8,0x38(%rax)
+  5702f9:	0f 85 f8 01 00 00    	jne    5704f7 <padat.(*onlineIndex).lookup+0x257>
+  5702ff:	4c 8d 04 31          	lea    (%rcx,%rsi,1),%r8
+  570303:	4c 39 c7             	cmp    %r8,%rdi
+  570306:	0f 82 12 05 00 00    	jb     57081e <padat.(*onlineIndex).lookup+0x57e>
+  57030c:	4c 39 c6             	cmp    %r8,%rsi
+  57030f:	0f 87 04 05 00 00    	ja     570819 <padat.(*onlineIndex).lookup+0x579>
+  570315:	44 89 94 24 38 01 00 	mov    %r10d,0x138(%rsp)
+  57031c:	00 
+  57031d:	49 89 f8             	mov    %rdi,%r8
+  570320:	48 29 f7             	sub    %rsi,%rdi
+  570323:	48 89 7c 24 40       	mov    %rdi,0x40(%rsp)
+  570328:	48 f7 df             	neg    %rdi
+  57032b:	48 c1 ff 3f          	sar    $0x3f,%rdi
+  57032f:	48 21 f7             	and    %rsi,%rdi
+  570332:	4c 8b 78 08          	mov    0x8(%rax),%r15
+  570336:	41 c1 ea 0f          	shr    $0xf,%r10d
+  57033a:	4c 8d 2c 3b          	lea    (%rbx,%rdi,1),%r13
+  57033e:	66 90                	xchg   %ax,%ax
+  570340:	4d 39 d7             	cmp    %r10,%r15
+  570343:	0f 86 cb 04 00 00    	jbe    570814 <padat.(*onlineIndex).lookup+0x574>
+  570349:	4c 89 ac 24 90 00 00 	mov    %r13,0x90(%rsp)
+  570350:	00 
+  570351:	4c 89 84 24 88 00 00 	mov    %r8,0x88(%rsp)
+  570358:	00 
+  570359:	48 89 94 24 80 00 00 	mov    %rdx,0x80(%rsp)
+  570360:	00 
+  570361:	4c 8b 38             	mov    (%rax),%r15
+  570364:	49 c1 e2 04          	shl    $0x4,%r10
+  570368:	4f 8d 2c 17          	lea    (%r15,%r10,1),%r13
+  57036c:	41 0f 10 45 00       	movups 0x0(%r13),%xmm0
+  570371:	45 89 dd             	mov    %r11d,%r13d
+  570374:	41 c1 eb 0f          	shr    $0xf,%r11d
+  570378:	47 8b 04 3a          	mov    (%r10,%r15,1),%r8d
+  57037c:	43 8b 54 17 04       	mov    0x4(%r15,%r10,1),%edx
+  570381:	4f 8b 54 17 08       	mov    0x8(%r15,%r10,1),%r10
+  570386:	0f 11 44 24 08       	movups %xmm0,0x8(%rsp)
+  57038b:	4c 8b 78 20          	mov    0x20(%rax),%r15
+  57038f:	4d 39 df             	cmp    %r11,%r15
+  570392:	0f 86 77 04 00 00    	jbe    57080f <padat.(*onlineIndex).lookup+0x56f>
+  570398:	4c 8b 78 18          	mov    0x18(%rax),%r15
+  57039c:	47 8b 1c 9f          	mov    (%r15,%r11,4),%r11d
+  5703a0:	44 89 44 24 1c       	mov    %r8d,0x1c(%rsp)
+  5703a5:	44 89 5c 24 20       	mov    %r11d,0x20(%rsp)
+  5703aa:	89 54 24 24          	mov    %edx,0x24(%rsp)
+  5703ae:	4c 89 54 24 28       	mov    %r10,0x28(%rsp)
+  5703b3:	48 8b 94 24 c0 00 00 	mov    0xc0(%rsp),%rdx
+  5703ba:	00 
+  5703bb:	90                   	nop
+  5703bc:	90                   	nop
+  5703bd:	48 39 d6             	cmp    %rdx,%rsi
+  5703c0:	48 89 f0             	mov    %rsi,%rax
+  5703c3:	48 0f 4f f2          	cmovg  %rdx,%rsi
+  5703c7:	48 83 f9 03          	cmp    $0x3,%rcx
+  5703cb:	0f 86 39 04 00 00    	jbe    57080a <padat.(*onlineIndex).lookup+0x56a>
+  5703d1:	44 89 5c 24 3c       	mov    %r11d,0x3c(%rsp)
+  5703d6:	8b 94 24 38 01 00 00 	mov    0x138(%rsp),%edx
+  5703dd:	c1 e2 15             	shl    $0x15,%edx
+  5703e0:	8b 3c 3b             	mov    (%rbx,%rdi,1),%edi
+  5703e3:	80 3d da f2 21 00 00 	cmpb   $0x0,0x21f2da(%rip)        # 78f6c4 <internal/cpu.X86+0x44>
+  5703ea:	0f 84 a0 00 00 00    	je     570490 <padat.(*onlineIndex).lookup+0x1f0>
+  5703f0:	c5 fa 6f 44 24 08    	vmovdqu 0x8(%rsp),%xmm0
+  5703f6:	41 ba ff ff 1f 00    	mov    $0x1fffff,%r10d
+  5703fc:	c4 c1 79 6e ca       	vmovd  %r10d,%xmm1
+  570401:	c4 e2 79 58 c9       	vpbroadcastd %xmm1,%xmm1
+  570406:	c5 f1 df d0          	vpandn %xmm0,%xmm1,%xmm2
+  57040a:	c4 c1 79 6e dc       	vmovd  %r12d,%xmm3
+  57040f:	c4 e2 79 58 db       	vpbroadcastd %xmm3,%xmm3
+  570414:	c5 e1 fa d8          	vpsubd %xmm0,%xmm3,%xmm3
+  570418:	c5 e1 db c9          	vpand  %xmm1,%xmm3,%xmm1
+  57041c:	c5 f9 6e da          	vmovd  %edx,%xmm3
+  570420:	c4 e2 79 58 db       	vpbroadcastd %xmm3,%xmm3
+  570425:	c5 e1 76 d2          	vpcmpeqd %xmm2,%xmm3,%xmm2
+  570429:	45 31 d2             	xor    %r10d,%r10d
+  57042c:	c4 c1 79 6e da       	vmovd  %r10d,%xmm3
+  570431:	c4 e2 79 58 db       	vpbroadcastd %xmm3,%xmm3
+  570436:	c5 f9 76 e0          	vpcmpeqd %xmm0,%xmm0,%xmm4
+  57043a:	c5 e1 76 c0          	vpcmpeqd %xmm0,%xmm3,%xmm0
+  57043e:	c5 f9 ef c4          	vpxor  %xmm4,%xmm0,%xmm0
+  570442:	c5 e9 db c0          	vpand  %xmm0,%xmm2,%xmm0
+  570446:	45 31 d2             	xor    %r10d,%r10d
+  570449:	c4 c1 79 6e d2       	vmovd  %r10d,%xmm2
+  57044e:	c4 e2 79 58 d2       	vpbroadcastd %xmm2,%xmm2
+  570453:	c5 f1 66 d2          	vpcmpgtd %xmm2,%xmm1,%xmm2
+  570457:	c5 f9 db c2          	vpand  %xmm2,%xmm0,%xmm0
+  57045b:	c5 f9 6e d6          	vmovd  %esi,%xmm2
+  57045f:	c4 e2 79 58 d2       	vpbroadcastd %xmm2,%xmm2
+  570464:	c5 f1 66 ca          	vpcmpgtd %xmm2,%xmm1,%xmm1
+  570468:	c5 f1 76 d1          	vpcmpeqd %xmm1,%xmm1,%xmm2
+  57046c:	c5 e9 ef c9          	vpxor  %xmm1,%xmm2,%xmm1
+  570470:	c5 f9 db c1          	vpand  %xmm1,%xmm0,%xmm0
+  570474:	c5 78 50 d0          	vmovmskps %xmm0,%r10d
+  570478:	45 89 d7             	mov    %r10d,%r15d
+  57047b:	41 83 e2 01          	and    $0x1,%r10d
+  57047f:	41 83 e7 0e          	and    $0xe,%r15d
+  570483:	45 01 ff             	add    %r15d,%r15d
+  570486:	45 09 d7             	or     %r10d,%r15d
+  570489:	90                   	nop
+  57048a:	41 83 cf 02          	or     $0x2,%r15d
+  57048e:	eb 06                	jmp    570496 <padat.(*onlineIndex).lookup+0x1f6>
+  570490:	41 bf 1f 00 00 00    	mov    $0x1f,%r15d
+  570496:	4c 8b 94 24 c8 00 00 	mov    0xc8(%rsp),%r10
+  57049d:	00 
+  57049e:	49 83 fa 05          	cmp    $0x5,%r10
+  5704a2:	41 bb 05 00 00 00    	mov    $0x5,%r11d
+  5704a8:	4d 0f 4f d3          	cmovg  %r11,%r10
+  5704ac:	49 83 fa 05          	cmp    $0x5,%r10
+  5704b0:	0f 87 4f 03 00 00    	ja     570805 <padat.(*onlineIndex).lookup+0x565>
+  5704b6:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+  5704bb:	44 89 6c 24 38       	mov    %r13d,0x38(%rsp)
+  5704c0:	48 89 4c 24 48       	mov    %rcx,0x48(%rsp)
+  5704c5:	4c 89 64 24 70       	mov    %r12,0x70(%rsp)
+  5704ca:	48 89 74 24 68       	mov    %rsi,0x68(%rsp)
+  5704cf:	89 54 24 18          	mov    %edx,0x18(%rsp)
+  5704d3:	4c 89 54 24 60       	mov    %r10,0x60(%rsp)
+  5704d8:	89 7c 24 34          	mov    %edi,0x34(%rsp)
+  5704dc:	44 89 44 24 30       	mov    %r8d,0x30(%rsp)
+  5704e1:	48 89 9c 24 08 01 00 	mov    %rbx,0x108(%rsp)
+  5704e8:	00 
+  5704e9:	44 88 7c 24 07       	mov    %r15b,0x7(%rsp)
+  5704ee:	45 31 db             	xor    %r11d,%r11d
+  5704f1:	31 ff                	xor    %edi,%edi
+  5704f3:	31 c9                	xor    %ecx,%ecx
+  5704f5:	eb 0d                	jmp    570504 <padat.(*onlineIndex).lookup+0x264>
+  5704f7:	48 89 f0             	mov    %rsi,%rax
+  5704fa:	31 db                	xor    %ebx,%ebx
+  5704fc:	89 d9                	mov    %ebx,%ecx
+  5704fe:	c9                   	leave
+  5704ff:	90                   	nop
+  570500:	c3                   	ret
+  570501:	48 ff c1             	inc    %rcx
+  570504:	4c 39 d1             	cmp    %r10,%rcx
+  570507:	0f 8d 9e 02 00 00    	jge    5707ab <padat.(*onlineIndex).lookup+0x50b>
+  57050d:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+  570513:	41 d3 e0             	shl    %cl,%r8d
+  570516:	45 84 f8             	test   %r15b,%r8b
+  570519:	74 e6                	je     570501 <padat.(*onlineIndex).lookup+0x261>
+  57051b:	44 8b 44 8c 1c       	mov    0x1c(%rsp,%rcx,4),%r8d
+  570520:	41 c1 e5 15          	shl    $0x15,%r13d
+  570524:	45 29 c4             	sub    %r8d,%r12d
+  570527:	48 83 f9 01          	cmp    $0x1,%rcx
+  57052b:	41 0f 44 d5          	cmove  %r13d,%edx
+  57052f:	45 85 c0             	test   %r8d,%r8d
+  570532:	74 55                	je     570589 <padat.(*onlineIndex).lookup+0x2e9>
+  570534:	45 89 c5             	mov    %r8d,%r13d
+  570537:	41 81 e0 00 00 e0 ff 	and    $0xffe00000,%r8d
+  57053e:	66 90                	xchg   %ax,%ax
+  570540:	44 39 c2             	cmp    %r8d,%edx
+  570543:	75 44                	jne    570589 <padat.(*onlineIndex).lookup+0x2e9>
+  570545:	44 89 e2             	mov    %r12d,%edx
+  570548:	41 81 e4 ff ff 1f 00 	and    $0x1fffff,%r12d
+  57054f:	45 85 e4             	test   %r12d,%r12d
+  570552:	74 35                	je     570589 <padat.(*onlineIndex).lookup+0x2e9>
+  570554:	44 39 e6             	cmp    %r12d,%esi
+  570557:	72 30                	jb     570589 <padat.(*onlineIndex).lookup+0x2e9>
+  570559:	48 85 c9             	test   %rcx,%rcx
+  57055c:	74 3e                	je     57059c <padat.(*onlineIndex).lookup+0x2fc>
+  57055e:	44 8b 44 24 30       	mov    0x30(%rsp),%r8d
+  570563:	45 89 ec             	mov    %r13d,%r12d
+  570566:	45 31 c5             	xor    %r8d,%r13d
+  570569:	41 f7 c5 ff ff 1f 00 	test   $0x1fffff,%r13d
+  570570:	74 17                	je     570589 <padat.(*onlineIndex).lookup+0x2e9>
+  570572:	48 83 f9 01          	cmp    $0x1,%rcx
+  570576:	7e 24                	jle    57059c <padat.(*onlineIndex).lookup+0x2fc>
+  570578:	44 8b 6c 24 3c       	mov    0x3c(%rsp),%r13d
+  57057d:	45 31 ec             	xor    %r13d,%r12d
+  570580:	41 f7 c4 ff ff 1f 00 	test   $0x1fffff,%r12d
+  570587:	75 13                	jne    57059c <padat.(*onlineIndex).lookup+0x2fc>
+  570589:	8b 54 24 18          	mov    0x18(%rsp),%edx
+  57058d:	4c 8b 64 24 70       	mov    0x70(%rsp),%r12
+  570592:	44 8b 6c 24 38       	mov    0x38(%rsp),%r13d
+  570597:	e9 65 ff ff ff       	jmp    570501 <padat.(*onlineIndex).lookup+0x261>
+  57059c:	81 e2 ff ff 1f 00    	and    $0x1fffff,%edx
+  5705a2:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+  5705a7:	4c 8b 64 24 78       	mov    0x78(%rsp),%r12
+  5705ac:	49 29 d4             	sub    %rdx,%r12
+  5705af:	48 8b 94 24 80 00 00 	mov    0x80(%rsp),%rdx
+  5705b6:	00 
+  5705b7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  5705be:	00 00 
+  5705c0:	4c 39 e2             	cmp    %r12,%rdx
+  5705c3:	0f 82 35 02 00 00    	jb     5707fe <padat.(*onlineIndex).lookup+0x55e>
+  5705c9:	4c 29 e2             	sub    %r12,%rdx
+  5705cc:	4c 8b ac 24 88 00 00 	mov    0x88(%rsp),%r13
+  5705d3:	00 
+  5705d4:	4d 29 e5             	sub    %r12,%r13
+  5705d7:	90                   	nop
+  5705d8:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  5705df:	00 
+  5705e0:	48 83 fa 03          	cmp    $0x3,%rdx
+  5705e4:	0f 86 0f 02 00 00    	jbe    5707f9 <padat.(*onlineIndex).lookup+0x559>
+  5705ea:	42 8b 14 23          	mov    (%rbx,%r12,1),%edx
+  5705ee:	44 8b 44 24 34       	mov    0x34(%rsp),%r8d
+  5705f3:	44 39 c2             	cmp    %r8d,%edx
+  5705f6:	75 44                	jne    57063c <padat.(*onlineIndex).lookup+0x39c>
+  5705f8:	4b 8d 14 0c          	lea    (%r12,%r9,1),%rdx
+  5705fc:	4c 8b 84 24 80 00 00 	mov    0x80(%rsp),%r8
+  570603:	00 
+  570604:	49 39 d0             	cmp    %rdx,%r8
+  570607:	0f 86 e7 01 00 00    	jbe    5707f4 <padat.(*onlineIndex).lookup+0x554>
+  57060d:	0f b6 14 13          	movzbl (%rbx,%rdx,1),%edx
+  570611:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+  570616:	4d 39 c1             	cmp    %r8,%r9
+  570619:	0f 83 d0 01 00 00    	jae    5707ef <padat.(*onlineIndex).lookup+0x54f>
+  57061f:	48 8b b4 24 90 00 00 	mov    0x90(%rsp),%rsi
+  570626:	00 
+  570627:	46 0f b6 3c 0e       	movzbl (%rsi,%r9,1),%r15d
+  57062c:	41 38 d7             	cmp    %dl,%r15b
+  57062f:	74 1e                	je     57064f <padat.(*onlineIndex).lookup+0x3af>
+  570631:	48 8b 74 24 68       	mov    0x68(%rsp),%rsi
+  570636:	44 0f b6 7c 24 07    	movzbl 0x7(%rsp),%r15d
+  57063c:	8b 54 24 18          	mov    0x18(%rsp),%edx
+  570640:	4c 8b 64 24 70       	mov    0x70(%rsp),%r12
+  570645:	44 8b 6c 24 38       	mov    0x38(%rsp),%r13d
+  57064a:	e9 b2 fe ff ff       	jmp    570501 <padat.(*onlineIndex).lookup+0x261>
+  57064f:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+  570654:	4c 8d 7a fc          	lea    -0x4(%rdx),%r15
+  570658:	49 f7 df             	neg    %r15
+  57065b:	49 c1 ff 3f          	sar    $0x3f,%r15
+  57065f:	41 83 e7 04          	and    $0x4,%r15d
+  570663:	4f 8d 14 20          	lea    (%r8,%r12,1),%r10
+  570667:	49 01 f7             	add    %rsi,%r15
+  57066a:	48 8b b4 24 88 00 00 	mov    0x88(%rsp),%rsi
+  570671:	00 
+  570672:	4c 39 d6             	cmp    %r10,%rsi
+  570675:	0f 82 6f 01 00 00    	jb     5707ea <padat.(*onlineIndex).lookup+0x54a>
+  57067b:	49 83 c4 04          	add    $0x4,%r12
+  57067f:	90                   	nop
+  570680:	4d 39 d4             	cmp    %r10,%r12
+  570683:	0f 87 5c 01 00 00    	ja     5707e5 <padat.(*onlineIndex).lookup+0x545>
+  570689:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+  57068e:	4d 8d 55 fc          	lea    -0x4(%r13),%r10
+  570692:	49 f7 da             	neg    %r10
+  570695:	49 c1 fa 3f          	sar    $0x3f,%r10
+  570699:	4d 21 d4             	and    %r10,%r12
+  57069c:	4d 8d 50 fc          	lea    -0x4(%r8),%r10
+  5706a0:	49 01 dc             	add    %rbx,%r12
+  5706a3:	31 f6                	xor    %esi,%esi
+  5706a5:	eb 12                	jmp    5706b9 <padat.(*onlineIndex).lookup+0x419>
+  5706a7:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+  5706ac:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+  5706b1:	4c 8b 6c 24 50       	mov    0x50(%rsp),%r13
+  5706b6:	48 89 de             	mov    %rbx,%rsi
+  5706b9:	48 8d 5e 08          	lea    0x8(%rsi),%rbx
+  5706bd:	0f 1f 00             	nopl   (%rax)
+  5706c0:	4c 39 d3             	cmp    %r10,%rbx
+  5706c3:	7f 7b                	jg     570740 <padat.(*onlineIndex).lookup+0x4a0>
+  5706c5:	4c 39 d6             	cmp    %r10,%rsi
+  5706c8:	0f 87 0d 01 00 00    	ja     5707db <padat.(*onlineIndex).lookup+0x53b>
+  5706ce:	48 29 f2             	sub    %rsi,%rdx
+  5706d1:	49 29 f0             	sub    %rsi,%r8
+  5706d4:	49 83 c0 fc          	add    $0xfffffffffffffffc,%r8
+  5706d8:	48 83 c2 fc          	add    $0xfffffffffffffffc,%rdx
+  5706dc:	48 f7 da             	neg    %rdx
+  5706df:	48 c1 fa 3f          	sar    $0x3f,%rdx
+  5706e3:	48 21 f2             	and    %rsi,%rdx
+  5706e6:	49 83 f8 07          	cmp    $0x7,%r8
+  5706ea:	0f 86 e6 00 00 00    	jbe    5707d6 <padat.(*onlineIndex).lookup+0x536>
+  5706f0:	49 8b 14 17          	mov    (%r15,%rdx,1),%rdx
+  5706f4:	4c 39 d6             	cmp    %r10,%rsi
+  5706f7:	0f 87 d4 00 00 00    	ja     5707d1 <padat.(*onlineIndex).lookup+0x531>
+  5706fd:	49 29 f5             	sub    %rsi,%r13
+  570700:	49 83 c5 fc          	add    $0xfffffffffffffffc,%r13
+  570704:	49 f7 dd             	neg    %r13
+  570707:	49 c1 fd 3f          	sar    $0x3f,%r13
+  57070b:	49 21 f5             	and    %rsi,%r13
+  57070e:	49 83 f8 07          	cmp    $0x7,%r8
+  570712:	0f 86 b4 00 00 00    	jbe    5707cc <padat.(*onlineIndex).lookup+0x52c>
+  570718:	4b 33 14 2c          	xor    (%r12,%r13,1),%rdx
+  57071c:	0f 1f 40 00          	nopl   0x0(%rax)
+  570720:	48 85 d2             	test   %rdx,%rdx
+  570723:	74 82                	je     5706a7 <padat.(*onlineIndex).lookup+0x407>
+  570725:	48 0f bc d2          	bsf    %rdx,%rdx
+  570729:	48 c1 ea 03          	shr    $0x3,%rdx
+  57072d:	48 8d 1c 32          	lea    (%rdx,%rsi,1),%rbx
+  570731:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+  570736:	48 89 de             	mov    %rbx,%rsi
+  570739:	eb 21                	jmp    57075c <padat.(*onlineIndex).lookup+0x4bc>
+  57073b:	48 ff c6             	inc    %rsi
+  57073e:	66 90                	xchg   %ax,%ax
+  570740:	4c 39 d6             	cmp    %r10,%rsi
+  570743:	7d 17                	jge    57075c <padat.(*onlineIndex).lookup+0x4bc>
+  570745:	0f 83 7c 00 00 00    	jae    5707c7 <padat.(*onlineIndex).lookup+0x527>
+  57074b:	46 0f b6 2c 3e       	movzbl (%rsi,%r15,1),%r13d
+  570750:	73 70                	jae    5707c2 <padat.(*onlineIndex).lookup+0x522>
+  570752:	42 0f b6 1c 26       	movzbl (%rsi,%r12,1),%ebx
+  570757:	44 38 eb             	cmp    %r13b,%bl
+  57075a:	74 df                	je     57073b <padat.(*onlineIndex).lookup+0x49b>
+  57075c:	48 8d 5e 04          	lea    0x4(%rsi),%rbx
+  570760:	49 39 d9             	cmp    %rbx,%r9
+  570763:	7d 1b                	jge    570780 <padat.(*onlineIndex).lookup+0x4e0>
+  570765:	49 39 d8             	cmp    %rbx,%r8
+  570768:	74 49                	je     5707b3 <padat.(*onlineIndex).lookup+0x513>
+  57076a:	48 83 fb 60          	cmp    $0x60,%rbx
+  57076e:	7d 43                	jge    5707b3 <padat.(*onlineIndex).lookup+0x513>
+  570770:	4c 8b 5c 24 58       	mov    0x58(%rsp),%r11
+  570775:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+  57077a:	48 89 df             	mov    %rbx,%rdi
+  57077d:	49 89 f9             	mov    %rdi,%r9
+  570780:	8b 54 24 18          	mov    0x18(%rsp),%edx
+  570784:	48 8b 9c 24 08 01 00 	mov    0x108(%rsp),%rbx
+  57078b:	00 
+  57078c:	48 8b 74 24 68       	mov    0x68(%rsp),%rsi
+  570791:	4c 8b 54 24 60       	mov    0x60(%rsp),%r10
+  570796:	4c 8b 64 24 70       	mov    0x70(%rsp),%r12
+  57079b:	44 8b 6c 24 38       	mov    0x38(%rsp),%r13d
+  5707a0:	44 0f b6 7c 24 07    	movzbl 0x7(%rsp),%r15d
+  5707a6:	e9 56 fd ff ff       	jmp    570501 <padat.(*onlineIndex).lookup+0x261>
+  5707ab:	48 89 fb             	mov    %rdi,%rbx
+  5707ae:	4c 89 d9             	mov    %r11,%rcx
+  5707b1:	c9                   	leave
+  5707b2:	c3                   	ret
+  5707b3:	4c 8b 5c 24 58       	mov    0x58(%rsp),%r11
+  5707b8:	48 89 df             	mov    %rbx,%rdi
+  5707bb:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+  5707c0:	eb e9                	jmp    5707ab <padat.(*onlineIndex).lookup+0x50b>
+  5707c2:	e8 19 87 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707c7:	e8 14 87 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707cc:	e8 0f 87 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707d1:	e8 0a 87 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707d6:	e8 05 87 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707db:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  5707e0:	e8 fb 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707e5:	e8 f6 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707ea:	e8 f1 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707ef:	e8 ec 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707f4:	e8 e7 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707f9:	e8 e2 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  5707fe:	66 90                	xchg   %ax,%ax
+  570800:	e8 db 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  570805:	e8 d6 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  57080a:	e8 d1 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  57080f:	e8 cc 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  570814:	e8 c7 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  570819:	e8 c2 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  57081e:	66 90                	xchg   %ax,%ax
+  570820:	e8 bb 86 f1 ff       	call   488ee0 <runtime.panicBounds>
+  570825:	90                   	nop
+  570826:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+  57082b:	48 89 5c 24 68       	mov    %rbx,0x68(%rsp)
+  570830:	48 89 4c 24 70       	mov    %rcx,0x70(%rsp)
+  570835:	48 89 7c 24 78       	mov    %rdi,0x78(%rsp)
+  57083a:	48 89 b4 24 80 00 00 	mov    %rsi,0x80(%rsp)
+  570841:	00 
+  570842:	4c 89 84 24 88 00 00 	mov    %r8,0x88(%rsp)
+  570849:	00 
+  57084a:	4c 89 8c 24 90 00 00 	mov    %r9,0x90(%rsp)
+  570851:	00 
+  570852:	44 89 94 24 98 00 00 	mov    %r10d,0x98(%rsp)
+  570859:	00 
+  57085a:	44 89 9c 24 9c 00 00 	mov    %r11d,0x9c(%rsp)
+  570861:	00 
+  570862:	e8 39 6a f1 ff       	call   4872a0 <runtime.morestack_noctxt.abi0>
+  570867:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+  57086c:	48 8b 5c 24 68       	mov    0x68(%rsp),%rbx
+  570871:	48 8b 4c 24 70       	mov    0x70(%rsp),%rcx
+  570876:	48 8b 7c 24 78       	mov    0x78(%rsp),%rdi
+  57087b:	48 8b b4 24 80 00 00 	mov    0x80(%rsp),%rsi
+  570882:	00 
+  570883:	4c 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8
+  57088a:	00 
+  57088b:	4c 8b 8c 24 90 00 00 	mov    0x90(%rsp),%r9
+  570892:	00 
+  570893:	44 8b 94 24 98 00 00 	mov    0x98(%rsp),%r10d
+  57089a:	00 
+  57089b:	44 8b 9c 24 9c 00 00 	mov    0x9c(%rsp),%r11d
+  5708a2:	00 
+  5708a3:	e9 f8 f9 ff ff       	jmp    5702a0 <padat.(*onlineIndex).lookup>
+  5708a8:	cc                   	int3
+  5708a9:	cc                   	int3
+  5708aa:	cc                   	int3
+  5708ab:	cc                   	int3
+  5708ac:	cc                   	int3
+  5708ad:	cc                   	int3
+  5708ae:	cc                   	int3
+  5708af:	cc                   	int3
+  5708b0:	cc                   	int3
+  5708b1:	cc                   	int3
+  5708b2:	cc                   	int3
+  5708b3:	cc                   	int3
+  5708b4:	cc                   	int3
+  5708b5:	cc                   	int3
+  5708b6:	cc                   	int3
+  5708b7:	cc                   	int3
+  5708b8:	cc                   	int3
+  5708b9:	cc                   	int3
+  5708ba:	cc                   	int3
+  5708bb:	cc                   	int3
+  5708bc:	cc                   	int3
+  5708bd:	cc                   	int3
+  5708be:	cc                   	int3
+  5708bf:	cc                   	int3
+
+00000000005a3ee0 <crypto/internal/fips140/sha256.blockSHANI.abi0>:
+  5a3ee0:	48 8b 7c 24 08       	mov    0x8(%rsp),%rdi
+  5a3ee5:	48 8b 74 24 10       	mov    0x10(%rsp),%rsi
+  5a3eea:	48 8b 54 24 18       	mov    0x18(%rsp),%rdx
+  5a3eef:	48 c1 ea 06          	shr    $0x6,%rdx
+  5a3ef3:	48 c1 e2 06          	shl    $0x6,%rdx
+  5a3ef7:	48 83 fa 00          	cmp    $0x0,%rdx
+  5a3efb:	0f 84 2f 03 00 00    	je     5a4230 <crypto/internal/fips140/sha256.blockSHANI.abi0+0x350>
+  5a3f01:	48 01 f2             	add    %rsi,%rdx
+  5a3f04:	c5 fa 6f 0f          	vmovdqu (%rdi),%xmm1
+  5a3f08:	c5 fa 6f 57 10       	vmovdqu 0x10(%rdi),%xmm2
+  5a3f0d:	66 0f 70 c9 b1       	pshufd $0xb1,%xmm1,%xmm1
+  5a3f12:	66 0f 70 d2 1b       	pshufd $0x1b,%xmm2,%xmm2
+  5a3f17:	c5 f9 7f cf          	vmovdqa %xmm1,%xmm7
+  5a3f1b:	66 0f 3a 0f ca 08    	palignr $0x8,%xmm2,%xmm1
+  5a3f21:	66 0f 3a 0e d7 f0    	pblendw $0xf0,%xmm7,%xmm2
+  5a3f27:	c5 79 6f 05 31 b4 01 	vmovdqa 0x1b431(%rip),%xmm8        # 5bf360 <flip_mask>
+  5a3f2e:	00 
+  5a3f2f:	48 8d 05 8a b4 01 00 	lea    0x1b48a(%rip),%rax        # 5bf3c0 <K256>
+  5a3f36:	c4 c1 79 7f c9       	vmovdqa %xmm1,%xmm9
+  5a3f3b:	c4 c1 79 7f d2       	vmovdqa %xmm2,%xmm10
+  5a3f40:	c5 fa 6f 06          	vmovdqu (%rsi),%xmm0
+  5a3f44:	66 41 0f 38 00 c0    	pshufb %xmm8,%xmm0
+  5a3f4a:	c5 f9 7f c3          	vmovdqa %xmm0,%xmm3
+  5a3f4e:	66 0f fe 00          	paddd  (%rax),%xmm0
+  5a3f52:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a3f56:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a3f5b:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a3f5f:	c5 fa 6f 46 10       	vmovdqu 0x10(%rsi),%xmm0
+  5a3f64:	66 41 0f 38 00 c0    	pshufb %xmm8,%xmm0
+  5a3f6a:	c5 f9 7f c4          	vmovdqa %xmm0,%xmm4
+  5a3f6e:	66 0f fe 40 20       	paddd  0x20(%rax),%xmm0
+  5a3f73:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a3f77:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a3f7c:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a3f80:	0f 38 cc dc          	sha256msg1 %xmm4,%xmm3
+  5a3f84:	c5 fa 6f 46 20       	vmovdqu 0x20(%rsi),%xmm0
+  5a3f89:	66 41 0f 38 00 c0    	pshufb %xmm8,%xmm0
+  5a3f8f:	c5 f9 7f c5          	vmovdqa %xmm0,%xmm5
+  5a3f93:	66 0f fe 40 40       	paddd  0x40(%rax),%xmm0
+  5a3f98:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a3f9c:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a3fa1:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a3fa5:	0f 38 cc e5          	sha256msg1 %xmm5,%xmm4
+  5a3fa9:	c5 fa 6f 46 30       	vmovdqu 0x30(%rsi),%xmm0
+  5a3fae:	66 41 0f 38 00 c0    	pshufb %xmm8,%xmm0
+  5a3fb4:	c5 f9 7f c6          	vmovdqa %xmm0,%xmm6
+  5a3fb8:	66 0f fe 40 60       	paddd  0x60(%rax),%xmm0
+  5a3fbd:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a3fc1:	c5 f9 7f f7          	vmovdqa %xmm6,%xmm7
+  5a3fc5:	66 0f 3a 0f fd 04    	palignr $0x4,%xmm5,%xmm7
+  5a3fcb:	66 0f fe df          	paddd  %xmm7,%xmm3
+  5a3fcf:	0f 38 cd de          	sha256msg2 %xmm6,%xmm3
+  5a3fd3:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a3fd8:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a3fdc:	0f 38 cc ee          	sha256msg1 %xmm6,%xmm5
+  5a3fe0:	c5 f9 7f d8          	vmovdqa %xmm3,%xmm0
+  5a3fe4:	66 0f fe 80 80 00 00 	paddd  0x80(%rax),%xmm0
+  5a3feb:	00 
+  5a3fec:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a3ff0:	c5 f9 7f df          	vmovdqa %xmm3,%xmm7
+  5a3ff4:	66 0f 3a 0f fe 04    	palignr $0x4,%xmm6,%xmm7
+  5a3ffa:	66 0f fe e7          	paddd  %xmm7,%xmm4
+  5a3ffe:	0f 38 cd e3          	sha256msg2 %xmm3,%xmm4
+  5a4002:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a4007:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a400b:	0f 38 cc f3          	sha256msg1 %xmm3,%xmm6
+  5a400f:	c5 f9 7f e0          	vmovdqa %xmm4,%xmm0
+  5a4013:	66 0f fe 80 a0 00 00 	paddd  0xa0(%rax),%xmm0
+  5a401a:	00 
+  5a401b:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a401f:	c5 f9 7f e7          	vmovdqa %xmm4,%xmm7
+  5a4023:	66 0f 3a 0f fb 04    	palignr $0x4,%xmm3,%xmm7
+  5a4029:	66 0f fe ef          	paddd  %xmm7,%xmm5
+  5a402d:	0f 38 cd ec          	sha256msg2 %xmm4,%xmm5
+  5a4031:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a4036:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a403a:	0f 38 cc dc          	sha256msg1 %xmm4,%xmm3
+  5a403e:	c5 f9 7f e8          	vmovdqa %xmm5,%xmm0
+  5a4042:	66 0f fe 80 c0 00 00 	paddd  0xc0(%rax),%xmm0
+  5a4049:	00 
+  5a404a:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a404e:	c5 f9 7f ef          	vmovdqa %xmm5,%xmm7
+  5a4052:	66 0f 3a 0f fc 04    	palignr $0x4,%xmm4,%xmm7
+  5a4058:	66 0f fe f7          	paddd  %xmm7,%xmm6
+  5a405c:	0f 38 cd f5          	sha256msg2 %xmm5,%xmm6
+  5a4060:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a4065:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a4069:	0f 38 cc e5          	sha256msg1 %xmm5,%xmm4
+  5a406d:	c5 f9 7f f0          	vmovdqa %xmm6,%xmm0
+  5a4071:	66 0f fe 80 e0 00 00 	paddd  0xe0(%rax),%xmm0
+  5a4078:	00 
+  5a4079:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a407d:	c5 f9 7f f7          	vmovdqa %xmm6,%xmm7
+  5a4081:	66 0f 3a 0f fd 04    	palignr $0x4,%xmm5,%xmm7
+  5a4087:	66 0f fe df          	paddd  %xmm7,%xmm3
+  5a408b:	0f 38 cd de          	sha256msg2 %xmm6,%xmm3
+  5a408f:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a4094:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a4098:	0f 38 cc ee          	sha256msg1 %xmm6,%xmm5
+  5a409c:	c5 f9 7f d8          	vmovdqa %xmm3,%xmm0
+  5a40a0:	66 0f fe 80 00 01 00 	paddd  0x100(%rax),%xmm0
+  5a40a7:	00 
+  5a40a8:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a40ac:	c5 f9 7f df          	vmovdqa %xmm3,%xmm7
+  5a40b0:	66 0f 3a 0f fe 04    	palignr $0x4,%xmm6,%xmm7
+  5a40b6:	66 0f fe e7          	paddd  %xmm7,%xmm4
+  5a40ba:	0f 38 cd e3          	sha256msg2 %xmm3,%xmm4
+  5a40be:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a40c3:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a40c7:	0f 38 cc f3          	sha256msg1 %xmm3,%xmm6
+  5a40cb:	c5 f9 7f e0          	vmovdqa %xmm4,%xmm0
+  5a40cf:	66 0f fe 80 20 01 00 	paddd  0x120(%rax),%xmm0
+  5a40d6:	00 
+  5a40d7:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a40db:	c5 f9 7f e7          	vmovdqa %xmm4,%xmm7
+  5a40df:	66 0f 3a 0f fb 04    	palignr $0x4,%xmm3,%xmm7
+  5a40e5:	66 0f fe ef          	paddd  %xmm7,%xmm5
+  5a40e9:	0f 38 cd ec          	sha256msg2 %xmm4,%xmm5
+  5a40ed:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a40f2:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a40f6:	0f 38 cc dc          	sha256msg1 %xmm4,%xmm3
+  5a40fa:	c5 f9 7f e8          	vmovdqa %xmm5,%xmm0
+  5a40fe:	66 0f fe 80 40 01 00 	paddd  0x140(%rax),%xmm0
+  5a4105:	00 
+  5a4106:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a410a:	c5 f9 7f ef          	vmovdqa %xmm5,%xmm7
+  5a410e:	66 0f 3a 0f fc 04    	palignr $0x4,%xmm4,%xmm7
+  5a4114:	66 0f fe f7          	paddd  %xmm7,%xmm6
+  5a4118:	0f 38 cd f5          	sha256msg2 %xmm5,%xmm6
+  5a411c:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a4121:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a4125:	0f 38 cc e5          	sha256msg1 %xmm5,%xmm4
+  5a4129:	c5 f9 7f f0          	vmovdqa %xmm6,%xmm0
+  5a412d:	66 0f fe 80 60 01 00 	paddd  0x160(%rax),%xmm0
+  5a4134:	00 
+  5a4135:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a4139:	c5 f9 7f f7          	vmovdqa %xmm6,%xmm7
+  5a413d:	66 0f 3a 0f fd 04    	palignr $0x4,%xmm5,%xmm7
+  5a4143:	66 0f fe df          	paddd  %xmm7,%xmm3
+  5a4147:	0f 38 cd de          	sha256msg2 %xmm6,%xmm3
+  5a414b:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a4150:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a4154:	0f 38 cc ee          	sha256msg1 %xmm6,%xmm5
+  5a4158:	c5 f9 7f d8          	vmovdqa %xmm3,%xmm0
+  5a415c:	66 0f fe 80 80 01 00 	paddd  0x180(%rax),%xmm0
+  5a4163:	00 
+  5a4164:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a4168:	c5 f9 7f df          	vmovdqa %xmm3,%xmm7
+  5a416c:	66 0f 3a 0f fe 04    	palignr $0x4,%xmm6,%xmm7
+  5a4172:	66 0f fe e7          	paddd  %xmm7,%xmm4
+  5a4176:	0f 38 cd e3          	sha256msg2 %xmm3,%xmm4
+  5a417a:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a417f:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a4183:	0f 38 cc f3          	sha256msg1 %xmm3,%xmm6
+  5a4187:	c5 f9 7f e0          	vmovdqa %xmm4,%xmm0
+  5a418b:	66 0f fe 80 a0 01 00 	paddd  0x1a0(%rax),%xmm0
+  5a4192:	00 
+  5a4193:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a4197:	c5 f9 7f e7          	vmovdqa %xmm4,%xmm7
+  5a419b:	66 0f 3a 0f fb 04    	palignr $0x4,%xmm3,%xmm7
+  5a41a1:	66 0f fe ef          	paddd  %xmm7,%xmm5
+  5a41a5:	0f 38 cd ec          	sha256msg2 %xmm4,%xmm5
+  5a41a9:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a41ae:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a41b2:	c5 f9 7f e8          	vmovdqa %xmm5,%xmm0
+  5a41b6:	66 0f fe 80 c0 01 00 	paddd  0x1c0(%rax),%xmm0
+  5a41bd:	00 
+  5a41be:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a41c2:	c5 f9 7f ef          	vmovdqa %xmm5,%xmm7
+  5a41c6:	66 0f 3a 0f fc 04    	palignr $0x4,%xmm4,%xmm7
+  5a41cc:	66 0f fe f7          	paddd  %xmm7,%xmm6
+  5a41d0:	0f 38 cd f5          	sha256msg2 %xmm5,%xmm6
+  5a41d4:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a41d9:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a41dd:	c5 f9 7f f0          	vmovdqa %xmm6,%xmm0
+  5a41e1:	66 0f fe 80 e0 01 00 	paddd  0x1e0(%rax),%xmm0
+  5a41e8:	00 
+  5a41e9:	0f 38 cb d1          	sha256rnds2 %xmm0,%xmm1,%xmm2
+  5a41ed:	66 0f 70 c0 0e       	pshufd $0xe,%xmm0,%xmm0
+  5a41f2:	0f 38 cb ca          	sha256rnds2 %xmm0,%xmm2,%xmm1
+  5a41f6:	66 41 0f fe c9       	paddd  %xmm9,%xmm1
+  5a41fb:	66 41 0f fe d2       	paddd  %xmm10,%xmm2
+  5a4200:	48 83 c6 40          	add    $0x40,%rsi
+  5a4204:	48 39 f2             	cmp    %rsi,%rdx
+  5a4207:	0f 85 29 fd ff ff    	jne    5a3f36 <crypto/internal/fips140/sha256.blockSHANI.abi0+0x56>
+  5a420d:	66 0f 70 c9 1b       	pshufd $0x1b,%xmm1,%xmm1
+  5a4212:	66 0f 70 d2 b1       	pshufd $0xb1,%xmm2,%xmm2
+  5a4217:	c5 f9 7f cf          	vmovdqa %xmm1,%xmm7
+  5a421b:	66 0f 3a 0e ca f0    	pblendw $0xf0,%xmm2,%xmm1
+  5a4221:	66 0f 3a 0f d7 08    	palignr $0x8,%xmm7,%xmm2
+  5a4227:	c5 fa 7f 0f          	vmovdqu %xmm1,(%rdi)
+  5a422b:	c5 fa 7f 57 10       	vmovdqu %xmm2,0x10(%rdi)
+  5a4230:	c3                   	ret
+  5a4231:	cc                   	int3
+  5a4232:	cc                   	int3
+  5a4233:	cc                   	int3
+  5a4234:	cc                   	int3
+  5a4235:	cc                   	int3
+  5a4236:	cc                   	int3
+  5a4237:	cc                   	int3
+  5a4238:	cc                   	int3
+  5a4239:	cc                   	int3
+  5a423a:	cc                   	int3
+  5a423b:	cc                   	int3
+  5a423c:	cc                   	int3
+  5a423d:	cc                   	int3
+  5a423e:	cc                   	int3
+  5a423f:	cc                   	int3
+

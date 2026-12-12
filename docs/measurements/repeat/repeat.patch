@@ -1,0 +1,303 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -18,6 +18,8 @@
+ 
+ const HEADER: &[u8; 8] = b"PADAT\x01\0\0";
+ const FRAME_OVERHEAD: u64 = 13;
++const REPEATED_FRAME: u8 = 6;
++const FEATURE_REPEAT: u8 = 1;
+ const FIXED_OVERHEAD: u64 = 8 + 4 + 8 + 32;
+ 
+ /// Largest decoded frame accepted by this version.
+@@ -76,6 +78,8 @@
+ pub struct Config {
+     pub mode: Mode,
+     pub block_size: usize,
++    /// Permit references to the immediately preceding equal frame.
++    pub deduplicate: bool,
+     pub workers: usize,
+     pub cancellation: Cancellation,
+ }
+@@ -85,6 +89,7 @@
+         Self {
+             mode: Mode::Balanced,
+             block_size: 512 << 10,
++            deduplicate: false,
+             workers: 1,
+             cancellation: Cancellation::default(),
+         }
+@@ -118,6 +123,12 @@
+     pub words: u64,
+     pub tile: u64,
+     pub prediction: u64,
++    #[serde(skip_serializing_if = "is_zero")]
++    pub repeated_frames: u64,
++}
++
++fn is_zero(value: &u64) -> bool {
++    *value == 0
+ }
+ 
+ #[derive(Debug, Default, PartialEq, Eq, Serialize)]
+@@ -154,6 +165,7 @@
+             block::WORDS => self.blocks.words += 1,
+             block::TILE => self.blocks.tile += 1,
+             block::PREDICT => self.blocks.prediction += 1,
++            REPEATED_FRAME => self.blocks.repeated_frames += 1,
+             _ => return Err(Error::Format("unknown block type")),
+         }
+         Ok(())
+@@ -210,6 +222,25 @@
+     Ok(())
+ }
+ 
++fn write_encoded(
++    output: &mut impl Write,
++    stats: &mut Stats,
++    encoded: Option<(block::Block, u32)>,
++    n: usize,
++    previous_crc: &mut u32,
++) -> Result<(), Error> {
++    let block = if let Some((block, crc)) = encoded {
++        *previous_crc = crc;
++        block
++    } else {
++        block::Block {
++            kind: REPEATED_FRAME,
++            payload: Vec::new(),
++        }
++    };
++    write_frame(output, stats, block, n, *previous_crc)
++}
++
+ /// Encode one member. The encoded bytes are independent of worker count.
+ /// The caller owns flushing and any transactional publication of the writer.
+ pub fn compress(
+@@ -234,22 +265,37 @@
+     } else {
+         None
+     };
+-    output.write_all(HEADER)?;
++    let mut header = *HEADER;
++    header[6] = if config.deduplicate {
++        FEATURE_REPEAT
++    } else {
++        0
++    };
++    output.write_all(&header)?;
+     let mut stats = Stats::start();
+     let mut digest = Sha256::new();
+     let mut buffers = vec![Vec::<u8>::new(); config.workers];
+     let mut encoders: Vec<_> = (0..config.workers)
+         .map(|_| block::Encoder::default())
+         .collect();
++    let mut last = Vec::new();
++    let mut repeated = vec![false; config.workers];
++    let mut previous_crc = 0;
+     let mut eof = false;
+     while !eof {
+         let mut count = 0;
+-        for data in &mut buffers {
++        for (data, repeat) in buffers.iter_mut().zip(&mut repeated) {
+             data.resize(config.block_size, 0);
+             let n = read_block(&mut input, data, &config.cancellation)?;
+             data.truncate(n);
+             if n != 0 {
+                 digest.update(&*data);
++                if config.deduplicate {
++                    *repeat = n >= 64 && *data == last;
++                    if !*repeat {
++                        last.clone_from(data);
++                    }
++                }
+                 count += 1;
+             }
+             if n < config.block_size {
+@@ -263,23 +309,32 @@
+                 batch
+                     .par_iter()
+                     .zip(&mut encoders[..count])
+-                    .map(|(data, encoder)| {
+-                        (encoder.encode(data, config.mode), crc32c::crc32c(data))
++                    .zip(&repeated[..count])
++                    .map(|((data, encoder), &repeat)| {
++                        (!repeat).then(|| (encoder.encode(data, config.mode), crc32c::crc32c(data)))
+                     })
+                     .collect()
+             });
+-            for ((packed, crc), raw) in encoded.into_iter().zip(batch) {
++            for (encoded, raw) in encoded.into_iter().zip(batch) {
+                 config.cancellation.check()?;
+-                write_frame(&mut output, &mut stats, packed, raw.len(), crc)?;
++                write_encoded(
++                    &mut output,
++                    &mut stats,
++                    encoded,
++                    raw.len(),
++                    &mut previous_crc,
++                )?;
+             }
+         } else if let Some(raw) = batch.first() {
+             config.cancellation.check()?;
+-            write_frame(
++            let encoded =
++                (!repeated[0]).then(|| (encoders[0].encode(raw, config.mode), crc32c::crc32c(raw)));
++            write_encoded(
+                 &mut output,
+                 &mut stats,
+-                encoders[0].encode(raw, config.mode),
++                encoded,
+                 raw.len(),
+-                crc32c::crc32c(raw),
++                &mut previous_crc,
+             )?;
+         }
+     }
+@@ -304,6 +359,7 @@
+         input: &mut impl Read,
+         declared: &mut u64,
+         options: &DecodeOptions,
++        repeats: bool,
+     ) -> Result<bool, Error> {
+         let mut size = [0; 4];
+         read_exact(input, &mut size, &options.cancellation)?;
+@@ -321,14 +377,13 @@
+         read_exact(input, &mut frame, &options.cancellation)?;
+         let stored = u32::from_le_bytes(frame[..4].try_into().unwrap()) as usize;
+         let kind = frame[4];
+-        if stored == 0
+-            || kind > block::MAX_KIND
+-            || if kind == block::RAW {
+-                stored != n
+-            } else {
+-                stored >= n
+-            }
+-        {
++        let valid = match kind {
++            REPEATED_FRAME => repeats && stored == 0,
++            block::RAW => stored == n,
++            1..=block::MAX_KIND => stored > 0 && stored < n,
++            _ => false,
++        };
++        if !valid {
+             return Err(Error::Format("invalid frame length or type"));
+         }
+         self.decoded = n;
+@@ -339,7 +394,10 @@
+         Ok(true)
+     }
+ 
+-    fn decode<'a>(&'a self, workspace: &'a mut DecodeWorkspace) -> Result<&'a [u8], Error> {
++    fn decode<'a>(&'a self, workspace: &'a mut DecodeWorkspace) -> Result<Option<&'a [u8]>, Error> {
++        if self.kind == REPEATED_FRAME {
++            return Ok(None);
++        }
+         let raw = if self.kind == block::RAW {
+             &self.payload
+         } else {
+@@ -355,18 +413,41 @@
+         if crc32c::crc32c(raw) != self.crc {
+             return Err(Error::Integrity("block CRC-32C"));
+         }
+-        Ok(raw)
++        Ok(Some(raw))
+     }
+ 
+     fn publish(
+         &self,
+-        raw: &[u8],
++        raw: Option<&[u8]>,
++        previous: &mut Option<(Vec<u8>, u32)>,
+         stats: &mut Stats,
+         digest: &mut Sha256,
+         output: &mut impl Write,
+         cancel: &Cancellation,
+     ) -> Result<(), Error> {
+         cancel.check()?;
++        let raw = match raw {
++            Some(raw) => {
++                if let Some((bytes, crc)) = previous {
++                    bytes.clear();
++                    bytes.extend_from_slice(raw);
++                    *crc = self.crc;
++                }
++                raw
++            }
++            None => {
++                let (bytes, crc) = previous
++                    .as_ref()
++                    .filter(|(bytes, _)| bytes.len() == self.decoded)
++                    .ok_or(Error::Format(
++                        "repeat has no previous frame of its decoded size",
++                    ))?;
++                if self.crc != *crc {
++                    return Err(Error::Integrity("block CRC-32C"));
++                }
++                bytes
++            }
++        };
+         stats.record(self.kind, self.decoded, self.payload.len())?;
+         digest.update(raw);
+         output.write_all(raw)?;
+@@ -392,19 +473,22 @@
+     }
+     let mut header = [0; HEADER.len()];
+     read_exact(&mut input, &mut header, &options.cancellation)?;
+-    if &header != HEADER {
++    if header[..6] != HEADER[..6] || header[6] & !FEATURE_REPEAT != 0 || header[7] != 0 {
+         return Err(Error::Format("unsupported magic, version or flags"));
+     }
++    let repeats = header[6] & FEATURE_REPEAT != 0;
++    let mut previous = repeats.then(|| (Vec::new(), 0));
+     let mut stats = Stats::start();
+     let mut digest = Sha256::new();
+     let mut declared = 0;
+     if options.workers == 1 {
+         let mut frame = Frame::default();
+         let mut scratch = DecodeWorkspace::default();
+-        while frame.read(&mut input, &mut declared, options)? {
++        while frame.read(&mut input, &mut declared, options, repeats)? {
+             let raw = frame.decode(&mut scratch)?;
+             frame.publish(
+                 raw,
++                &mut previous,
+                 &mut stats,
+                 &mut digest,
+                 &mut output,
+@@ -422,7 +506,7 @@
+         loop {
+             let mut count = 0;
+             for frame in &mut frames {
+-                if !frame.read(&mut input, &mut declared, options)? {
++                if !frame.read(&mut input, &mut declared, options, repeats)? {
+                     break;
+                 }
+                 count += 1;
+@@ -438,6 +522,7 @@
+             for (raw, frame) in decoded.into_iter().zip(batch) {
+                 frame.publish(
+                     raw?,
++                    &mut previous,
+                     &mut stats,
+                     &mut digest,
+                     &mut output,
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -73,6 +73,9 @@
+ 
+ #[derive(Args)]
+ struct EncodeArgs {
++    /// Store exact repeated frames as references to the previous frame.
++    #[arg(long)]
++    deduplicate: bool,
+     #[arg(long, value_enum, default_value = "balanced")]
+     mode: Effort,
+     #[arg(long, default_value_t = 1)]
+@@ -92,6 +95,7 @@
+         Self {
+             mode,
+             block_size: args.block_size,
++            deduplicate: args.deduplicate,
+             workers: args.workers,
+             ..Self::default()
+         }

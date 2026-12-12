@@ -1,0 +1,53 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	 993993651 ns/op	  32.96 MB/s	15578520 B/op	     351 allocs/op
+BenchmarkEncodeCorpus 	       1	 962942321 ns/op	  34.02 MB/s	15556848 B/op	     335 allocs/op
+BenchmarkEncodeCorpus 	       1	 939513951 ns/op	  34.87 MB/s	15578128 B/op	     339 allocs/op
+PASS
+File: control.test
+Build ID: 5e8c6d800635bff77fcac6a86887af3bdc8e1c85
+Type: cpu
+Time: 2026-12-08 13:15:18 UTC
+Duration: 3.08s, Total samples = 2.91s (94.46%)
+Showing nodes accounting for 2.75s, 94.50% of 2.91s total
+Dropped 17 nodes (cum <= 0.01s)
+Showing top 18 nodes out of 65
+      flat  flat%   sum%        cum   cum%
+     1.25s 42.96% 42.96%      1.29s 44.33%  padat.rollingView.lookupBeyond
+     0.70s 24.05% 67.01%      0.71s 24.40%  padat.(*rollingIndex).add
+     0.24s  8.25% 75.26%      0.25s  8.59%  padat.encodeANSFour
+     0.12s  4.12% 79.38%      1.52s 52.23%  padat.(*matchWorkspace).parseRolling
+     0.08s  2.75% 82.13%      0.08s  2.75%  crypto/internal/fips140/sha256.blockSHANI
+     0.08s  2.75% 84.88%      0.08s  2.75%  runtime.duffcopy
+     0.03s  1.03% 85.91%      0.03s  1.03%  math.archLog
+     0.03s  1.03% 86.94%      0.03s  1.03%  padat.(*bitLane).put (inline)
+     0.03s  1.03% 87.97%      0.31s 10.65%  padat.(*lzBuffers).encode
+     0.03s  1.03% 89.00%      0.03s  1.03%  padat.histogram (inline)
+     0.02s  0.69% 89.69%      0.02s  0.69%  encoding/binary.littleEndian.Uint32 (inline)
+     0.02s  0.69% 90.38%      0.02s  0.69%  hash/crc32.castagnoliSSE42Triple
+     0.02s  0.69% 91.07%      0.02s  0.69%  internal/runtime/syscall.Syscall6
+     0.02s  0.69% 91.75%      0.02s  0.69%  padat.(*recentOffsets).push (inline)
+     0.02s  0.69% 92.44%      0.02s  0.69%  padat.appendCommand
+     0.02s  0.69% 93.13%      0.16s  5.50%  padat.encodePlanesInto
+     0.02s  0.69% 93.81%      0.05s  1.72%  padat.entropyBits
+     0.02s  0.69% 94.50%      0.02s  0.69%  padat.matchLength (inline)
+File: control.test
+Build ID: 5e8c6d800635bff77fcac6a86887af3bdc8e1c85
+Type: alloc_space
+Time: 2026-12-08 13:15:21 UTC
+Showing nodes accounting for 141.77MB, 97.75% of 145.04MB total
+Dropped 12 nodes (cum <= 0.73MB)
+Showing top 10 nodes out of 37
+      flat  flat%   sum%        cum   cum%
+   93.75MB 64.64% 64.64%    93.75MB 64.64%  os.readFileContents
+   18.12MB 12.49% 77.13%    18.12MB 12.49%  padat.newRollingIndex (inline)
+   11.40MB  7.86% 84.99%    11.40MB  7.86%  padat.(*matchWorkspace).parseRolling
+    4.78MB  3.30% 88.29%    11.60MB  8.00%  padat.(*lzBuffers).encode
+    3.50MB  2.41% 90.70%     7.46MB  5.15%  padat.packSectionChoice
+    2.90MB  2.00% 92.70%    21.01MB 14.49%  padat.CompressWithStats
+    2.64MB  1.82% 94.52%     4.34MB  2.99%  compress/flate.NewWriter (inline)
+    2.35MB  1.62% 96.14%     2.35MB  1.62%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    1.17MB  0.81% 96.94%     1.17MB  0.81%  padat.encodeANSFour
+    1.17MB   0.8% 97.75%     1.70MB  1.17%  compress/flate.(*compressor).init

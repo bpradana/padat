@@ -1,0 +1,9 @@
+Frozen v3 control binary matched a clean rebuild byte for byte.
+Linux ARM64 portable tests cross-compiled.
+330e6c256c99733ae8b77ab2a8e8ce7187f4e6a84c19a5e0e03682687c448046  /tmp/padat-sprint/workloads/counter-u32.bin
+330e6c256c99733ae8b77ab2a8e8ce7187f4e6a84c19a5e0e03682687c448046  /tmp/padat-sprint/fallback-out
+daa8ffb43d8c30c34889cdfa5ed68884dbe318a7ae204c75acdc0d3214da4299  /tmp/padat-sprint/simd-32.pdt
+28fadbd7731fde63acaf3ec92672cf626ce8e895b4fe092507c11c5dcc483f01  /tmp/padat-sprint/workloads/counter-u64.bin
+28fadbd7731fde63acaf3ec92672cf626ce8e895b4fe092507c11c5dcc483f01  /tmp/padat-sprint/fallback-out
+e1f3ece6b0d9473afcbc84de518c7b3c622b3f887cb9875483fefe18e5d1fde7  /tmp/padat-sprint/simd-64.pdt
+The published benchmark command passed a one-repeat smoke test.

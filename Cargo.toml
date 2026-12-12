@@ -1,0 +1,32 @@
+[package]
+name = "padat"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Adaptive lossless compression with bounded streaming I/O"
+license = "MIT"
+readme = "docs/README.md"
+repository = "https://github.com/bpradana/padat"
+keywords = ["compression", "lossless", "streaming", "codec"]
+categories = ["compression", "command-line-utilities"]
+include = ["/src/**", "/examples/*.rs", "/tests/*.rs", "/docs/*.md", "/docs/proofs/**", "/LICENSE"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+crc32c = "0.6"
+rayon = "1.10"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+
+[dev-dependencies]
+proptest = "1.6"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[lints.rust]
+unsafe_code = "forbid"

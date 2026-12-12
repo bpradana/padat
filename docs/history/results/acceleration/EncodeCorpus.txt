@@ -1,0 +1,53 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       2	1146305444 ns/op	  36.17 MB/s	 8144456 B/op	     353 allocs/op
+PASS
+File: control.test
+Build ID: c678783c595fa2a195ca9a17d2f8f44d3f7cf1ca
+Type: cpu
+Time: 2026-12-12 11:06:40 UTC
+Duration: 2.36s, Total samples = 2.29s (97.04%)
+Showing nodes accounting for 2.19s, 95.63% of 2.29s total
+Dropped 35 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     0.54s 23.58% 23.58%      0.61s 26.64%  padat.(*onlineIndex).lookupCost
+     0.46s 20.09% 43.67%      0.46s 20.09%  padat.(*onlineIndex).put
+     0.35s 15.28% 58.95%      0.41s 17.90%  padat.(*onlineIndex).lookup
+     0.13s  5.68% 64.63%      0.13s  5.68%  runtime.memmove
+     0.12s  5.24% 69.87%      0.12s  5.24%  padat.encodeANSFour
+     0.10s  4.37% 74.24%      0.12s  5.24%  padat.matchLength (inline)
+     0.09s  3.93% 78.17%      1.71s 74.67%  padat.(*onlineIndex).parse
+     0.08s  3.49% 81.66%      0.08s  3.49%  crypto/internal/fips140/sha256.blockSHANI
+     0.06s  2.62% 84.28%      0.07s  3.06%  padat.onlineKeys (inline)
+     0.05s  2.18% 86.46%      0.55s 24.02%  padat.(*onlineIndex).add
+     0.04s  1.75% 88.21%      0.12s  5.24%  padat.(*literalClusterEncoder).encode
+     0.04s  1.75% 89.96%      0.37s 16.16%  padat.(*lzBuffers).encode
+     0.03s  1.31% 91.27%      0.03s  1.31%  encoding/binary.littleEndian.Uint64 (inline)
+     0.03s  1.31% 92.58%      0.03s  1.31%  padat.(*bitLane).put (inline)
+     0.02s  0.87% 93.45%      0.03s  1.31%  padat.appendCommand
+     0.02s  0.87% 94.32%      0.03s  1.31%  padat.trainLiteralClusters
+     0.01s  0.44% 94.76%      0.02s  0.87%  padat.entropyBits
+     0.01s  0.44% 95.20%      0.15s  6.55%  padat.packSectionChoice.func2
+     0.01s  0.44% 95.63%      0.02s  0.87%  padat.probePlanes
+         0     0% 95.63%      0.06s  2.62%  bufio.(*Reader).Read
+         0     0% 95.63%      0.06s  2.62%  bytes.(*Reader).Read
+         0     0% 95.63%      0.08s  3.49%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 95.63%      0.08s  3.49%  crypto/internal/fips140/sha256.block
+         0     0% 95.63%      0.06s  2.62%  io.ReadAtLeast
+         0     0% 95.63%      0.06s  2.62%  io.ReadFull (inline)
+         0     0% 95.63%      1.90s 82.97%  padat.BenchmarkEncodeCorpus
+         0     0% 95.63%      1.89s 82.53%  padat.Compress (inline)
+         0     0% 95.63%      1.89s 82.53%  padat.CompressWithStats
+         0     0% 95.63%      0.39s 17.03%  padat.CompressWithStats.func1
+         0     0% 95.63%      0.06s  2.62%  padat.checkedReader.Read
+         0     0% 95.63%      0.02s  0.87%  padat.makeModel (inline)
+         0     0% 95.63%      0.16s  6.99%  padat.packSectionChoice
+         0     0% 95.63%      0.02s  0.87%  padat.promisingPlanes
+         0     0% 95.63%      0.39s 17.03%  padat.selectAdaptive
+         0     0% 95.63%      0.37s 16.16%  padat.selectAdaptive.func3 (inline)
+         0     0% 95.63%      0.02s  0.87%  runtime.growslice
+         0     0% 95.63%      0.39s 17.03%  sync.(*WaitGroup).Go.func1
+         0     0% 95.63%      1.90s 82.97%  testing.(*B).run1.func1
+         0     0% 95.63%      1.90s 82.97%  testing.(*B).runN

@@ -1,0 +1,13 @@
+{
+  "original_bytes": 1073741824,
+  "archive_bytes": 28724,
+  "framing_bytes": 26676,
+  "blocks": {
+    "raw": 0,
+    "dictionary": 0,
+    "run": 2048,
+    "words": 0,
+    "tile": 0,
+    "prediction": 0
+  }
+}

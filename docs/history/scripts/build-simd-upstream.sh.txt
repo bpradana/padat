@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# Build unchanged Padat and the historical SIMD variants against named Go binaries.
+set -euo pipefail
+if (( $# < 4 )); then
+  echo "usage: $0 PADAT_GIT_REPOSITORY BUILD_DIR RESULTS_DIR LABEL=/path/to/go [...]" >&2
+  exit 2
+fi
+repo=$(realpath "$1")
+build_dir=$(realpath -m "$2")
+out=$(realpath -m "$3")
+shift 3
+root=$(cd "$(dirname "$0")/.." && pwd)
+revision=143cb02594e11488a3ed6475aa765543e554fbd7
+mkdir -p "$build_dir"/{bin,cache} "$out"/{build,asm}
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+export GOENV=off GOTOOLCHAIN=local GOWORK=off CGO_ENABLED=0
+export GOOS=linux GOARCH=amd64 GOAMD64=v1 GOCACHE="$build_dir/cache"
+unset GOFLAGS GOROOT GOEXPERIMENT
+cp "$root/results/simd-upstream/time_linux.go.txt" "$tmp/time_linux.go"
+bootstrap=${1#*=}
+"$bootstrap" build -trimpath -o "$build_dir/bin/time-linux" "$tmp/time_linux.go"
+for variant in default bucket rans combined; do
+  mkdir "$tmp/$variant"
+  git -C "$repo" archive "$revision" | tar -x -C "$tmp/$variant"
+  cp "$root/results/simd-upstream/kernels_test.go.txt" "$tmp/$variant/simd_study_test.go"
+  (
+    cd "$tmp/$variant"
+    if [[ "$variant" == bucket || "$variant" == combined ]]; then
+      patch --batch --fuzz=0 -p0 < results/simd/bucket.patch
+    fi
+    if [[ "$variant" == rans || "$variant" == combined ]]; then
+      patch --batch --fuzz=0 -p0 < results/simd/rans.patch
+    fi
+  )
+done
+for spec in "$@"; do
+  label=${spec%%=*}
+  go=$(realpath "${spec#*=}")
+  [[ "$label" =~ ^[A-Za-z0-9._-]+$ ]]
+  goroot=$("$go" env GOROOT)
+  {
+    echo "Padat $revision"
+    "$go" version
+    "$go" env GOOS GOARCH GOAMD64 CGO_ENABLED
+    git -C "$goroot" rev-parse HEAD 2>/dev/null || true
+    sha256sum "$go"
+    grep -n -E 'SIMDStable|HasXSAVEC|Name: "xsavec"' "$goroot"/src/{internal/buildcfg/exp.go,internal/cpu/cpu_x86.go} || true
+  } > "$out/build/$label.toolchain.txt"
+  variants=(default flag bucket rans combined)
+  if GOEXPERIMENT=nosimdstable "$go" env GOEXPERIMENT >/dev/null 2>&1; then
+    variants+=(nosimdstable)
+  fi
+  for variant in "${variants[@]}"; do
+    src=$variant
+    experiment=simd
+    case "$variant" in
+      default) experiment='' ;;
+      flag) src=default ;;
+      nosimdstable) src=default; experiment=nosimdstable ;;
+    esac
+    name=$label-$variant
+    (
+      cd "$tmp/$src"
+      export GOEXPERIMENT=$experiment
+      "$go" build -buildvcs=false -trimpath -o "$build_dir/bin/$name" ./cmd/padat
+      "$go" test -count=1 ./...
+      "$go" test -c -trimpath -o "$build_dir/bin/$name.test" .
+      "$go" version -m "$build_dir/bin/$name"
+    ) > "$out/build/$name.txt" 2>&1
+  done
+  for variant in flag combined; do
+    name=$label-$variant
+    objdump -d "$build_dir/bin/$name" > "$tmp/$name.dis"
+    awk '/^[[:xdigit:]]+ <.*>:/ {
+           keep = ($0 ~ /<runtime.asyncPreempt(\.abi0)?>:/ ||
+                   $0 ~ /blockSHANI|padat.wordANSVector|padat.\(\*onlineIndex\).lookup/)
+         } keep' "$tmp/$name.dis" > "$out/asm/$name.txt"
+  done
+done

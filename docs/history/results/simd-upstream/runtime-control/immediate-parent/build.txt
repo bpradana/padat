@@ -1,0 +1,16 @@
+/tmp/padat-upstream-check/study/bin/pre-restore-flag: go1.28-devel_87163380 Wed Dec 9 19:10:11 2026 -0800 X:simd
+	path	padat/cmd/padat
+	mod	padat	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,httptransportcancelrequest=1,netmarshal=0,tlsechgrease=0,tlssecpmlkem=0,tlssigalgscert=1,tlsupki=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOEXPERIMENT=simd
+	build	GOOS=linux
+	build	GOAMD64=v1
+a1392d47b51a066d63905710ea3bb2bbfe6c498ef6b9aef1bb2d374b6e925da1  /tmp/padat-upstream-check/go-pre-restore/mkpreempt.go
+1f7e820deeb4773e8dc486759f141674073ae1e540e07066b57364d2648ca24f  /tmp/padat-upstream-check/go-pre-restore/preempt_amd64.go
+7fa16fc86bfeb6d14908ff1ae77e7f9bb48d2dfcb84dd1e9bf9e521d63f8c4c7  /tmp/padat-upstream-check/go-pre-restore/preempt_amd64.s
+695d45b4ae04edcf1fe1cafe273af7a4aa35c8c18f134221194d31ae9c54b158  /tmp/padat-upstream-check/go-pre-restore/preempt_xsave_amd64.go

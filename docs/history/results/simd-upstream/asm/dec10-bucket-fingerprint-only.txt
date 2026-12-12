@@ -1,0 +1,373 @@
+
+/tmp/padat-upstream-check/study/bin/dec10-bucket-fingerprint-only:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000056fe80 <padat.(*onlineIndex).lookup>:
+  56fe80:	4c 8d 64 24 e0       	lea    -0x20(%rsp),%r12
+  56fe85:	4d 3b 66 10          	cmp    0x10(%r14),%r12
+  56fe89:	0f 86 17 05 00 00    	jbe    5703a6 <padat.(*onlineIndex).lookup+0x526>
+  56fe8f:	55                   	push   %rbp
+  56fe90:	48 89 e5             	mov    %rsp,%rbp
+  56fe93:	48 81 ec 98 00 00 00 	sub    $0x98,%rsp
+  56fe9a:	48 89 9c 24 08 01 00 	mov    %rbx,0x108(%rsp)
+  56fea1:	00 
+  56fea2:	48 89 ca             	mov    %rcx,%rdx
+  56fea5:	48 29 f1             	sub    %rsi,%rcx
+  56fea8:	4c 8b a4 24 d8 00 00 	mov    0xd8(%rsp),%r12
+  56feaf:	00 
+  56feb0:	49 39 cc             	cmp    %rcx,%r12
+  56feb3:	49 0f 4c cc          	cmovl  %r12,%rcx
+  56feb7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  56febe:	00 00 
+  56fec0:	49 39 c9             	cmp    %rcx,%r9
+  56fec3:	0f 8d a9 01 00 00    	jge    570072 <padat.(*onlineIndex).lookup+0x1f2>
+  56fec9:	4d 8d 44 30 01       	lea    0x1(%r8,%rsi,1),%r8
+  56fece:	4d 89 c4             	mov    %r8,%r12
+  56fed1:	49 c1 e8 20          	shr    $0x20,%r8
+  56fed5:	4c 39 40 38          	cmp    %r8,0x38(%rax)
+  56fed9:	0f 85 93 01 00 00    	jne    570072 <padat.(*onlineIndex).lookup+0x1f2>
+  56fedf:	4c 8d 04 31          	lea    (%rcx,%rsi,1),%r8
+  56fee3:	4c 39 c7             	cmp    %r8,%rdi
+  56fee6:	0f 82 b2 04 00 00    	jb     57039e <padat.(*onlineIndex).lookup+0x51e>
+  56feec:	4c 39 c6             	cmp    %r8,%rsi
+  56feef:	0f 87 a4 04 00 00    	ja     570399 <padat.(*onlineIndex).lookup+0x519>
+  56fef5:	44 89 94 24 38 01 00 	mov    %r10d,0x138(%rsp)
+  56fefc:	00 
+  56fefd:	49 89 f8             	mov    %rdi,%r8
+  56ff00:	48 29 f7             	sub    %rsi,%rdi
+  56ff03:	48 89 7c 24 40       	mov    %rdi,0x40(%rsp)
+  56ff08:	48 f7 df             	neg    %rdi
+  56ff0b:	48 c1 ff 3f          	sar    $0x3f,%rdi
+  56ff0f:	48 21 f7             	and    %rsi,%rdi
+  56ff12:	4c 8b 78 08          	mov    0x8(%rax),%r15
+  56ff16:	41 c1 ea 0f          	shr    $0xf,%r10d
+  56ff1a:	4c 8d 2c 3b          	lea    (%rbx,%rdi,1),%r13
+  56ff1e:	66 90                	xchg   %ax,%ax
+  56ff20:	4d 39 d7             	cmp    %r10,%r15
+  56ff23:	0f 86 6b 04 00 00    	jbe    570394 <padat.(*onlineIndex).lookup+0x514>
+  56ff29:	4c 89 ac 24 90 00 00 	mov    %r13,0x90(%rsp)
+  56ff30:	00 
+  56ff31:	4c 89 84 24 88 00 00 	mov    %r8,0x88(%rsp)
+  56ff38:	00 
+  56ff39:	48 89 94 24 80 00 00 	mov    %rdx,0x80(%rsp)
+  56ff40:	00 
+  56ff41:	4c 8b 38             	mov    (%rax),%r15
+  56ff44:	49 c1 e2 04          	shl    $0x4,%r10
+  56ff48:	4f 8d 2c 17          	lea    (%r15,%r10,1),%r13
+  56ff4c:	41 0f 10 45 00       	movups 0x0(%r13),%xmm0
+  56ff51:	45 89 dd             	mov    %r11d,%r13d
+  56ff54:	41 c1 eb 0f          	shr    $0xf,%r11d
+  56ff58:	47 8b 04 3a          	mov    (%r10,%r15,1),%r8d
+  56ff5c:	43 8b 54 17 04       	mov    0x4(%r15,%r10,1),%edx
+  56ff61:	4f 8b 54 17 08       	mov    0x8(%r15,%r10,1),%r10
+  56ff66:	0f 11 44 24 08       	movups %xmm0,0x8(%rsp)
+  56ff6b:	4c 8b 78 20          	mov    0x20(%rax),%r15
+  56ff6f:	4d 39 df             	cmp    %r11,%r15
+  56ff72:	0f 86 17 04 00 00    	jbe    57038f <padat.(*onlineIndex).lookup+0x50f>
+  56ff78:	4c 8b 78 18          	mov    0x18(%rax),%r15
+  56ff7c:	47 8b 1c 9f          	mov    (%r15,%r11,4),%r11d
+  56ff80:	44 89 44 24 1c       	mov    %r8d,0x1c(%rsp)
+  56ff85:	44 89 5c 24 20       	mov    %r11d,0x20(%rsp)
+  56ff8a:	89 54 24 24          	mov    %edx,0x24(%rsp)
+  56ff8e:	4c 89 54 24 28       	mov    %r10,0x28(%rsp)
+  56ff93:	48 8b 94 24 c0 00 00 	mov    0xc0(%rsp),%rdx
+  56ff9a:	00 
+  56ff9b:	90                   	nop
+  56ff9c:	90                   	nop
+  56ff9d:	48 39 d6             	cmp    %rdx,%rsi
+  56ffa0:	48 89 f0             	mov    %rsi,%rax
+  56ffa3:	48 0f 4f f2          	cmovg  %rdx,%rsi
+  56ffa7:	48 83 f9 03          	cmp    $0x3,%rcx
+  56ffab:	0f 86 d9 03 00 00    	jbe    57038a <padat.(*onlineIndex).lookup+0x50a>
+  56ffb1:	44 89 5c 24 3c       	mov    %r11d,0x3c(%rsp)
+  56ffb6:	8b 94 24 38 01 00 00 	mov    0x138(%rsp),%edx
+  56ffbd:	c1 e2 15             	shl    $0x15,%edx
+  56ffc0:	8b 3c 3b             	mov    (%rbx,%rdi,1),%edi
+  56ffc3:	80 3d fa d6 21 00 00 	cmpb   $0x0,0x21d6fa(%rip)        # 78d6c4 <internal/cpu.X86+0x44>
+  56ffca:	74 3f                	je     57000b <padat.(*onlineIndex).lookup+0x18b>
+  56ffcc:	41 ba ff ff 1f 00    	mov    $0x1fffff,%r10d
+  56ffd2:	c4 c1 79 6e c2       	vmovd  %r10d,%xmm0
+  56ffd7:	c4 e2 79 58 c0       	vpbroadcastd %xmm0,%xmm0
+  56ffdc:	c5 f9 df 44 24 08    	vpandn 0x8(%rsp),%xmm0,%xmm0
+  56ffe2:	c5 f9 6e ca          	vmovd  %edx,%xmm1
+  56ffe6:	c4 e2 79 58 c9       	vpbroadcastd %xmm1,%xmm1
+  56ffeb:	c5 f9 76 c1          	vpcmpeqd %xmm1,%xmm0,%xmm0
+  56ffef:	c5 78 50 d0          	vmovmskps %xmm0,%r10d
+  56fff3:	45 89 d7             	mov    %r10d,%r15d
+  56fff6:	41 83 e2 01          	and    $0x1,%r10d
+  56fffa:	41 83 e7 0e          	and    $0xe,%r15d
+  56fffe:	45 01 ff             	add    %r15d,%r15d
+  570001:	45 09 d7             	or     %r10d,%r15d
+  570004:	90                   	nop
+  570005:	41 83 cf 02          	or     $0x2,%r15d
+  570009:	eb 06                	jmp    570011 <padat.(*onlineIndex).lookup+0x191>
+  57000b:	41 bf 1f 00 00 00    	mov    $0x1f,%r15d
+  570011:	4c 8b 94 24 c8 00 00 	mov    0xc8(%rsp),%r10
+  570018:	00 
+  570019:	49 83 fa 05          	cmp    $0x5,%r10
+  57001d:	41 bb 05 00 00 00    	mov    $0x5,%r11d
+  570023:	4d 0f 4f d3          	cmovg  %r11,%r10
+  570027:	49 83 fa 05          	cmp    $0x5,%r10
+  57002b:	0f 87 54 03 00 00    	ja     570385 <padat.(*onlineIndex).lookup+0x505>
+  570031:	48 89 44 24 78       	mov    %rax,0x78(%rsp)
+  570036:	44 89 6c 24 38       	mov    %r13d,0x38(%rsp)
+  57003b:	48 89 4c 24 48       	mov    %rcx,0x48(%rsp)
+  570040:	4c 89 64 24 70       	mov    %r12,0x70(%rsp)
+  570045:	48 89 74 24 68       	mov    %rsi,0x68(%rsp)
+  57004a:	89 54 24 18          	mov    %edx,0x18(%rsp)
+  57004e:	4c 89 54 24 60       	mov    %r10,0x60(%rsp)
+  570053:	89 7c 24 34          	mov    %edi,0x34(%rsp)
+  570057:	44 89 44 24 30       	mov    %r8d,0x30(%rsp)
+  57005c:	48 89 9c 24 08 01 00 	mov    %rbx,0x108(%rsp)
+  570063:	00 
+  570064:	44 88 7c 24 07       	mov    %r15b,0x7(%rsp)
+  570069:	45 31 db             	xor    %r11d,%r11d
+  57006c:	31 ff                	xor    %edi,%edi
+  57006e:	31 c9                	xor    %ecx,%ecx
+  570070:	eb 0e                	jmp    570080 <padat.(*onlineIndex).lookup+0x200>
+  570072:	48 89 f0             	mov    %rsi,%rax
+  570075:	31 db                	xor    %ebx,%ebx
+  570077:	89 d9                	mov    %ebx,%ecx
+  570079:	c9                   	leave
+  57007a:	c3                   	ret
+  57007b:	48 ff c1             	inc    %rcx
+  57007e:	66 90                	xchg   %ax,%ax
+  570080:	4c 39 d1             	cmp    %r10,%rcx
+  570083:	0f 8d a2 02 00 00    	jge    57032b <padat.(*onlineIndex).lookup+0x4ab>
+  570089:	41 b8 01 00 00 00    	mov    $0x1,%r8d
+  57008f:	41 d3 e0             	shl    %cl,%r8d
+  570092:	45 84 f8             	test   %r15b,%r8b
+  570095:	74 e4                	je     57007b <padat.(*onlineIndex).lookup+0x1fb>
+  570097:	44 8b 44 8c 1c       	mov    0x1c(%rsp,%rcx,4),%r8d
+  57009c:	41 c1 e5 15          	shl    $0x15,%r13d
+  5700a0:	45 29 c4             	sub    %r8d,%r12d
+  5700a3:	48 83 f9 01          	cmp    $0x1,%rcx
+  5700a7:	41 0f 44 d5          	cmove  %r13d,%edx
+  5700ab:	45 85 c0             	test   %r8d,%r8d
+  5700ae:	74 59                	je     570109 <padat.(*onlineIndex).lookup+0x289>
+  5700b0:	45 89 c5             	mov    %r8d,%r13d
+  5700b3:	41 81 e0 00 00 e0 ff 	and    $0xffe00000,%r8d
+  5700ba:	44 39 c2             	cmp    %r8d,%edx
+  5700bd:	75 4a                	jne    570109 <padat.(*onlineIndex).lookup+0x289>
+  5700bf:	44 89 e2             	mov    %r12d,%edx
+  5700c2:	41 81 e4 ff ff 1f 00 	and    $0x1fffff,%r12d
+  5700c9:	45 85 e4             	test   %r12d,%r12d
+  5700cc:	74 3b                	je     570109 <padat.(*onlineIndex).lookup+0x289>
+  5700ce:	44 39 e6             	cmp    %r12d,%esi
+  5700d1:	72 36                	jb     570109 <padat.(*onlineIndex).lookup+0x289>
+  5700d3:	48 85 c9             	test   %rcx,%rcx
+  5700d6:	74 44                	je     57011c <padat.(*onlineIndex).lookup+0x29c>
+  5700d8:	44 8b 44 24 30       	mov    0x30(%rsp),%r8d
+  5700dd:	45 89 ec             	mov    %r13d,%r12d
+  5700e0:	45 31 c5             	xor    %r8d,%r13d
+  5700e3:	41 f7 c5 ff ff 1f 00 	test   $0x1fffff,%r13d
+  5700ea:	74 1d                	je     570109 <padat.(*onlineIndex).lookup+0x289>
+  5700ec:	48 83 f9 01          	cmp    $0x1,%rcx
+  5700f0:	7e 2a                	jle    57011c <padat.(*onlineIndex).lookup+0x29c>
+  5700f2:	44 8b 6c 24 3c       	mov    0x3c(%rsp),%r13d
+  5700f7:	45 31 ec             	xor    %r13d,%r12d
+  5700fa:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  570100:	41 f7 c4 ff ff 1f 00 	test   $0x1fffff,%r12d
+  570107:	75 13                	jne    57011c <padat.(*onlineIndex).lookup+0x29c>
+  570109:	8b 54 24 18          	mov    0x18(%rsp),%edx
+  57010d:	4c 8b 64 24 70       	mov    0x70(%rsp),%r12
+  570112:	44 8b 6c 24 38       	mov    0x38(%rsp),%r13d
+  570117:	e9 5f ff ff ff       	jmp    57007b <padat.(*onlineIndex).lookup+0x1fb>
+  57011c:	81 e2 ff ff 1f 00    	and    $0x1fffff,%edx
+  570122:	48 89 54 24 58       	mov    %rdx,0x58(%rsp)
+  570127:	4c 8b 64 24 78       	mov    0x78(%rsp),%r12
+  57012c:	49 29 d4             	sub    %rdx,%r12
+  57012f:	48 8b 94 24 80 00 00 	mov    0x80(%rsp),%rdx
+  570136:	00 
+  570137:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  57013e:	00 00 
+  570140:	4c 39 e2             	cmp    %r12,%rdx
+  570143:	0f 82 35 02 00 00    	jb     57037e <padat.(*onlineIndex).lookup+0x4fe>
+  570149:	4c 29 e2             	sub    %r12,%rdx
+  57014c:	4c 8b ac 24 88 00 00 	mov    0x88(%rsp),%r13
+  570153:	00 
+  570154:	4d 29 e5             	sub    %r12,%r13
+  570157:	90                   	nop
+  570158:	0f 1f 84 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  57015f:	00 
+  570160:	48 83 fa 03          	cmp    $0x3,%rdx
+  570164:	0f 86 0f 02 00 00    	jbe    570379 <padat.(*onlineIndex).lookup+0x4f9>
+  57016a:	42 8b 14 23          	mov    (%rbx,%r12,1),%edx
+  57016e:	44 8b 44 24 34       	mov    0x34(%rsp),%r8d
+  570173:	44 39 c2             	cmp    %r8d,%edx
+  570176:	75 44                	jne    5701bc <padat.(*onlineIndex).lookup+0x33c>
+  570178:	4b 8d 14 0c          	lea    (%r12,%r9,1),%rdx
+  57017c:	4c 8b 84 24 80 00 00 	mov    0x80(%rsp),%r8
+  570183:	00 
+  570184:	49 39 d0             	cmp    %rdx,%r8
+  570187:	0f 86 e7 01 00 00    	jbe    570374 <padat.(*onlineIndex).lookup+0x4f4>
+  57018d:	0f b6 14 13          	movzbl (%rbx,%rdx,1),%edx
+  570191:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+  570196:	4d 39 c1             	cmp    %r8,%r9
+  570199:	0f 83 d0 01 00 00    	jae    57036f <padat.(*onlineIndex).lookup+0x4ef>
+  57019f:	48 8b b4 24 90 00 00 	mov    0x90(%rsp),%rsi
+  5701a6:	00 
+  5701a7:	46 0f b6 3c 0e       	movzbl (%rsi,%r9,1),%r15d
+  5701ac:	41 38 d7             	cmp    %dl,%r15b
+  5701af:	74 1e                	je     5701cf <padat.(*onlineIndex).lookup+0x34f>
+  5701b1:	48 8b 74 24 68       	mov    0x68(%rsp),%rsi
+  5701b6:	44 0f b6 7c 24 07    	movzbl 0x7(%rsp),%r15d
+  5701bc:	8b 54 24 18          	mov    0x18(%rsp),%edx
+  5701c0:	4c 8b 64 24 70       	mov    0x70(%rsp),%r12
+  5701c5:	44 8b 6c 24 38       	mov    0x38(%rsp),%r13d
+  5701ca:	e9 ac fe ff ff       	jmp    57007b <padat.(*onlineIndex).lookup+0x1fb>
+  5701cf:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+  5701d4:	4c 8d 7a fc          	lea    -0x4(%rdx),%r15
+  5701d8:	49 f7 df             	neg    %r15
+  5701db:	49 c1 ff 3f          	sar    $0x3f,%r15
+  5701df:	41 83 e7 04          	and    $0x4,%r15d
+  5701e3:	4f 8d 14 20          	lea    (%r8,%r12,1),%r10
+  5701e7:	49 01 f7             	add    %rsi,%r15
+  5701ea:	48 8b b4 24 88 00 00 	mov    0x88(%rsp),%rsi
+  5701f1:	00 
+  5701f2:	4c 39 d6             	cmp    %r10,%rsi
+  5701f5:	0f 82 6f 01 00 00    	jb     57036a <padat.(*onlineIndex).lookup+0x4ea>
+  5701fb:	49 83 c4 04          	add    $0x4,%r12
+  5701ff:	90                   	nop
+  570200:	4d 39 d4             	cmp    %r10,%r12
+  570203:	0f 87 5c 01 00 00    	ja     570365 <padat.(*onlineIndex).lookup+0x4e5>
+  570209:	4c 89 6c 24 50       	mov    %r13,0x50(%rsp)
+  57020e:	4d 8d 55 fc          	lea    -0x4(%r13),%r10
+  570212:	49 f7 da             	neg    %r10
+  570215:	49 c1 fa 3f          	sar    $0x3f,%r10
+  570219:	4d 21 d4             	and    %r10,%r12
+  57021c:	4d 8d 50 fc          	lea    -0x4(%r8),%r10
+  570220:	49 01 dc             	add    %rbx,%r12
+  570223:	31 f6                	xor    %esi,%esi
+  570225:	eb 12                	jmp    570239 <padat.(*onlineIndex).lookup+0x3b9>
+  570227:	48 8b 54 24 40       	mov    0x40(%rsp),%rdx
+  57022c:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+  570231:	4c 8b 6c 24 50       	mov    0x50(%rsp),%r13
+  570236:	48 89 de             	mov    %rbx,%rsi
+  570239:	48 8d 5e 08          	lea    0x8(%rsi),%rbx
+  57023d:	0f 1f 00             	nopl   (%rax)
+  570240:	4c 39 d3             	cmp    %r10,%rbx
+  570243:	7f 7b                	jg     5702c0 <padat.(*onlineIndex).lookup+0x440>
+  570245:	4c 39 d6             	cmp    %r10,%rsi
+  570248:	0f 87 0d 01 00 00    	ja     57035b <padat.(*onlineIndex).lookup+0x4db>
+  57024e:	48 29 f2             	sub    %rsi,%rdx
+  570251:	49 29 f0             	sub    %rsi,%r8
+  570254:	49 83 c0 fc          	add    $0xfffffffffffffffc,%r8
+  570258:	48 83 c2 fc          	add    $0xfffffffffffffffc,%rdx
+  57025c:	48 f7 da             	neg    %rdx
+  57025f:	48 c1 fa 3f          	sar    $0x3f,%rdx
+  570263:	48 21 f2             	and    %rsi,%rdx
+  570266:	49 83 f8 07          	cmp    $0x7,%r8
+  57026a:	0f 86 e6 00 00 00    	jbe    570356 <padat.(*onlineIndex).lookup+0x4d6>
+  570270:	49 8b 14 17          	mov    (%r15,%rdx,1),%rdx
+  570274:	4c 39 d6             	cmp    %r10,%rsi
+  570277:	0f 87 d4 00 00 00    	ja     570351 <padat.(*onlineIndex).lookup+0x4d1>
+  57027d:	49 29 f5             	sub    %rsi,%r13
+  570280:	49 83 c5 fc          	add    $0xfffffffffffffffc,%r13
+  570284:	49 f7 dd             	neg    %r13
+  570287:	49 c1 fd 3f          	sar    $0x3f,%r13
+  57028b:	49 21 f5             	and    %rsi,%r13
+  57028e:	49 83 f8 07          	cmp    $0x7,%r8
+  570292:	0f 86 b4 00 00 00    	jbe    57034c <padat.(*onlineIndex).lookup+0x4cc>
+  570298:	4b 33 14 2c          	xor    (%r12,%r13,1),%rdx
+  57029c:	0f 1f 40 00          	nopl   0x0(%rax)
+  5702a0:	48 85 d2             	test   %rdx,%rdx
+  5702a3:	74 82                	je     570227 <padat.(*onlineIndex).lookup+0x3a7>
+  5702a5:	48 0f bc d2          	bsf    %rdx,%rdx
+  5702a9:	48 c1 ea 03          	shr    $0x3,%rdx
+  5702ad:	48 8d 1c 32          	lea    (%rdx,%rsi,1),%rbx
+  5702b1:	4c 8b 44 24 48       	mov    0x48(%rsp),%r8
+  5702b6:	48 89 de             	mov    %rbx,%rsi
+  5702b9:	eb 21                	jmp    5702dc <padat.(*onlineIndex).lookup+0x45c>
+  5702bb:	48 ff c6             	inc    %rsi
+  5702be:	66 90                	xchg   %ax,%ax
+  5702c0:	4c 39 d6             	cmp    %r10,%rsi
+  5702c3:	7d 17                	jge    5702dc <padat.(*onlineIndex).lookup+0x45c>
+  5702c5:	0f 83 7c 00 00 00    	jae    570347 <padat.(*onlineIndex).lookup+0x4c7>
+  5702cb:	46 0f b6 2c 3e       	movzbl (%rsi,%r15,1),%r13d
+  5702d0:	73 70                	jae    570342 <padat.(*onlineIndex).lookup+0x4c2>
+  5702d2:	42 0f b6 1c 26       	movzbl (%rsi,%r12,1),%ebx
+  5702d7:	44 38 eb             	cmp    %r13b,%bl
+  5702da:	74 df                	je     5702bb <padat.(*onlineIndex).lookup+0x43b>
+  5702dc:	48 8d 5e 04          	lea    0x4(%rsi),%rbx
+  5702e0:	49 39 d9             	cmp    %rbx,%r9
+  5702e3:	7d 1b                	jge    570300 <padat.(*onlineIndex).lookup+0x480>
+  5702e5:	49 39 d8             	cmp    %rbx,%r8
+  5702e8:	74 49                	je     570333 <padat.(*onlineIndex).lookup+0x4b3>
+  5702ea:	48 83 fb 60          	cmp    $0x60,%rbx
+  5702ee:	7d 43                	jge    570333 <padat.(*onlineIndex).lookup+0x4b3>
+  5702f0:	4c 8b 5c 24 58       	mov    0x58(%rsp),%r11
+  5702f5:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+  5702fa:	48 89 df             	mov    %rbx,%rdi
+  5702fd:	49 89 f9             	mov    %rdi,%r9
+  570300:	8b 54 24 18          	mov    0x18(%rsp),%edx
+  570304:	48 8b 9c 24 08 01 00 	mov    0x108(%rsp),%rbx
+  57030b:	00 
+  57030c:	48 8b 74 24 68       	mov    0x68(%rsp),%rsi
+  570311:	4c 8b 54 24 60       	mov    0x60(%rsp),%r10
+  570316:	4c 8b 64 24 70       	mov    0x70(%rsp),%r12
+  57031b:	44 8b 6c 24 38       	mov    0x38(%rsp),%r13d
+  570320:	44 0f b6 7c 24 07    	movzbl 0x7(%rsp),%r15d
+  570326:	e9 50 fd ff ff       	jmp    57007b <padat.(*onlineIndex).lookup+0x1fb>
+  57032b:	48 89 fb             	mov    %rdi,%rbx
+  57032e:	4c 89 d9             	mov    %r11,%rcx
+  570331:	c9                   	leave
+  570332:	c3                   	ret
+  570333:	4c 8b 5c 24 58       	mov    0x58(%rsp),%r11
+  570338:	48 89 df             	mov    %rbx,%rdi
+  57033b:	48 8b 44 24 78       	mov    0x78(%rsp),%rax
+  570340:	eb e9                	jmp    57032b <padat.(*onlineIndex).lookup+0x4ab>
+  570342:	e8 99 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570347:	e8 94 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57034c:	e8 8f 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570351:	e8 8a 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570356:	e8 85 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57035b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  570360:	e8 7b 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570365:	e8 76 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57036a:	e8 71 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57036f:	e8 6c 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570374:	e8 67 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570379:	e8 62 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57037e:	66 90                	xchg   %ax,%ax
+  570380:	e8 5b 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570385:	e8 56 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57038a:	e8 51 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57038f:	e8 4c 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570394:	e8 47 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  570399:	e8 42 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  57039e:	66 90                	xchg   %ax,%ax
+  5703a0:	e8 3b 8b f1 ff       	call   488ee0 <runtime.panicBounds>
+  5703a5:	90                   	nop
+  5703a6:	48 89 44 24 60       	mov    %rax,0x60(%rsp)
+  5703ab:	48 89 5c 24 68       	mov    %rbx,0x68(%rsp)
+  5703b0:	48 89 4c 24 70       	mov    %rcx,0x70(%rsp)
+  5703b5:	48 89 7c 24 78       	mov    %rdi,0x78(%rsp)
+  5703ba:	48 89 b4 24 80 00 00 	mov    %rsi,0x80(%rsp)
+  5703c1:	00 
+  5703c2:	4c 89 84 24 88 00 00 	mov    %r8,0x88(%rsp)
+  5703c9:	00 
+  5703ca:	4c 89 8c 24 90 00 00 	mov    %r9,0x90(%rsp)
+  5703d1:	00 
+  5703d2:	44 89 94 24 98 00 00 	mov    %r10d,0x98(%rsp)
+  5703d9:	00 
+  5703da:	44 89 9c 24 9c 00 00 	mov    %r11d,0x9c(%rsp)
+  5703e1:	00 
+  5703e2:	e8 b9 6e f1 ff       	call   4872a0 <runtime.morestack_noctxt.abi0>
+  5703e7:	48 8b 44 24 60       	mov    0x60(%rsp),%rax
+  5703ec:	48 8b 5c 24 68       	mov    0x68(%rsp),%rbx
+  5703f1:	48 8b 4c 24 70       	mov    0x70(%rsp),%rcx
+  5703f6:	48 8b 7c 24 78       	mov    0x78(%rsp),%rdi
+  5703fb:	48 8b b4 24 80 00 00 	mov    0x80(%rsp),%rsi
+  570402:	00 
+  570403:	4c 8b 84 24 88 00 00 	mov    0x88(%rsp),%r8
+  57040a:	00 
+  57040b:	4c 8b 8c 24 90 00 00 	mov    0x90(%rsp),%r9
+  570412:	00 
+  570413:	44 8b 94 24 98 00 00 	mov    0x98(%rsp),%r10d
+  57041a:	00 
+  57041b:	44 8b 9c 24 9c 00 00 	mov    0x9c(%rsp),%r11d
+  570422:	00 
+  570423:	e9 58 fa ff ff       	jmp    56fe80 <padat.(*onlineIndex).lookup>

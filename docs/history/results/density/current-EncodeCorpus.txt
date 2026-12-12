@@ -1,0 +1,57 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       1	1065151688 ns/op	  30.76 MB/s	14548592 B/op	     419 allocs/op
+BenchmarkEncodeCorpus 	       1	1064768172 ns/op	  30.77 MB/s	14547888 B/op	     416 allocs/op
+BenchmarkEncodeCorpus 	       1	1024309097 ns/op	  31.98 MB/s	14547888 B/op	     416 allocs/op
+PASS
+File: current.test
+Build ID: 36547fee55724991125fe96d7cbf908cd47de929
+Type: cpu
+Time: 2026-12-09 02:17:00 UTC
+Duration: 3.21s, Total samples = 3.18s (99.15%)
+Showing nodes accounting for 2.97s, 93.40% of 3.18s total
+Dropped 25 nodes (cum <= 0.02s)
+Showing top 18 nodes out of 58
+      flat  flat%   sum%        cum   cum%
+     1.13s 35.53% 35.53%      1.25s 39.31%  padat.(*onlineIndex).lookupCost
+     0.50s 15.72% 51.26%      0.51s 16.04%  padat.(*onlineIndex).put
+     0.32s 10.06% 61.32%      0.37s 11.64%  padat.(*onlineIndex).lookup
+     0.25s  7.86% 69.18%      0.25s  7.86%  padat.encodeANSFour
+     0.21s  6.60% 75.79%      2.42s 76.10%  padat.(*onlineIndex).parse
+     0.10s  3.14% 78.93%      0.10s  3.14%  runtime.memmove
+     0.09s  2.83% 81.76%      0.12s  3.77%  padat.matchLength (inline)
+     0.06s  1.89% 83.65%      0.06s  1.89%  encoding/binary.littleEndian.Uint64 (inline)
+     0.06s  1.89% 85.53%      0.48s 15.09%  padat.(*lzBuffers).encode
+     0.05s  1.57% 87.11%      0.13s  4.09%  padat.encodePlanesInto
+     0.04s  1.26% 88.36%      0.04s  1.26%  crypto/internal/fips140/sha256.blockSHANI
+     0.03s  0.94% 89.31%      0.03s  0.94%  padat.histogram (inline)
+     0.03s  0.94% 90.25%      0.06s  1.89%  padat.onlineKeys (inline)
+     0.02s  0.63% 90.88%      0.02s  0.63%  encoding/binary.AppendUvarint (inline)
+     0.02s  0.63% 91.51%      0.02s  0.63%  encoding/binary.littleEndian.Uint32 (inline)
+     0.02s  0.63% 92.14%      0.02s  0.63%  padat.(*bitLane).put (inline)
+     0.02s  0.63% 92.77%      0.21s  6.60%  padat.(*literalClusterEncoder).encode
+     0.02s  0.63% 93.40%      0.02s  0.63%  padat.literalContext (inline)
+File: current.test
+Build ID: 36547fee55724991125fe96d7cbf908cd47de929
+Type: alloc_space
+Time: 2026-12-09 02:17:03 UTC
+Showing nodes accounting for 138.10MB, 98.52% of 140.18MB total
+Dropped 13 nodes (cum <= 0.70MB)
+Showing top 14 nodes out of 31
+      flat  flat%   sum%        cum   cum%
+   93.75MB 66.88% 66.88%    93.75MB 66.88%  os.readFileContents
+   21.69MB 15.47% 82.35%    21.69MB 15.47%  padat.(*onlineIndex).parse
+    7.55MB  5.39% 87.74%     8.83MB  6.30%  padat.(*literalClusterEncoder).encode
+    4.09MB  2.91% 90.65%    25.77MB 18.38%  padat.CompressWithStats
+    3.43MB  2.45% 93.10%     5.88MB  4.19%  padat.packSectionChoice
+    1.55MB  1.11% 94.20%     1.55MB  1.11%  padat.(*bitLane).put (inline)
+    1.29MB  0.92% 95.12%     1.29MB  0.92%  slices.Grow[go.shape.[]uint8,go.shape.uint8] (inline)
+    1.28MB  0.91% 96.04%     1.28MB  0.91%  compress/flate.NewWriter (inline)
+    1.17MB  0.83% 96.87%     1.17MB  0.83%  padat.encodeANSFour
+    1.16MB  0.83% 97.69%     1.16MB  0.83%  runtime/pprof.StartCPUProfile
+    1.15MB  0.82% 98.52%    14.51MB 10.35%  padat.(*lzBuffers).encode
+         0     0% 98.52%     1.16MB  0.83%  main.main
+         0     0% 98.52%    93.75MB 66.88%  os.ReadFile
+         0     0% 98.52%   119.52MB 85.26%  padat.BenchmarkEncodeCorpus

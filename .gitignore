@@ -1,0 +1,7 @@
+/target/
+/datasets/
+*.pdt
+*.proptest-regressions
+/docs/history/**/.*.checkpoints/
+/padat-release/
+/padat-release.bundle

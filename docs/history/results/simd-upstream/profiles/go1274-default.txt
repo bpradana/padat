@@ -1,0 +1,43 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	      14	 158162812 ns/op	 262.13 MB/s	 1901809 B/op	     347 allocs/op
+PASS
+File: go1274-default.test
+Build ID: f5d0065d592ef63cb9819a5a26ca7140aba656d2
+Type: cpu
+Time: 2026-12-11 10:30:41 UTC
+Duration: 2.40s, Total samples = 2.34s (97.57%)
+Showing nodes accounting for 2.29s, 97.86% of 2.34s total
+Dropped 18 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     0.53s 22.65% 22.65%      1.84s 78.63%  padat.(*decodeWorkspace).decodeLZ
+     0.40s 17.09% 39.74%      0.40s 17.09%  crypto/internal/fips140/sha256.blockSHANI
+     0.37s 15.81% 55.56%      0.52s 22.22%  padat.copyMatch (inline)
+     0.27s 11.54% 67.09%      0.38s 16.24%  padat.decodeWordANS
+     0.20s  8.55% 75.64%      0.20s  8.55%  runtime.memmove
+     0.14s  5.98% 81.62%      0.14s  5.98%  padat.(*bitLane).get
+     0.10s  4.27% 85.90%      0.10s  4.27%  padat.ansAdvance (inline)
+     0.09s  3.85% 89.74%      0.16s  6.84%  padat.takePackedCommand
+     0.05s  2.14% 91.88%      0.05s  2.14%  padat.(*cursor).u
+     0.03s  1.28% 93.16%      0.03s  1.28%  encoding/binary.littleEndian.PutUint32 (inline)
+     0.03s  1.28% 94.44%      0.03s  1.28%  hash/crc32.castagnoliSSE42Triple
+     0.03s  1.28% 95.73%      0.03s  1.28%  padat.(*cursor).byte (inline)
+     0.02s  0.85% 96.58%      0.02s  0.85%  padat.(*model).transitions (inline)
+     0.02s  0.85% 97.44%      0.02s  0.85%  runtime.asyncPreempt
+     0.01s  0.43% 97.86%      0.42s 17.95%  padat.decodeANSFour
+         0     0% 97.86%      0.40s 17.09%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 97.86%      0.40s 17.09%  crypto/internal/fips140/sha256.block
+         0     0% 97.86%      0.03s  1.28%  hash/crc32.Checksum (inline)
+         0     0% 97.86%      0.03s  1.28%  hash/crc32.Update (inline)
+         0     0% 97.86%      0.03s  1.28%  hash/crc32.archUpdateCastagnoli
+         0     0% 97.86%      0.03s  1.28%  hash/crc32.update
+         0     0% 97.86%      0.05s  2.14%  padat.(*decodedHistory).add (inline)
+         0     0% 97.86%      2.34s   100%  padat.BenchmarkDecodeArchive
+         0     0% 97.86%      2.18s 93.16%  padat.Decompress (inline)
+         0     0% 97.86%      0.15s  6.41%  padat.Inspect (inline)
+         0     0% 97.86%      2.33s 99.57%  padat.readContainer
+         0     0% 97.86%      0.42s 17.95%  padat.sectionInto
+         0     0% 97.86%      2.34s   100%  testing.(*B).run1.func1
+         0     0% 97.86%      2.34s   100%  testing.(*B).runN

@@ -1,0 +1,8 @@
+
+SHA-NI and CRC-32C machine code in the release binary
+   d70db:	41 0f 38 cb dd       	sha256rnds2 %xmm0,%xmm13,%xmm3
+   d70ea:	0f 38 cb e3          	sha256rnds2 %xmm0,%xmm3,%xmm4
+   d7100:	0f 38 cb dc          	sha256rnds2 %xmm0,%xmm4,%xmm3
+   830a2:	f2 4a 0f 38 f1 14 e9 	crc32q (%rcx,%r13,8),%rdx
+   830a9:	f2 4b 0f 38 f1 1c ef 	crc32q (%r15,%r13,8),%rbx
+   830b0:	f2 4b 0f 38 f1 04 ec 	crc32q (%r12,%r13,8),%rax

@@ -1,0 +1,57 @@
+   Compiling padat v1.0.0 (/workspace)
+    Finished `release` profile [optimized] target(s) in 22.90s
+     Running unittests src/lib.rs (target/release/build/padat/01dc516909bc11dd/out/padat-01dc516909bc11dd)
+
+running 4 tests
+test entropy::properties::paired_lookup_matches_every_symbol_and_requires_exact_tail ... ok
+test block::properties::overlap_agrees_with_bytewise_history ... ok
+test predict::properties::lane_inverse_covers_tails_and_byte_wrap ... ok
+test entropy::properties::model_round_trips_without_extra_padding ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/main.rs (target/release/build/padat/c6ee4f822c380742/out/padat-c6ee4f822c380742)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/release/build/padat/af31b94363a9d5d1/out/cli-af31b94363a9d5d1)
+
+running 3 tests
+test benchmark_skips_its_own_report ... ok
+test stdio_and_inspection_are_machine_readable ... ok
+test named_output_is_transactional_and_supports_a_file_round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/properties.rs (target/release/build/padat/708568d9c4d6a42a/out/properties-708568d9c4d6a42a)
+
+running 13 tests
+test empty_wire_is_frozen_and_sampled_noise_cannot_bypass_balanced_parsing ... ok
+test cancellation_and_transport_errors_propagate ... ok
+test corruption_is_detected_at_frame_and_member ... ok
+test invalid_history_is_rejected ... ok
+test output_limit_applies_even_before_the_payload ... ok
+test parallel_limit_reserves_every_frame_in_the_batch ... ok
+test every_proper_prefix_is_invalid ... ok
+test residue_and_version_are_strict ... ok
+test untrusted_frames_never_panic ... ok
+test independent_frames_do_not_need_prior_output ... ok
+test streaming_round_trip_and_accounting ... ok
+test integer_sequences_wrap_and_reset_at_frame_boundaries ... ok
+test worker_count_cannot_change_wire_bytes ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running unittests examples/compare.rs (target/release/build/padat/22c3542f312fdb16/out/compare-22c3542f312fdb16)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/fixtures.rs (target/release/build/padat/5868a324cdd9a4a8/out/fixtures-5868a324cdd9a4a8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

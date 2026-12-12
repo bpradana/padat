@@ -1,0 +1,8 @@
+{
+  "Replace": {
+    "/tmp/padat-upstream-check/go-tip/src/runtime/mkpreempt.go": "/tmp/padat-upstream-check/go-pre-fallback/src/runtime/mkpreempt.go",
+    "/tmp/padat-upstream-check/go-tip/src/runtime/preempt_amd64.go": "/tmp/padat-upstream-check/go-pre-fallback/src/runtime/preempt_amd64.go",
+    "/tmp/padat-upstream-check/go-tip/src/runtime/preempt_amd64.s": "/tmp/padat-upstream-check/go-pre-fallback/src/runtime/preempt_amd64.s",
+    "/tmp/padat-upstream-check/go-tip/src/runtime/preempt_xsave_amd64.go": "/tmp/padat-upstream-check/go-pre-fallback/src/runtime/preempt_xsave_amd64.go"
+  }
+}

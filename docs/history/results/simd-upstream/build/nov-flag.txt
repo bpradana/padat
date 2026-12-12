@@ -1,0 +1,16 @@
+ok  	padat	5.658s
+ok  	padat/cmd/padat	0.027s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.030s
+/tmp/padat-upstream-check/study/bin/nov-flag: go1.28-devel_29d9d666 Mon Nov 23 11:29:11 2026 -0800 X:simd,simdstable
+	path	padat/cmd/padat
+	mod	padat	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,netmarshal=0,tlsechgrease=0,tlssecpmlkem=0,tlssigalgscert=1,tlsupki=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOEXPERIMENT=simd
+	build	GOOS=linux
+	build	GOAMD64=v1

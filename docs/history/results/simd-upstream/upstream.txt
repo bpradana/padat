@@ -1,0 +1,21 @@
+864410 MERGED master 2026-11-18 23:21:14.000000000 203fdf25b3bba3db35f7253e8c064de73725dac4 53b7688c3ea8ea5d09bcbc48eb391eb3fc7e5e5e runtime, simd/archsimd: only save, restore, and scan in-use vector registers on amd64 preempt
+866014 NEW master  8b91671dc55e7064be31fdb66953f7a4409995b3 f4df083fc34d0545bf968dc5a12b897089e2ec89 runtime, simd/archsimd: only save, restore, and scan in-use vector registers on amd64 preempt
+866025 MERGED master 2026-11-23 19:29:11.000000000 29d9d6662baca06e3441a1563193e12e27b96869 0bba55a03881c24171f29a3f3870224e61ae615c runtime, simd/archsimd: only save, restore, and scan in-use vector registers on amd64 preempt
+869767 MERGED master 2026-12-07 20:29:52.000000000 9c9a26eb293a1eb9b79953df929262df6806cd2e c34284f7e0aba31eea70e463536845b9627b0919 cmd/compile: clear upper vector bits before calls and returns on amd64
+872282 MERGED master 2026-12-10 02:47:34.000000000 d94d154569bfc4ee93e8f13511bc6616c42fbf7a 62657d689773e42ce5f54efae41a4007f68586d6 runtime: move asyncPreempt clearState after the non-XSAVEC save paths on amd64
+872283 MERGED master 2026-12-10 03:04:16.000000000 94c88c80acf9cfac3682e710a5d6404971e86ab8 d94d154569bfc4ee93e8f13511bc6616c42fbf7a runtime: clear vector state after saving in non-XSAVEC asyncPreempt on amd64
+872284 MERGED master 2026-12-10 03:10:11.000000000 871633803c7abdaeb256f398004618734bf8e04a 94c88c80acf9cfac3682e710a5d6404971e86ab8 runtime: avoid dirtying upper vector state in non-XSAVEC asyncPreempt restore on amd64
+395ce0d3004df63df376585519bc1b46303b206415c1915ab80b7bead155e26a  /tmp/padat-upstream-check/go1.27.4-cpu_x86.go
+c212219956aeeaccaa17a7b37b4943df9e6e9104ed1b73f8e61ff380e7084ba4  /tmp/padat-upstream-check/go1.27.4-preempt_amd64.s
+395ce0d3004df63df376585519bc1b46303b206415c1915ab80b7bead155e26a  /tmp/padat-upstream-check/go1.27.5-cpu_x86.go
+c212219956aeeaccaa17a7b37b4943df9e6e9104ed1b73f8e61ff380e7084ba4  /tmp/padat-upstream-check/go1.27.5-preempt_amd64.s
+Compare API, base 29d9d666 and head 87163380: ahead, 506 to 0.
+Compare API, base 9c9a26eb and head 87163380: ahead, 110 to 0.
+Compare API, base 29d9d666 and head 9c9a26eb: ahead, 396 to 0.
+Compare API, base 62657d68 and head 87163380: ahead, 3 to 0.
+Only changed paths in these three commits:
+src/runtime/mkpreempt.go
+src/runtime/preempt_amd64.go
+src/runtime/preempt_amd64.s
+src/runtime/preempt_xsave_amd64.go
+Official published linux-amd64 go1.27.5 tarball SHA-256 verified: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91

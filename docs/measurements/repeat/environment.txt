@@ -1,0 +1,16 @@
+Linux x86_64
+CPU(s):                                  5
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+NUMA node0 CPU(s):                       0-4
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+84dd9d1188034adecfbbb0baedddb0fc4734e3752057ba396a01040af96078fd  /tmp/padat-next-opt/control
+035f7c8f8dbc6a88c3760a117a114e1de1dcff20d3346b2d5f7372577f8d3cad  /tmp/padat-next-opt/repeat
+67379aa7b5f3335c684ae450c86546207aa99435e46201afbbc7fddf7f26f834  /tmp/padat-next-opt/specialized
+9285489c78dda4d407e57415c971a24f905af81bad541b11d54e40dfcc736122  /tmp/padat-next-opt/native
+69776c462208f1e197e7d1bd53c92870d518989e32287ccec67bee9911fd517f  /tmp/padat-next-opt/density

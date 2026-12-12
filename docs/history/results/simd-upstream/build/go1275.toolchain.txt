@@ -1,0 +1,7 @@
+Padat 143cb02594e11488a3ed6475aa765543e554fbd7
+go version go1.27.5 linux/amd64
+linux
+amd64
+v1
+0
+309fc42328fbde1e2e57f9f464c0114f7c2a87cd9096c054ea7fb258894168c9  /tmp/padat-upstream-check/go1275/bin/go

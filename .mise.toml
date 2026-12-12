@@ -1,0 +1,14 @@
+[tools]
+rust = "1.100.1"
+
+[tasks.build]
+run = "cargo build --locked --release"
+
+[tasks.test]
+run = "cargo test --locked --all-targets"
+
+[tasks.lint]
+run = "cargo fmt --all --check && cargo clippy --locked --all-targets -- -D warnings"
+
+[tasks.docs]
+run = "cargo doc --locked --no-deps"

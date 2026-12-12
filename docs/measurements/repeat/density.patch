@@ -1,0 +1,11 @@
+--- a/src/block.rs
++++ b/src/block.rs
+@@ -279,7 +279,7 @@
+             let step = if mode == Mode::Extreme {
+                 1
+             } else {
+-                best.div_ceil(24).max(1)
++                best.div_ceil(if DEPTH == 2 { 48 } else { 24 }).max(1)
+             };
+             for p in (at + 1..limit).step_by(step) {
+                 let key = slot(read_word(&input[p..]));

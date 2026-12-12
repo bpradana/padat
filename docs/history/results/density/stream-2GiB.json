@@ -1,0 +1,24 @@
+{
+  "InputBytes": 2147483648,
+  "SHA256": "7670d27b44074407279fbfc0e518ceee8e7018187900c5f2a848b1ea96657826",
+  "Rows": [
+    {
+      "Executable": "current",
+      "Workers": 1,
+      "Encode": {
+        "OutputBytes": 268655628,
+        "WallSeconds": 10.011140553004225,
+        "FirstByteSeconds": 0.0045377799979178235,
+        "CPUSeconds": 9.01538,
+        "PeakRSSBytes": 16994304
+      },
+      "Decode": {
+        "OutputBytes": 2147483648,
+        "WallSeconds": 4.624981348999427,
+        "FirstByteSeconds": 0.004646641988074407,
+        "CPUSeconds": 2.434254,
+        "PeakRSSBytes": 16994304
+      }
+    }
+  ]
+}

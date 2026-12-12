@@ -1,0 +1,13 @@
+e3f5d6901e7492af4a1fc8c4d745cae84c264942524c3fbfc02b82a5ca8818c8  /tmp/padat-next/restored-by-baseline
+e3f5d6901e7492af4a1fc8c4d745cae84c264942524c3fbfc02b82a5ca8818c8  /tmp/padat-next/restored-by-current
+Worker 1 and worker 4 archives are identical
+PASS
+verified
+386 archive matches amd64
+PASS
+verified
+arm64 archive matches amd64
+verified
+verified
+verified
+Earlier PADT archives verified

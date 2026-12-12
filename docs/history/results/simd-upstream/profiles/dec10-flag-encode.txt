@@ -1,0 +1,49 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       3	 932101518 ns/op	  44.48 MB/s	 7921394 B/op	     282 allocs/op
+PASS
+File: dec10-flag.test
+Build ID: a95fd3c21a165c4af6ca834bb2ea3786f2b91fd1
+Type: cpu
+Time: 2026-12-11 11:17:33 UTC
+Duration: 2.92s, Total samples = 2.77s (94.83%)
+Showing nodes accounting for 2.70s, 97.47% of 2.77s total
+Dropped 26 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     0.91s 32.85% 32.85%      1.04s 37.55%  padat.(*onlineIndex).lookup
+     0.83s 29.96% 62.82%      0.83s 29.96%  padat.(*onlineIndex).put
+     0.16s  5.78% 68.59%      0.17s  6.14%  padat.encodeANSFour
+     0.13s  4.69% 73.29%      0.13s  4.69%  runtime.memmove
+     0.11s  3.97% 77.26%      2.18s 78.70%  padat.(*onlineIndex).parse
+     0.10s  3.61% 80.87%      0.10s  3.61%  crypto/internal/fips140/sha256.blockSHANI
+     0.09s  3.25% 84.12%      0.11s  3.97%  padat.matchLength (inline)
+     0.08s  2.89% 87.00%      0.81s 29.24%  padat.(*onlineIndex).add
+     0.07s  2.53% 89.53%      0.07s  2.53%  padat.(*bitLane).put (inline)
+     0.07s  2.53% 92.06%      0.40s 14.44%  padat.(*lzBuffers).encode
+     0.06s  2.17% 94.22%      0.06s  2.17%  padat.onlineKeys (inline)
+     0.03s  1.08% 95.31%      0.03s  1.08%  runtime.asyncPreempt
+     0.02s  0.72% 96.03%      0.02s  0.72%  padat.(*onlineIndex).noise
+     0.02s  0.72% 96.75%      0.02s  0.72%  padat.(*recentOffsets).push (inline)
+     0.02s  0.72% 97.47%      0.02s  0.72%  padat.histogram (inline)
+         0     0% 97.47%      0.03s  1.08%  bufio.(*Reader).Read
+         0     0% 97.47%      0.02s  0.72%  bytes.(*Reader).Read
+         0     0% 97.47%      0.10s  3.61%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 97.47%      0.10s  3.61%  crypto/internal/fips140/sha256.block
+         0     0% 97.47%      0.03s  1.08%  io.ReadAtLeast
+         0     0% 97.47%      0.03s  1.08%  io.ReadFull (inline)
+         0     0% 97.47%      2.36s 85.20%  padat.BenchmarkEncodeCorpus
+         0     0% 97.47%      2.35s 84.84%  padat.Compress (inline)
+         0     0% 97.47%      2.35s 84.84%  padat.CompressWithStats
+         0     0% 97.47%      0.41s 14.80%  padat.CompressWithStats.func1
+         0     0% 97.47%      0.02s  0.72%  padat.checkedReader.Read
+         0     0% 97.47%      0.02s  0.72%  padat.makeModel (inline)
+         0     0% 97.47%      0.20s  7.22%  padat.packSectionChoice
+         0     0% 97.47%      0.19s  6.86%  padat.packSectionChoice.func2
+         0     0% 97.47%      0.41s 14.80%  padat.selectAdaptive
+         0     0% 97.47%      0.40s 14.44%  padat.selectAdaptive.func3 (inline)
+         0     0% 97.47%      0.04s  1.44%  runtime.growslice
+         0     0% 97.47%      0.41s 14.80%  sync.(*WaitGroup).Go.func1
+         0     0% 97.47%      2.36s 85.20%  testing.(*B).run1.func1
+         0     0% 97.47%      2.36s 85.20%  testing.(*B).runN

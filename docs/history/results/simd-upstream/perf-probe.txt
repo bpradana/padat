@@ -1,0 +1,3 @@
+/bin/bash: line 11: perf: command not found
+perf_event_paranoid=2
+perf_event_open per-process CPU cycles: 1 Operation not permitted

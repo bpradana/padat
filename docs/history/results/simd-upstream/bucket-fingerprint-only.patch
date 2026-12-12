@@ -1,0 +1,15 @@
+--- online.go
++++ online.go
+@@ -71,11 +71,7 @@
+ 		// fit in signed 32-bit lanes after applying the modular position mask.
+ 		bucket := archsimd.LoadUint32x4Array(&short)
+ 		positions := archsimd.BroadcastUint32x4(positionMask)
+-		distance := archsimd.BroadcastUint32x4(stamp).Sub(bucket).And(positions)
+-		hits := bucket.AndNot(positions).Equal(archsimd.BroadcastUint32x4(fingerprint)).
+-			And(bucket.NotEqual(archsimd.BroadcastUint32x4(0))).
+-			And(distance.AsInt32x4().Greater(archsimd.BroadcastInt32x4(0))).
+-			And(distance.AsInt32x4().LessEqual(archsimd.BroadcastInt32x4(int32(maxDistance))))
++		hits := bucket.AndNot(positions).Equal(archsimd.BroadcastUint32x4(fingerprint))
+ 		selected := hits.ToBits()
+ 		valid = selected&1 | (selected&14)<<1 | 2
+ 	}

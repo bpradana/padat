@@ -1,0 +1,9 @@
+Building Go cmd/dist using /tmp/padat-upstream-check/go1275. (go1.27.5 linux/amd64)
+Building Go toolchain1 and bootstrap cmd/go (go_bootstrap) using /tmp/padat-upstream-check/go1275.
+Building Go toolchain2 using go_bootstrap and Go toolchain1.
+Building Go toolchain3 and commands using go_bootstrap and Go toolchain2.
+Checking command staleness for linux/amd64.
+---
+Installed Go for linux/amd64 in /tmp/padat-upstream-check/go-nov
+Installed commands in /tmp/padat-upstream-check/go-nov/bin
+*** You need to add /tmp/padat-upstream-check/go-nov/bin to your PATH.

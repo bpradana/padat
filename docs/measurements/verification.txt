@@ -1,0 +1,96 @@
+rustc 1.100.1 (20ddd0171 2026-11-25)
+binary: rustc
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
+host: x86_64-unknown-linux-gnu
+release: 1.100.1
+LLVM version: 23.1.5
+    Checking padat v1.0.0 (/workspace)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.57s
+   Compiling padat v1.0.0 (/workspace)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.80s
+     Running unittests src/lib.rs (target/debug/build/padat/6820cc5c81fe671c/out/padat-6820cc5c81fe671c)
+
+running 4 tests
+test entropy::properties::paired_lookup_matches_every_symbol_and_requires_exact_tail ... ok
+test block::properties::overlap_agrees_with_bytewise_history ... ok
+test predict::properties::lane_inverse_covers_tails_and_byte_wrap ... ok
+test entropy::properties::model_round_trips_without_extra_padding ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.71s
+
+     Running unittests src/main.rs (target/debug/build/padat/f6d1d5f9bfd91a8c/out/padat-f6d1d5f9bfd91a8c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cli.rs (target/debug/build/padat/5c6912c734d17a4d/out/cli-5c6912c734d17a4d)
+
+running 3 tests
+test stdio_and_inspection_are_machine_readable ... ok
+test benchmark_skips_its_own_report ... ok
+test named_output_is_transactional_and_supports_a_file_round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/properties.rs (target/debug/build/padat/45e61bc41bad12d8/out/properties-45e61bc41bad12d8)
+
+running 13 tests
+test empty_wire_is_frozen_and_sampled_noise_cannot_bypass_balanced_parsing ... ok
+test cancellation_and_transport_errors_propagate ... ok
+test integer_sequences_wrap_and_reset_at_frame_boundaries ... ok
+test invalid_history_is_rejected ... ok
+test output_limit_applies_even_before_the_payload ... ok
+test parallel_limit_reserves_every_frame_in_the_batch ... ok
+test independent_frames_do_not_need_prior_output ... ok
+test corruption_is_detected_at_frame_and_member ... ok
+test untrusted_frames_never_panic ... ok
+test every_proper_prefix_is_invalid ... ok
+test streaming_round_trip_and_accounting ... ok
+test residue_and_version_are_strict ... ok
+test worker_count_cannot_change_wire_bytes ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.19s
+
+     Running unittests examples/compare.rs (target/debug/build/padat/df7f39ebbe890441/out/compare-df7f39ebbe890441)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests examples/fixtures.rs (target/debug/build/padat/de1987c668e68dd9/out/fixtures-de1987c668e68dd9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+   Doc-tests padat
+
+running 1 test
+test src/lib.rs - (line 8) ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+all doctests ran in 0.34s; merged doctests compilation took 0.33s
+   Compiling libc v0.2.191
+    Checking getrandom v0.4.4
+    Checking tempfile v3.27.0
+ Documenting padat v1.0.0 (/workspace)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.10s
+   Generated /workspace/target/doc/padat/index.html
+   Packaging padat v1.0.0 (/workspace)
+    Packaged 25 files, 124.9KiB (37.5KiB compressed)
+   Verifying padat v1.0.0 (/workspace)
+   Compiling libc v0.2.191
+   Compiling getrandom v0.4.4
+   Compiling tempfile v3.27.0
+   Compiling padat v1.0.0 (/workspace/target/package/padat-1.0.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.26s
+Verified 1 GiB via stdin/stdout with four workers. SHA-256 49bc20df15e412a64472421e13fe86ff1c5165e18b2afccf160d4dc19fe68a14  -
+docs/history/go-control-source.tar.gz: OK
+The measured Go executable matched a clean build from the preserved source archive byte for byte.
+Cargo check passed with Rust 1.88.0 and on aarch64-unknown-linux-gnu and i686-unknown-linux-gnu with Rust 1.100.1.
+Retired Go source lines including tests and tools: 7986
+Active Rust source lines including tests and examples: 2445

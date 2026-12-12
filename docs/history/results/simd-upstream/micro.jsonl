@@ -1,0 +1,950 @@
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43919289.0, "MB/s": 1528.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124288708.0, "MB/s": 539.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 6820309, "ns/op": 16.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 3997830, "ns/op": 30.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 135, "ns/op": 880772.0, "MB/s": 297.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43134873.0, "MB/s": 1555.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 5121740339.0, "MB/s": 13.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 4414822, "ns/op": 26.53, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 3904101, "ns/op": 30.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 204, "ns/op": 601343.0, "MB/s": 435.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 5553763, "ns/op": 139.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 120.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 80, "ns/op": 1274072.0, "MB/s": 205.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 1972890, "ns/op": 112.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 101.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1249636.0, "MB/s": 209.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 53969148.0, "MB/s": 1243.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 140592294.0, "MB/s": 477.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 5762176, "ns/op": 21.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 2137038, "ns/op": 55.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 139, "ns/op": 805965.0, "MB/s": 325.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41765546.0, "MB/s": 1606.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 5205377958.0, "MB/s": 12.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 6915799, "ns/op": 15.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4186594, "ns/op": 29.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 200, "ns/op": 582643.0, "MB/s": 449.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 3603009, "ns/op": 127.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 104.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1261515.0, "MB/s": 207.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 1000000, "ns/op": 105.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 199.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 78, "ns/op": 2476460.0, "MB/s": 105.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41209194.0, "MB/s": 1628.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124816387.0, "MB/s": 537.66, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11165266, "ns/op": 9.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4523214, "ns/op": 26.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 562598.0, "MB/s": 465.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43000910.0, "MB/s": 1560.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121583538.0, "MB/s": 551.96, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11076583, "ns/op": 10.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4609843, "ns/op": 25.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 206, "ns/op": 577343.0, "MB/s": 454.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11094034, "ns/op": 10.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4219272, "ns/op": 29.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 86, "ns/op": 1232393.0, "MB/s": 212.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 9757814, "ns/op": 10.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4163661, "ns/op": 29.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 70, "ns/op": 1725644.0, "MB/s": 151.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 46790932.0, "MB/s": 1434.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 151259576.0, "MB/s": 443.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11320207, "ns/op": 9.943, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4549710, "ns/op": 27.26, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 570388.0, "MB/s": 459.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42725638.0, "MB/s": 1570.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121440283.0, "MB/s": 552.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11268559, "ns/op": 9.853, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4328745, "ns/op": 26.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 202, "ns/op": 624038.0, "MB/s": 420.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42273447.0, "MB/s": 1587.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 162750220.0, "MB/s": 412.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10361967, "ns/op": 10.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 3674444, "ns/op": 36.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 182, "ns/op": 689773.0, "MB/s": 380.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10241970, "ns/op": 13.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 2449370, "ns/op": 53.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 81, "ns/op": 1484902.0, "MB/s": 176.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11391577, "ns/op": 10.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4078867, "ns/op": 29.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1247748.0, "MB/s": 210.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43264306.0, "MB/s": 1551.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 126271895.0, "MB/s": 531.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11648674, "ns/op": 10.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4385907, "ns/op": 27.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 208, "ns/op": 588253.0, "MB/s": 445.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42615659.0, "MB/s": 1574.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 126959510.0, "MB/s": 528.58, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11349468, "ns/op": 9.724, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4440082, "ns/op": 26.48, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 560988.0, "MB/s": 467.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 50340481.0, "MB/s": 1333.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 169269539.0, "MB/s": 396.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10492585, "ns/op": 10.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4509246, "ns/op": 27.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 691811.0, "MB/s": 378.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10693526, "ns/op": 10.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4082923, "ns/op": 30.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 91, "ns/op": 1266261.0, "MB/s": 207.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10868546, "ns/op": 10.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4217271, "ns/op": 29.66, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1226498.0, "MB/s": 213.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 44319362.0, "MB/s": 1514.21, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 134835665.0, "MB/s": 497.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11464210, "ns/op": 10.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4540791, "ns/op": 26.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 198, "ns/op": 573407.0, "MB/s": 457.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 48877193.0, "MB/s": 1373.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 174221411.0, "MB/s": 385.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 194, "ns/op": 785785.0, "MB/s": 333.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 8364795, "ns/op": 15.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3454267, "ns/op": 33.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42933759.0, "MB/s": 1563.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 127135004.0, "MB/s": 527.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 80, "ns/op": 1274932.0, "MB/s": 205.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 9485182, "ns/op": 10.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3857311, "ns/op": 29.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1233937.0, "MB/s": 212.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 9592945, "ns/op": 10.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4122060, "ns/op": 29.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 206, "ns/op": 561763.0, "MB/s": 466.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 10356787, "ns/op": 10.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3852163, "ns/op": 35.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41416838.0, "MB/s": 1620.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121929424.0, "MB/s": 550.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 196, "ns/op": 586743.0, "MB/s": 446.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11529606, "ns/op": 9.912, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3141621, "ns/op": 37.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 58016625.0, "MB/s": 1156.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 195879010.0, "MB/s": 342.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 204, "ns/op": 580693.0, "MB/s": 451.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11254694, "ns/op": 12.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4553762, "ns/op": 26.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42721865.0, "MB/s": 1570.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123844103.0, "MB/s": 541.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1234561.0, "MB/s": 212.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 10687246, "ns/op": 11.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3975270, "ns/op": 29.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1596398.0, "MB/s": 164.21, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 9916663, "ns/op": 10.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4019412, "ns/op": 30.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 202, "ns/op": 577047.0, "MB/s": 454.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 10692152, "ns/op": 10.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4449901, "ns/op": 26.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43641681.0, "MB/s": 1537.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 126584008.0, "MB/s": 530.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 564614.0, "MB/s": 464.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11200746, "ns/op": 9.922, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4609626, "ns/op": 26.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 49272692.0, "MB/s": 1361.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124943154.0, "MB/s": 537.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 202, "ns/op": 587022.0, "MB/s": 446.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11020059, "ns/op": 9.789, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4394593, "ns/op": 26.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42175528.0, "MB/s": 1591.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121435119.0, "MB/s": 552.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1254103.0, "MB/s": 209.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 7367569, "ns/op": 15.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4196692, "ns/op": 44.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1726542.0, "MB/s": 151.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 8045655, "ns/op": 13.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4227026, "ns/op": 30.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 168, "ns/op": 683782.0, "MB/s": 383.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 10730907, "ns/op": 9.799, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4545337, "ns/op": 26.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41584145.0, "MB/s": 1613.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121633293.0, "MB/s": 551.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 214, "ns/op": 564836.0, "MB/s": 464.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11619166, "ns/op": 10.07, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4650556, "ns/op": 32.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42027323.0, "MB/s": 1596.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 139368088.0, "MB/s": 481.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1275990.0, "MB/s": 205.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 6994786, "ns/op": 138.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 146.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 90, "ns/op": 1403222.0, "MB/s": 186.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 1885792, "ns/op": 130.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 109.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 200, "ns/op": 585089.0, "MB/s": 448.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 7171129, "ns/op": 17.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4017621, "ns/op": 34.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43848397.0, "MB/s": 1530.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4907028618.0, "MB/s": 13.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 175, "ns/op": 679164.0, "MB/s": 385.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 6875750, "ns/op": 16.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3926688, "ns/op": 31.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42366479.0, "MB/s": 1584.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 127854846.0, "MB/s": 524.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 80, "ns/op": 1279530.0, "MB/s": 204.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 2815406, "ns/op": 122.5, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 125.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1256359.0, "MB/s": 208.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 6935569, "ns/op": 146.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 109.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 585807.0, "MB/s": 447.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 6514131, "ns/op": 16.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 3885625, "ns/op": 29.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42898545.0, "MB/s": 1564.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 2, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4921490969.0, "MB/s": 13.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 182, "ns/op": 656458.0, "MB/s": 399.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 6763804, "ns/op": 16.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4166088, "ns/op": 29.53, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 182, "ns/op": 651046.0, "MB/s": 402.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42026193.0, "MB/s": 1596.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4661223684.0, "MB/s": 14.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 7174548, "ns/op": 16.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4228750, "ns/op": 29.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 563358.0, "MB/s": 465.32, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 4641817, "ns/op": 130.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 115.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 80, "ns/op": 1279826.0, "MB/s": 204.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 2738125, "ns/op": 130.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 134.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1223220.0, "MB/s": 214.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42087897.0, "MB/s": 1594.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121219199.0, "MB/s": 553.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 5874933, "ns/op": 18.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4102666, "ns/op": 30.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 172, "ns/op": 686841.0, "MB/s": 381.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41298303.0, "MB/s": 1624.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4631009199.0, "MB/s": 14.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 7171713, "ns/op": 15.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4110475, "ns/op": 29.66, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 204, "ns/op": 578955.0, "MB/s": 452.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 6973878, "ns/op": 145.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 114.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1238868.0, "MB/s": 211.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 3440695, "ns/op": 131.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 114.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1256112.0, "MB/s": 208.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41594445.0, "MB/s": 1613.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123500918.0, "MB/s": 543.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11619171, "ns/op": 9.753, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4619779, "ns/op": 26.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 563220.0, "MB/s": 465.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41586648.0, "MB/s": 1613.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122098806.0, "MB/s": 549.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11405859, "ns/op": 9.659, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4487433, "ns/op": 31.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 553021.0, "MB/s": 474.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 9941836, "ns/op": 10.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4303286, "ns/op": 28.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1208015.0, "MB/s": 217.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10397695, "ns/op": 10.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4108034, "ns/op": 28.55, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1279254.0, "MB/s": 204.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42202208.0, "MB/s": 1590.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 130329850.0, "MB/s": 514.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 9972681, "ns/op": 10.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4207640, "ns/op": 27.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 156, "ns/op": 697141.0, "MB/s": 376.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 56349892.0, "MB/s": 1190.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119640399.0, "MB/s": 560.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11575532, "ns/op": 9.699, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4656345, "ns/op": 25.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 556432.0, "MB/s": 471.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42495279.0, "MB/s": 1579.21, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 125168847.0, "MB/s": 536.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11748820, "ns/op": 9.541, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4438701, "ns/op": 26.06, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 543874.0, "MB/s": 481.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 9562286, "ns/op": 10.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4001461, "ns/op": 28.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 85, "ns/op": 1230502.0, "MB/s": 213.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10419486, "ns/op": 11.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4054934, "ns/op": 28.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 86, "ns/op": 1252300.0, "MB/s": 209.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41042486.0, "MB/s": 1635.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122431733.0, "MB/s": 548.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11357576, "ns/op": 9.674, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4572674, "ns/op": 26.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 551108.0, "MB/s": 475.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40976105.0, "MB/s": 1637.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121841100.0, "MB/s": 550.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10874132, "ns/op": 9.932, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4574728, "ns/op": 26.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 552485.0, "MB/s": 474.48, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43273637.0, "MB/s": 1550.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121345999.0, "MB/s": 553.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10273628, "ns/op": 10.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4475017, "ns/op": 37.96, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 199, "ns/op": 592051.0, "MB/s": 442.77, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 9988982, "ns/op": 11.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4094139, "ns/op": 36.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1208633.0, "MB/s": 216.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10644885, "ns/op": 11.35, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4281156, "ns/op": 28.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1238137.0, "MB/s": 211.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 50995288.0, "MB/s": 1315.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121970735.0, "MB/s": 550.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10970846, "ns/op": 9.626, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4409942, "ns/op": 26.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 564769.0, "MB/s": 464.16, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42124654.0, "MB/s": 1593.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 3, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 126818695.0, "MB/s": 529.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 7174233, "ns/op": 15.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4144966, "ns/op": 29.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 183, "ns/op": 652740.0, "MB/s": 401.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 6303206, "ns/op": 16.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 3793099, "ns/op": 30.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41866813.0, "MB/s": 1602.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121768013.0, "MB/s": 551.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 181, "ns/op": 606229.0, "MB/s": 432.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11781182, "ns/op": 9.814, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4472013, "ns/op": 26.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41087027.0, "MB/s": 1633.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 140266935.0, "MB/s": 478.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 87, "ns/op": 1252757.0, "MB/s": 209.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10667072, "ns/op": 11.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4123432, "ns/op": 28.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1215887.0, "MB/s": 215.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10345183, "ns/op": 10.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4262187, "ns/op": 28.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 214, "ns/op": 721396.0, "MB/s": 363.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11400810, "ns/op": 10.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 3821847, "ns/op": 32.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 52669602.0, "MB/s": 1274.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120629738.0, "MB/s": 556.32, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 218, "ns/op": 543568.0, "MB/s": 482.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11671836, "ns/op": 12.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4759278, "ns/op": 25.58, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41496482.0, "MB/s": 1617.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119420867.0, "MB/s": 561.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 548353.0, "MB/s": 478.06, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11434962, "ns/op": 9.682, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4612039, "ns/op": 25.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41068425.0, "MB/s": 1634.07, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122185920.0, "MB/s": 549.24, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 80, "ns/op": 1292584.0, "MB/s": 202.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10173560, "ns/op": 11.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4144989, "ns/op": 28.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1489419.0, "MB/s": 176.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11066572, "ns/op": 10.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4122346, "ns/op": 28.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 544887.0, "MB/s": 481.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11347777, "ns/op": 9.593, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4724145, "ns/op": 25.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41050030.0, "MB/s": 1634.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121584601.0, "MB/s": 551.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 554692.0, "MB/s": 472.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10607048, "ns/op": 9.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4684742, "ns/op": 25.84, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40867426.0, "MB/s": 1642.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119663469.0, "MB/s": 560.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 553286.0, "MB/s": 473.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11677329, "ns/op": 9.723, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4391708, "ns/op": 26.16, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40299759.0, "MB/s": 1665.24, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120919373.0, "MB/s": 554.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 66, "ns/op": 1623299.0, "MB/s": 161.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 9909145, "ns/op": 11.24, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 3387937, "ns/op": 33.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 85, "ns/op": 1231767.0, "MB/s": 212.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10012927, "ns/op": 11.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 3073773, "ns/op": 33.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 169, "ns/op": 659141.0, "MB/s": 397.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11474734, "ns/op": 10.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4450717, "ns/op": 28.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 51599996.0, "MB/s": 1300.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119497035.0, "MB/s": 561.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 543606.0, "MB/s": 482.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11452808, "ns/op": 9.713, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4584082, "ns/op": 25.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41509559.0, "MB/s": 1616.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119331977.0, "MB/s": 562.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1444695.0, "MB/s": 181.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 4848224, "ns/op": 131.5, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 108.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1236261.0, "MB/s": 212.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 6951943, "ns/op": 140.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 132.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 156, "ns/op": 696713.0, "MB/s": 376.26, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 7226505, "ns/op": 16.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4166364, "ns/op": 29.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43223438.0, "MB/s": 1552.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4605979963.0, "MB/s": 14.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 187, "ns/op": 643534.0, "MB/s": 407.35, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 6862003, "ns/op": 15.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4135225, "ns/op": 28.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40838705.0, "MB/s": 1643.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122605136.0, "MB/s": 547.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1230202.0, "MB/s": 213.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 5115307, "ns/op": 135.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 147.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 81, "ns/op": 2238750.0, "MB/s": 117.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 3498224, "ns/op": 123.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 103.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 564659.0, "MB/s": 464.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 7079445, "ns/op": 16.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4020405, "ns/op": 29.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43350514.0, "MB/s": 1548.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 4, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4632831775.0, "MB/s": 14.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 5766927, "ns/op": 20.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4165738, "ns/op": 31.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 200, "ns/op": 749652.0, "MB/s": 349.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 6976938, "ns/op": 141.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 133.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1261847.0, "MB/s": 207.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 6729805, "ns/op": 142.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 1217679, "ns/op": 112.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1238379.0, "MB/s": 211.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41145793.0, "MB/s": 1631.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120995755.0, "MB/s": 554.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 7218627, "ns/op": 17.55, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4170096, "ns/op": 29.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 183, "ns/op": 646701.0, "MB/s": 405.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43079933.0, "MB/s": 1557.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4592745629.0, "MB/s": 14.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 6915292, "ns/op": 15.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4140762, "ns/op": 28.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 567498.0, "MB/s": 461.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 4833015, "ns/op": 132.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 122.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1243164.0, "MB/s": 210.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 3521223, "ns/op": 130.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 132.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 99, "ns/op": 1203976.0, "MB/s": 217.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41357672.0, "MB/s": 1622.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123959572.0, "MB/s": 541.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11545500, "ns/op": 9.912, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4623978, "ns/op": 25.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 549912.0, "MB/s": 476.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40962221.0, "MB/s": 1638.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120415276.0, "MB/s": 557.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11379762, "ns/op": 11.5, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4275207, "ns/op": 26.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 547335.0, "MB/s": 478.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 9932125, "ns/op": 10.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4256720, "ns/op": 28.35, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1250160.0, "MB/s": 209.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10729124, "ns/op": 10.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 3945128, "ns/op": 30.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 91, "ns/op": 1284764.0, "MB/s": 204.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43355699.0, "MB/s": 1547.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121477920.0, "MB/s": 552.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10945683, "ns/op": 9.417, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4613787, "ns/op": 26.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 220, "ns/op": 547961.0, "MB/s": 478.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41118165.0, "MB/s": 1632.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119500784.0, "MB/s": 561.58, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 9906217, "ns/op": 10.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 3576122, "ns/op": 28.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 560461.0, "MB/s": 467.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41349319.0, "MB/s": 1622.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123701576.0, "MB/s": 542.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11047454, "ns/op": 9.782, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4738868, "ns/op": 26.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 200, "ns/op": 570460.0, "MB/s": 459.53, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 9905972, "ns/op": 10.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4075695, "ns/op": 28.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 60, "ns/op": 1680929.0, "MB/s": 155.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10665626, "ns/op": 10.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4228818, "ns/op": 29.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1208279.0, "MB/s": 216.96, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40811589.0, "MB/s": 1644.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122722703.0, "MB/s": 546.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11070990, "ns/op": 9.748, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4637661, "ns/op": 26.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 549654.0, "MB/s": 476.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41176543.0, "MB/s": 1629.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120485396.0, "MB/s": 556.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11550092, "ns/op": 9.812, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4500188, "ns/op": 27.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 214, "ns/op": 551866.0, "MB/s": 475.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41315864.0, "MB/s": 1624.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122432270.0, "MB/s": 548.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11216580, "ns/op": 9.752, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4591716, "ns/op": 26.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 219, "ns/op": 548586.0, "MB/s": 477.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10564317, "ns/op": 10.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4309459, "ns/op": 28.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1212698.0, "MB/s": 216.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10617726, "ns/op": 10.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4260378, "ns/op": 28.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1231495.0, "MB/s": 212.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42340875.0, "MB/s": 1584.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 130108164.0, "MB/s": 515.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11402200, "ns/op": 9.492, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4689157, "ns/op": 26.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 669873.0, "MB/s": 391.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41088946.0, "MB/s": 1633.26, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 119526679.0, "MB/s": 561.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 7287678, "ns/op": 15.84, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4203974, "ns/op": 29.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 180, "ns/op": 686114.0, "MB/s": 382.07, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40578731.0, "MB/s": 1653.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 5, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4617070349.0, "MB/s": 14.53, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 6804261, "ns/op": 16.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4056992, "ns/op": 35.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43128502.0, "MB/s": 1556.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4651679512.0, "MB/s": 14.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 182, "ns/op": 641914.0, "MB/s": 408.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 6884462, "ns/op": 15.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4111593, "ns/op": 29.21, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43390267.0, "MB/s": 1546.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124230704.0, "MB/s": 540.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 551668.0, "MB/s": 475.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 7216203, "ns/op": 13.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4571317, "ns/op": 27.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43106786.0, "MB/s": 1556.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121023068.0, "MB/s": 554.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1221886.0, "MB/s": 214.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10667446, "ns/op": 10.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4105572, "ns/op": 28.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1277470.0, "MB/s": 205.21, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10716397, "ns/op": 10.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4200706, "ns/op": 28.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 213, "ns/op": 556207.0, "MB/s": 471.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10810040, "ns/op": 9.765, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4681490, "ns/op": 26.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 54490032.0, "MB/s": 1231.58, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124185200.0, "MB/s": 540.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 555134.0, "MB/s": 472.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 11206682, "ns/op": 9.677, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4564894, "ns/op": 26.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40929742.0, "MB/s": 1639.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120974108.0, "MB/s": 554.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 549784.0, "MB/s": 476.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 11164671, "ns/op": 9.658, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4755426, "ns/op": 26.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42530937.0, "MB/s": 1577.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 152688741.0, "MB/s": 439.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1240779.0, "MB/s": 211.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10665064, "ns/op": 10.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 3743553, "ns/op": 29.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1227436.0, "MB/s": 213.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10506313, "ns/op": 10.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4210496, "ns/op": 28.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 219, "ns/op": 552436.0, "MB/s": 474.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 11498498, "ns/op": 9.641, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4717851, "ns/op": 26.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41193110.0, "MB/s": 1629.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120999552.0, "MB/s": 554.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 560833.0, "MB/s": 467.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10978932, "ns/op": 9.738, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 3859600, "ns/op": 31.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43073795.0, "MB/s": 1558.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 128951048.0, "MB/s": 520.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 549730.0, "MB/s": 476.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 11358543, "ns/op": 10.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4535938, "ns/op": 25.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41882982.0, "MB/s": 1602.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123244174.0, "MB/s": 544.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1227109.0, "MB/s": 213.63, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 9913354, "ns/op": 10.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4221901, "ns/op": 28.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 85, "ns/op": 1524562.0, "MB/s": 171.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10239727, "ns/op": 10.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 3719227, "ns/op": 35.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 181, "ns/op": 656119.0, "MB/s": 399.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10387153, "ns/op": 10.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4374258, "ns/op": 26.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42036690.0, "MB/s": 1596.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 143306764.0, "MB/s": 468.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 214, "ns/op": 553786.0, "MB/s": 473.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10954786, "ns/op": 9.609, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4435422, "ns/op": 27.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41646625.0, "MB/s": 1611.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121208101.0, "MB/s": 553.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1240585.0, "MB/s": 211.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 6977894, "ns/op": 137.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 122.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1250805.0, "MB/s": 209.58, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 3183142, "ns/op": 123.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 1305996, "ns/op": 111.5, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 213, "ns/op": 711051.0, "MB/s": 368.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 7335307, "ns/op": 15.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4006537, "ns/op": 29.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41657323.0, "MB/s": 1610.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4671046277.0, "MB/s": 14.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 178, "ns/op": 670134.0, "MB/s": 391.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 7092346, "ns/op": 16.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4104446, "ns/op": 28.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41266612.0, "MB/s": 1626.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 6, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121483190.0, "MB/s": 552.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 87, "ns/op": 1221907.0, "MB/s": 214.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 6625821, "ns/op": 146.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 143.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 81, "ns/op": 1274875.0, "MB/s": 205.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 6549081, "ns/op": 137.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 100.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 205, "ns/op": 568936.0, "MB/s": 460.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 6057009, "ns/op": 141.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 127.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1229457.0, "MB/s": 213.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 6895162, "ns/op": 141.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 127.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1242442.0, "MB/s": 210.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 48215366.0, "MB/s": 1391.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124416084.0, "MB/s": 539.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 7069864, "ns/op": 15.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4210033, "ns/op": 28.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 180, "ns/op": 659723.0, "MB/s": 397.35, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42959344.0, "MB/s": 1562.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4894024805.0, "MB/s": 13.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 6423374, "ns/op": 16.26, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4237551, "ns/op": 28.96, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 560624.0, "MB/s": 467.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 7005880, "ns/op": 146.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 103.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1242179.0, "MB/s": 211.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 6995334, "ns/op": 150.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 152.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1280402.0, "MB/s": 204.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41385165.0, "MB/s": 1621.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121784331.0, "MB/s": 551.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10999618, "ns/op": 9.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4497939, "ns/op": 26.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 195, "ns/op": 589635.0, "MB/s": 444.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 45462954.0, "MB/s": 1476.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 127517439.0, "MB/s": 526.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11203112, "ns/op": 9.664, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4421419, "ns/op": 32.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 189, "ns/op": 614258.0, "MB/s": 426.77, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10531195, "ns/op": 10.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4172419, "ns/op": 28.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1235745.0, "MB/s": 212.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11244946, "ns/op": 10.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4105255, "ns/op": 29.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 88, "ns/op": 1243343.0, "MB/s": 210.84, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43121279.0, "MB/s": 1556.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122886773.0, "MB/s": 546.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10492209, "ns/op": 10.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4291776, "ns/op": 27.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 553327.0, "MB/s": 473.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42218322.0, "MB/s": 1589.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121063704.0, "MB/s": 554.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11620647, "ns/op": 9.684, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4752354, "ns/op": 26.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 560076.0, "MB/s": 468.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41768281.0, "MB/s": 1606.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124434324.0, "MB/s": 539.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11561221, "ns/op": 9.617, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4758915, "ns/op": 26.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 556015.0, "MB/s": 471.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10618132, "ns/op": 10.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4189113, "ns/op": 29.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1295341.0, "MB/s": 202.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10208818, "ns/op": 10.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 3905286, "ns/op": 29.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 92, "ns/op": 1214231.0, "MB/s": 215.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 53742026.0, "MB/s": 1248.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 126176914.0, "MB/s": 531.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10365777, "ns/op": 9.824, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4442718, "ns/op": 26.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 555099.0, "MB/s": 472.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40965174.0, "MB/s": 1638.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121540749.0, "MB/s": 552.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10440517, "ns/op": 10.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4289493, "ns/op": 30.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 219, "ns/op": 561177.0, "MB/s": 467.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41270279.0, "MB/s": 1626.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 125429929.0, "MB/s": 535.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11148555, "ns/op": 9.783, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4706944, "ns/op": 30.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 560153.0, "MB/s": 467.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10637713, "ns/op": 10.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4283961, "ns/op": 28.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1215796.0, "MB/s": 215.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10401837, "ns/op": 10.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 3855103, "ns/op": 28.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 86, "ns/op": 1284725.0, "MB/s": 204.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43666837.0, "MB/s": 1536.84, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123785958.0, "MB/s": 542.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11757061, "ns/op": 9.573, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4537281, "ns/op": 26.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 208, "ns/op": 561669.0, "MB/s": 466.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 55956226.0, "MB/s": 1199.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120738439.0, "MB/s": 555.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 7039995, "ns/op": 16.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4044690, "ns/op": 29.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 183, "ns/op": 636932.0, "MB/s": 411.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42624966.0, "MB/s": 1574.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 7, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4771903627.0, "MB/s": 14.06, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 7233055, "ns/op": 15.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 3937112, "ns/op": 30.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 196, "ns/op": 616241.0, "MB/s": 425.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 2280100, "ns/op": 114.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 127.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 206, "ns/op": 574750.0, "MB/s": 456.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 6985690, "ns/op": 15.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 3918601, "ns/op": 29.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 46978196.0, "MB/s": 1428.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4962913387.0, "MB/s": 13.52, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 111, "ns/op": 1003274.0, "MB/s": 261.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 6943138, "ns/op": 16.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4087148, "ns/op": 29.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 44636608.0, "MB/s": 1503.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 126206041.0, "MB/s": 531.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 560251.0, "MB/s": 467.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11088505, "ns/op": 10.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4358650, "ns/op": 37.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41630090.0, "MB/s": 1612.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122903288.0, "MB/s": 546.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1254211.0, "MB/s": 209.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10351798, "ns/op": 10.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4048778, "ns/op": 29.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1253195.0, "MB/s": 209.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10424713, "ns/op": 10.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4225945, "ns/op": 28.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 208, "ns/op": 656088.0, "MB/s": 399.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 6044034, "ns/op": 16.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 2577166, "ns/op": 41.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41489029.0, "MB/s": 1617.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122086411.0, "MB/s": 549.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 550666.0, "MB/s": 476.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11016276, "ns/op": 9.766, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4478389, "ns/op": 26.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41524146.0, "MB/s": 1616.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122361238.0, "MB/s": 548.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 220, "ns/op": 562700.0, "MB/s": 465.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 9381344, "ns/op": 11.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4633092, "ns/op": 25.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40960652.0, "MB/s": 1638.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120385245.0, "MB/s": 557.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1204371.0, "MB/s": 217.66, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10805484, "ns/op": 10.35, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4157161, "ns/op": 28.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 98, "ns/op": 1206220.0, "MB/s": 217.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 9787189, "ns/op": 10.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4300326, "ns/op": 28.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 208, "ns/op": 556743.0, "MB/s": 470.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11488369, "ns/op": 9.618, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4579683, "ns/op": 25.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43974714.0, "MB/s": 1526.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 127369654.0, "MB/s": 526.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 207, "ns/op": 566618.0, "MB/s": 462.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 12410652, "ns/op": 10.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4177422, "ns/op": 30.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40791303.0, "MB/s": 1645.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 133797121.0, "MB/s": 501.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 183, "ns/op": 642713.0, "MB/s": 407.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10450616, "ns/op": 9.84, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4359979, "ns/op": 28.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 46828488.0, "MB/s": 1433.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 140184504.0, "MB/s": 478.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 66, "ns/op": 1744241.0, "MB/s": 150.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10990713, "ns/op": 10.53, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 3741001, "ns/op": 29.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1270496.0, "MB/s": 206.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11118895, "ns/op": 10.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4040324, "ns/op": 28.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 188, "ns/op": 605256.0, "MB/s": 433.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11210023, "ns/op": 9.838, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4554825, "ns/op": 26.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42258800.0, "MB/s": 1588.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121828630.0, "MB/s": 550.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 205, "ns/op": 572295.0, "MB/s": 458.06, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10906238, "ns/op": 9.685, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4643680, "ns/op": 26.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41271821.0, "MB/s": 1626.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123013411.0, "MB/s": 545.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 81, "ns/op": 1274924.0, "MB/s": 205.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 5259723, "ns/op": 133.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 1304745, "ns/op": 113.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1237754.0, "MB/s": 211.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 6107034, "ns/op": 148.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 1243167, "ns/op": 112.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 206, "ns/op": 566492.0, "MB/s": 462.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 7237651, "ns/op": 15.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4077630, "ns/op": 28.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41864258.0, "MB/s": 1603.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4673320835.0, "MB/s": 14.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 188, "ns/op": 632500.0, "MB/s": 414.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 7072842, "ns/op": 16.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4049707, "ns/op": 29.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40660432.0, "MB/s": 1650.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 8, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120767911.0, "MB/s": 555.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 94, "ns/op": 1240395.0, "MB/s": 211.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 5068531, "ns/op": 135.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 1234190, "ns/op": 111.5, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 100, "ns/op": 1414094.0, "MB/s": 185.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 5350650, "ns/op": 135.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 101.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1233897.0, "MB/s": 212.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41354265.0, "MB/s": 1622.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 121599962.0, "MB/s": 551.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 6658654, "ns/op": 16.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4165455, "ns/op": 28.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 186, "ns/op": 636912.0, "MB/s": 411.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42512989.0, "MB/s": 1578.55, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4593768535.0, "MB/s": 14.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 7169179, "ns/op": 15.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4105852, "ns/op": 29.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 216, "ns/op": 560334.0, "MB/s": 467.84, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 6720757, "ns/op": 136.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 102.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1261950.0, "MB/s": 207.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 3126385, "ns/op": 125.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 154.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1222397.0, "MB/s": 214.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40766506.0, "MB/s": 1646.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 118844177.0, "MB/s": 564.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11149347, "ns/op": 9.741, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4577829, "ns/op": 25.76, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 551774.0, "MB/s": 475.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41965013.0, "MB/s": 1599.16, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122666050.0, "MB/s": 547.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11104323, "ns/op": 9.483, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4672026, "ns/op": 26.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 219, "ns/op": 700419.0, "MB/s": 374.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 10351148, "ns/op": 10.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4249128, "ns/op": 28.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1232799.0, "MB/s": 212.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 10292019, "ns/op": 10.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4238557, "ns/op": 28.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 99, "ns/op": 1201506.0, "MB/s": 218.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41196702.0, "MB/s": 1628.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 120548174.0, "MB/s": 556.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11210940, "ns/op": 9.646, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4689489, "ns/op": 25.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 550958.0, "MB/s": 475.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 40731204.0, "MB/s": 1647.6, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124008239.0, "MB/s": 541.16, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 10320980, "ns/op": 10.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4649085, "ns/op": 25.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 552700.0, "MB/s": 474.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41665063.0, "MB/s": 1610.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122516796.0, "MB/s": 547.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 10417477, "ns/op": 9.833, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4565010, "ns/op": 27.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 205, "ns/op": 663336.0, "MB/s": 395.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 7877701, "ns/op": 14.51, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4186437, "ns/op": 28.26, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1276403.0, "MB/s": 205.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 8001579, "ns/op": 12.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 2157547, "ns/op": 49.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1264502.0, "MB/s": 207.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 73893026.0, "MB/s": 908.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 151195649.0, "MB/s": 443.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 9960836, "ns/op": 11.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 3590608, "ns/op": 34.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 174, "ns/op": 691214.0, "MB/s": 379.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 55709928.0, "MB/s": 1204.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 162483374.0, "MB/s": 413.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 8321928, "ns/op": 14.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 3453591, "ns/op": 34.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 183, "ns/op": 662266.0, "MB/s": 395.83, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 55615106.0, "MB/s": 1206.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 157173283.0, "MB/s": 426.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 9183060, "ns/op": 12.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4665498, "ns/op": 33.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 186, "ns/op": 666723.0, "MB/s": 393.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 8619019, "ns/op": 14.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 2700408, "ns/op": 40.93, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1255038.0, "MB/s": 208.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11319992, "ns/op": 23.68, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4113454, "ns/op": 28.96, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1265849.0, "MB/s": 207.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41719740.0, "MB/s": 1608.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 147835021.0, "MB/s": 453.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11279456, "ns/op": 10.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 1927772, "ns/op": 54.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 564877.0, "MB/s": 464.07, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41646531.0, "MB/s": 1611.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122715050.0, "MB/s": 546.87, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 6794084, "ns/op": 16.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 3827708, "ns/op": 37.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 184, "ns/op": 648007.0, "MB/s": 404.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43753641.0, "MB/s": 1533.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 9, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4775832913.0, "MB/s": 14.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 6934809, "ns/op": 15.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 3955450, "ns/op": 30.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 567073.0, "MB/s": 462.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 2536866, "ns/op": 116.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 117.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1278466.0, "MB/s": 205.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 6636112, "ns/op": 140.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 122.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "rans", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 73, "ns/op": 1525112.0, "MB/s": 171.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 3288322, "ns/op": 123.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 111.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 204, "ns/op": 577549.0, "MB/s": 453.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 7106065, "ns/op": 16.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4131517, "ns/op": 29.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42374614.0, "MB/s": 1583.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4665223664.0, "MB/s": 14.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 186, "ns/op": 628931.0, "MB/s": 416.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 6840202, "ns/op": 16.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4097912, "ns/op": 29.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41841043.0, "MB/s": 1603.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122959222.0, "MB/s": 545.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 555455.0, "MB/s": 471.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11761605, "ns/op": 9.626, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4283937, "ns/op": 27.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41083146.0, "MB/s": 1633.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122366682.0, "MB/s": 548.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1234272.0, "MB/s": 212.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 7447357, "ns/op": 13.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4202329, "ns/op": 29.05, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1217467.0, "MB/s": 215.32, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10012635, "ns/op": 10.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4290572, "ns/op": 28.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 196, "ns/op": 583988.0, "MB/s": 448.89, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11424432, "ns/op": 9.952, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4233252, "ns/op": 26.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 43944490.0, "MB/s": 1527.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122707396.0, "MB/s": 546.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 213, "ns/op": 558896.0, "MB/s": 469.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10477537, "ns/op": 9.747, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4590181, "ns/op": 26.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 55561884.0, "MB/s": 1207.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 122363166.0, "MB/s": 548.44, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 201, "ns/op": 571773.0, "MB/s": 458.48, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11002914, "ns/op": 9.774, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4562737, "ns/op": 26.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42049737.0, "MB/s": 1595.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 123361058.0, "MB/s": 544.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 87, "ns/op": 1224781.0, "MB/s": 214.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10025684, "ns/op": 10.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4189095, "ns/op": 28.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "rans", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1224490.0, "MB/s": 214.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10336159, "ns/op": 10.66, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4088562, "ns/op": 28.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 148, "ns/op": 728055.0, "MB/s": 360.06, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11599968, "ns/op": 9.803, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4484934, "ns/op": 27.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 44796713.0, "MB/s": 1498.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 133853627.0, "MB/s": 501.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 572042.0, "MB/s": 458.26, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11348506, "ns/op": 10.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4312988, "ns/op": 28.57, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 44241235.0, "MB/s": 1516.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec7", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 145030632.0, "MB/s": 462.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 219, "ns/op": 561643.0, "MB/s": 466.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 9977276, "ns/op": 12.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4559389, "ns/op": 26.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 45340346.0, "MB/s": 1480.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "nosimdstable", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 127008688.0, "MB/s": 528.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1251043.0, "MB/s": 209.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10278573, "ns/op": 10.99, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4058554, "ns/op": 28.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "rans", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1241315.0, "MB/s": 211.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10424260, "ns/op": 10.36, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 3987646, "ns/op": 30.97, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 199, "ns/op": 578930.0, "MB/s": 452.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10529328, "ns/op": 11.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4520613, "ns/op": 27.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 2, "ns/op": 61345866.0, "MB/s": 1093.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 129882510.0, "MB/s": 516.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 213, "ns/op": 555877.0, "MB/s": 471.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11174277, "ns/op": 9.969, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4586167, "ns/op": 25.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 41558245.0, "MB/s": 1614.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "nov", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 124027523.0, "MB/s": 541.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 93, "ns/op": 1259099.0, "MB/s": 208.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 6610884, "ns/op": 144.0, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "combined", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 1000000, "ns/op": 134.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "rans", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 82, "ns/op": 1304812.0, "MB/s": 200.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 4177292, "ns/op": 130.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 1207483, "ns/op": 112.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 204, "ns/op": 583519.0, "MB/s": 449.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 7352024, "ns/op": 16.24, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4147945, "ns/op": 29.61, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42349236.0, "MB/s": 1584.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "flag", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 4659241426.0, "MB/s": 14.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 181, "ns/op": 665192.0, "MB/s": 394.09, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 7261117, "ns/op": 16.01, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4180261, "ns/op": 29.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/SHA256", "iterations": 3, "ns/op": 42487838.0, "MB/s": 1579.48, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1275", "variant": "default", "trial": 10, "file": "BenchmarkStudySHA/ScalarFillThenSHA256", "iterations": 1, "ns/op": 141668912.0, "MB/s": 473.7, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "go1274", "variant": "combined", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1415310.0, "MB/s": 185.22, "B/op": 0.0, "allocs/op": 0.0}

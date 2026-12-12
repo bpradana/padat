@@ -1,0 +1,58 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkEncodeCorpus 	       6	  89864594 ns/op	  59.48 MB/s	13437572 B/op	     687 allocs/op
+BenchmarkEncodeCorpus 	       7	  83362382 ns/op	  64.12 MB/s	13434668 B/op	     684 allocs/op
+BenchmarkEncodeCorpus 	       6	  86122461 ns/op	  62.07 MB/s	13434344 B/op	     684 allocs/op
+BenchmarkDecodeCorpus 	      30	  20358634 ns/op	 262.56 MB/s	 7896489 B/op	     325 allocs/op
+BenchmarkDecodeCorpus 	      31	  19661109 ns/op	 271.87 MB/s	 7895941 B/op	     325 allocs/op
+BenchmarkDecodeCorpus 	      28	  20510749 ns/op	 260.61 MB/s	 7896282 B/op	     325 allocs/op
+PASS
+File: lanes.test
+Build ID: 83397cc22fdec99123190e1d3ffba5e43ab8aa35
+Type: cpu
+Time: 2026-12-08 00:35:50 UTC
+Duration: 3.88s, Total samples = 3.72s (95.99%)
+Showing nodes accounting for 3.42s, 91.94% of 3.72s total
+Dropped 18 nodes (cum <= 0.02s)
+Showing top 15 nodes out of 75
+      flat  flat%   sum%        cum   cum%
+     0.87s 23.39% 23.39%      1.03s 27.69%  padat.(*matchWorkspace).lookup
+     0.43s 11.56% 34.95%      0.43s 11.56%  runtime.memmove
+     0.37s  9.95% 44.89%      1.47s 39.52%  padat.(*matchWorkspace).parse
+     0.36s  9.68% 54.57%      0.49s 13.17%  padat.decodeANS
+     0.30s  8.06% 62.63%      1.49s 40.05%  padat.decodeLZ
+     0.28s  7.53% 70.16%      0.28s  7.53%  crypto/internal/fips140/sha256.blockSHANI
+     0.13s  3.49% 73.66%      0.13s  3.49%  padat.encodeANS
+     0.11s  2.96% 76.61%      0.13s  3.49%  padat.matchLength (inline)
+     0.11s  2.96% 79.57%      0.13s  3.49%  padat.readVar
+     0.10s  2.69% 82.26%      0.10s  2.69%  padat.(*bitLane).get (inline)
+     0.10s  2.69% 84.95%      0.10s  2.69%  padat.(*cursor).ReadByte (partial-inline)
+     0.10s  2.69% 87.63%      0.10s  2.69%  runtime.memclrNoHeapPointers
+     0.07s  1.88% 89.52%      0.20s  5.38%  padat.(*cursor).u
+     0.06s  1.61% 91.13%      0.06s  1.61%  padat.(*cursor).take (inline)
+     0.03s  0.81% 91.94%      0.03s  0.81%  padat.(*recentOffsets).find (inline)
+File: lanes.test
+Build ID: 83397cc22fdec99123190e1d3ffba5e43ab8aa35
+Type: alloc_space
+Time: 2026-12-08 00:35:54 UTC
+Showing nodes accounting for 937.06MB, 99.44% of 942.30MB total
+Dropped 12 nodes (cum <= 4.71MB)
+Showing top 15 nodes out of 30
+      flat  flat%   sum%        cum   cum%
+  432.97MB 45.95% 45.95%   494.33MB 52.46%  padat.decodeLZ
+  142.09MB 15.08% 61.03%   142.09MB 15.08%  padat.resize[go.shape.uint32] (inline)
+  137.08MB 14.55% 75.57%   631.41MB 67.01%  padat.readContainer
+   60.87MB  6.46% 82.03%    60.87MB  6.46%  padat.decodeANS
+   51.41MB  5.46% 87.49%   193.49MB 20.53%  padat.(*matchWorkspace).parse
+   30.61MB  3.25% 90.74%    30.61MB  3.25%  os.readFileContents
+   25.73MB  2.73% 93.47%    31.31MB  3.32%  padat.CompressWithStats
+   22.83MB  2.42% 95.89%    53.31MB  5.66%  padat.(*lzBuffers).encode
+   20.23MB  2.15% 98.04%    20.73MB  2.20%  padat.encodeANS
+    7.18MB  0.76% 98.80%     7.18MB  0.76%  encoding/binary.AppendUvarint (inline)
+    5.58MB  0.59% 99.39%     5.58MB  0.59%  bytes.growSlice
+    0.50MB 0.053% 99.44%    61.37MB  6.51%  padat.section
+         0     0% 99.44%     5.58MB  0.59%  bytes.(*Buffer).Write
+         0     0% 99.44%     5.58MB  0.59%  bytes.(*Buffer).grow
+         0     0% 99.44%    30.61MB  3.25%  os.ReadFile

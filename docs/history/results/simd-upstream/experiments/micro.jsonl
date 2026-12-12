@@ -1,0 +1,150 @@
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 12165768, "ns/op": 9.563, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4654131, "ns/op": 25.48, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 225, "ns/op": 533517.0, "MB/s": 491.35, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10565384, "ns/op": 10.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4331690, "ns/op": 28.02, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 212, "ns/op": 547576.0, "MB/s": 478.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10867550, "ns/op": 10.13, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4418888, "ns/op": 26.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 211, "ns/op": 547447.0, "MB/s": 478.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 11730775, "ns/op": 9.425, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4687886, "ns/op": 26.21, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 100, "ns/op": 1293618.0, "MB/s": 202.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 1, "file": "BenchmarkStudyBucket/Reject", "iterations": 10975293, "ns/op": 10.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 1, "file": "BenchmarkStudyBucket/Verify", "iterations": 4409904, "ns/op": 26.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 1, "file": "BenchmarkStudyWordANS", "iterations": 127, "ns/op": 948117.0, "MB/s": 276.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11531004, "ns/op": 9.483, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4739190, "ns/op": 25.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 219, "ns/op": 541114.0, "MB/s": 484.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11541715, "ns/op": 9.495, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4721504, "ns/op": 25.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 136, "ns/op": 876533.0, "MB/s": 299.07, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 11407351, "ns/op": 9.379, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4764786, "ns/op": 25.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 97, "ns/op": 1226969.0, "MB/s": 213.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 10946203, "ns/op": 10.14, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4467756, "ns/op": 26.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 210, "ns/op": 655700.0, "MB/s": 399.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Reject", "iterations": 10769725, "ns/op": 10.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyBucket/Verify", "iterations": 4273101, "ns/op": 28.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 2, "file": "BenchmarkStudyWordANS", "iterations": 220, "ns/op": 541182.0, "MB/s": 484.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10817424, "ns/op": 10.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4400227, "ns/op": 27.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 545303.0, "MB/s": 480.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11456829, "ns/op": 9.663, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4493990, "ns/op": 25.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 91, "ns/op": 1187322.0, "MB/s": 220.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 11347616, "ns/op": 9.411, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4740126, "ns/op": 25.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 130, "ns/op": 915327.0, "MB/s": 286.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10427737, "ns/op": 10.17, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4730956, "ns/op": 25.37, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 547985.0, "MB/s": 478.38, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Reject", "iterations": 10837472, "ns/op": 10.82, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyBucket/Verify", "iterations": 4297534, "ns/op": 27.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 3, "file": "BenchmarkStudyWordANS", "iterations": 222, "ns/op": 534753.0, "MB/s": 490.22, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10094912, "ns/op": 10.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4518412, "ns/op": 26.56, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 206, "ns/op": 577162.0, "MB/s": 454.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 10216636, "ns/op": 10.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4236534, "ns/op": 27.98, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 223, "ns/op": 536233.0, "MB/s": 488.86, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11332638, "ns/op": 9.406, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4763778, "ns/op": 25.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 223, "ns/op": 534449.0, "MB/s": 490.49, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11326168, "ns/op": 9.42, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4385156, "ns/op": 25.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 134, "ns/op": 889865.0, "MB/s": 294.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 4, "file": "BenchmarkStudyBucket/Reject", "iterations": 11555586, "ns/op": 9.432, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 4, "file": "BenchmarkStudyBucket/Verify", "iterations": 4738627, "ns/op": 25.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 4, "file": "BenchmarkStudyWordANS", "iterations": 100, "ns/op": 1556044.0, "MB/s": 168.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11017287, "ns/op": 9.715, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4741916, "ns/op": 26.2, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 129, "ns/op": 912137.0, "MB/s": 287.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11512586, "ns/op": 9.698, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4733781, "ns/op": 25.71, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 538371.0, "MB/s": 486.92, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10685298, "ns/op": 10.16, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4358367, "ns/op": 27.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 222, "ns/op": 535196.0, "MB/s": 489.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 10981496, "ns/op": 10.07, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4483581, "ns/op": 26.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 539640.0, "MB/s": 485.78, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 5, "file": "BenchmarkStudyBucket/Reject", "iterations": 11508302, "ns/op": 9.355, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 5, "file": "BenchmarkStudyBucket/Verify", "iterations": 4683439, "ns/op": 25.12, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 5, "file": "BenchmarkStudyWordANS", "iterations": 100, "ns/op": 1173944.0, "MB/s": 223.3, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10321426, "ns/op": 11.1, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4701334, "ns/op": 25.33, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 135, "ns/op": 880679.0, "MB/s": 297.66, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 11543295, "ns/op": 9.487, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4675888, "ns/op": 25.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 96, "ns/op": 1189426.0, "MB/s": 220.4, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10927954, "ns/op": 10.03, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4525436, "ns/op": 26.88, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 218, "ns/op": 538931.0, "MB/s": 486.41, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 10598794, "ns/op": 10.25, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4321864, "ns/op": 27.74, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 213, "ns/op": 546760.0, "MB/s": 479.45, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Reject", "iterations": 11357982, "ns/op": 9.466, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudyBucket/Verify", "iterations": 4785572, "ns/op": 25.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 6, "file": "BenchmarkStudyWordANS", "iterations": 222, "ns/op": 535578.0, "MB/s": 489.46, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10619851, "ns/op": 10.18, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4334924, "ns/op": 33.55, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 222, "ns/op": 532179.0, "MB/s": 492.59, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 10944009, "ns/op": 10.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4472323, "ns/op": 26.85, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 214, "ns/op": 544298.0, "MB/s": 481.62, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11722636, "ns/op": 9.496, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4701849, "ns/op": 25.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 100, "ns/op": 1181160.0, "MB/s": 221.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11686533, "ns/op": 9.421, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4620073, "ns/op": 25.94, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 135, "ns/op": 881796.0, "MB/s": 297.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Reject", "iterations": 11055520, "ns/op": 9.516, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudyBucket/Verify", "iterations": 4793078, "ns/op": 25.31, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 7, "file": "BenchmarkStudyWordANS", "iterations": 220, "ns/op": 547533.0, "MB/s": 478.77, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10770163, "ns/op": 14.55, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4286023, "ns/op": 27.91, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 170, "ns/op": 636036.0, "MB/s": 412.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11897239, "ns/op": 9.382, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4708534, "ns/op": 25.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 226, "ns/op": 530150.0, "MB/s": 494.47, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10975399, "ns/op": 9.616, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4732509, "ns/op": 25.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 135, "ns/op": 877656.0, "MB/s": 298.69, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 11718363, "ns/op": 9.382, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4699220, "ns/op": 25.29, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 100, "ns/op": 1183296.0, "MB/s": 221.54, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 8, "file": "BenchmarkStudyBucket/Reject", "iterations": 10533018, "ns/op": 10.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 8, "file": "BenchmarkStudyBucket/Verify", "iterations": 4409574, "ns/op": 26.9, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 8, "file": "BenchmarkStudyWordANS", "iterations": 217, "ns/op": 541842.0, "MB/s": 483.8, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11804564, "ns/op": 9.561, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4378057, "ns/op": 26.28, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 99, "ns/op": 1198456.0, "MB/s": 218.73, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11632932, "ns/op": 11.08, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4747180, "ns/op": 25.27, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 136, "ns/op": 877469.0, "MB/s": 298.75, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 11381779, "ns/op": 9.402, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4754886, "ns/op": 25.34, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 223, "ns/op": 545057.0, "MB/s": 480.95, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 10632792, "ns/op": 10.15, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4310961, "ns/op": 27.79, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 223, "ns/op": 532387.0, "MB/s": 492.39, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 9, "file": "BenchmarkStudyBucket/Reject", "iterations": 10523739, "ns/op": 10.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 9, "file": "BenchmarkStudyBucket/Verify", "iterations": 4501309, "ns/op": 26.72, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 9, "file": "BenchmarkStudyWordANS", "iterations": 223, "ns/op": 535195.0, "MB/s": 489.81, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11644588, "ns/op": 9.381, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4788561, "ns/op": 25.24, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 84, "ns/op": 1193336.0, "MB/s": 219.67, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10820773, "ns/op": 10.16, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4528389, "ns/op": 26.65, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket-fingerprint-only", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 208, "ns/op": 554636.0, "MB/s": 472.64, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 10512880, "ns/op": 10.23, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4233552, "ns/op": 28.04, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "bucket", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 218, "ns/op": 537645.0, "MB/s": 487.58, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11698100, "ns/op": 9.395, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4802096, "ns/op": 25.11, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "flag", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 218, "ns/op": 543655.0, "MB/s": 482.19, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 10, "file": "BenchmarkStudyBucket/Reject", "iterations": 11793952, "ns/op": 9.353, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 10, "file": "BenchmarkStudyBucket/Verify", "iterations": 4762641, "ns/op": 25.43, "B/op": 0.0, "allocs/op": 0.0}
+{"phase": "micro", "toolchain": "dec10", "variant": "rans-register-pack", "trial": 10, "file": "BenchmarkStudyWordANS", "iterations": 132, "ns/op": 894013.0, "MB/s": 293.22, "B/op": 0.0, "allocs/op": 0.0}

@@ -1,0 +1,18 @@
+Padat 143cb02594e11488a3ed6475aa765543e554fbd7
+go version go1.28-devel_87163380 Wed Dec 9 19:10:11 2026 -0800 linux/amd64
+linux
+amd64
+v1
+0
+871633803c7abdaeb256f398004618734bf8e04a
+f4c7b506b3ece33761b7e0888d752e60f260d60b593339857a3631491956cb0e  /tmp/padat-upstream-check/go-tip/bin/go
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:91:		SIMDStable:            true,
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:98:	noSIMDStable := false
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:125:			flags.SIMDStable = v
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:126:			noSIMDStable = !v
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:139:				noSIMDStable = false
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:174:		if noSIMDStable {
+/tmp/padat-upstream-check/go-tip/src/internal/buildcfg/exp.go:177:		flags.SIMDStable = true
+/tmp/padat-upstream-check/go-tip/src/internal/cpu/cpu_x86.go:90:		{Name: "xsavec", Feature: &X86.HasXSAVEC},
+/tmp/padat-upstream-check/go-tip/src/internal/cpu/cpu_x86.go:196:			X86.HasXSAVEC = isSet(eax0d1, cpuid_XSAVEC)
+/tmp/padat-upstream-check/go-tip/src/internal/cpu/cpu_x86.go:319:// be called if X86.HasXSAVEC.

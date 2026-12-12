@@ -1,0 +1,38 @@
+default go127-scalar
+0.304 real 0.178 user 0.120 sys
+0.215 real 0.154 user 0.060 sys
+0.178 real 0.152 user 0.025 sys
+default go127-flag-only
+2.901 real 2.841 user 0.044 sys
+3.152 real 3.050 user 0.086 sys
+3.277 real 3.183 user 0.076 sys
+cpu.sha=off go127-scalar
+0.256 real 0.242 user 0.013 sys
+0.253 real 0.237 user 0.015 sys
+0.274 real 0.255 user 0.017 sys
+cpu.sha=off go127-flag-only
+0.278 real 0.250 user 0.026 sys
+0.272 real 0.257 user 0.014 sys
+0.252 real 0.235 user 0.016 sys
+cpu.vaes=off go127-scalar
+GODEBUG: unknown cpu feature "vaes"
+0.409 real 0.215 user 0.186 sys
+GODEBUG: unknown cpu feature "vaes"
+0.219 real 0.194 user 0.022 sys
+GODEBUG: unknown cpu feature "vaes"
+0.215 real 0.181 user 0.032 sys
+cpu.vaes=off go127-flag-only
+GODEBUG: unknown cpu feature "vaes"
+2.974 real 2.916 user 0.050 sys
+GODEBUG: unknown cpu feature "vaes"
+2.921 real 2.734 user 0.170 sys
+GODEBUG: unknown cpu feature "vaes"
+2.955 real 2.882 user 0.061 sys
+cpu.avx2=off go127-scalar
+0.177 real 0.144 user 0.033 sys
+0.176 real 0.156 user 0.017 sys
+0.169 real 0.151 user 0.017 sys
+cpu.avx2=off go127-flag-only
+2.490 real 2.371 user 0.116 sys
+2.343 real 2.259 user 0.062 sys
+3.155 real 3.029 user 0.117 sys

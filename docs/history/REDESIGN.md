@@ -1,0 +1,72 @@
+# PADT version 2 redesign
+
+The balanced encoder now uses a persistent, set-associative match index. Version 2 uses one dictionary command syntax, compact entropy model descriptors, and a one-symbol lane representation. Adaptive raw storage, exact generators, reversible prediction, and higher-mode block sorting still compete by complete frame size. The frame CRC-32C and member SHA-256 remain mandatory.
+
+## Control and hypotheses
+
+The frozen source is Git revision `5402540c5ce397db7137c4374743530a4a1d0be4`. This control produced 62,746,953 bytes from 211,938,580 Silesia bytes. Its isolated initial rerun measured 40.32 MiB/s encoding and 254.90 MiB/s decoding, at 16.9 MiB and 9.1 MiB peak RSS. The previous published figures for the same revision were 37.14 MiB/s and 225.20 MiB/s with 16.9 MiB and 10.2 MiB peak RSS. The difference illustrates why each final trial includes a paired control. [Frozen source](results/redesign/control-source.tar.gz) · [Raw control measurements](results/redesign/control.json)
+
+The control CPU profile attributed 44.3% of encoder samples to match lookup and 24.4% to index insertion. The chain lookup fetched the next candidate address from the previous candidate. At decode the dictionary executor accounted for 68.7% inclusive, including entropy decoding. Word rANS cost 27.3% inclusive and hardware-assisted SHA-256 accounted for 20.1% of samples. This put the first experiments in the matcher and the dictionary wire layout. [Control encode profile](results/redesign/control-EncodeCorpus.txt) · [Control decode profile](results/redesign/control-DecodeArchive.txt)
+
+## Technical references
+
+- LZ4 and Snappy show how byte-oriented token formats and checked bulk copies simplify reconstruction. A complete literal-length, match-length, and distance design still has to earn its wire overhead. Zstandard separates literals and sequence components, applies repeat offsets, and models those components independently. The Padat grouped-token and distance-prefix trials test related trade-offs in their own frame format. [LZ4 block format](https://github.com/lz4/lz4/blob/dev/doc/lz4_Block_format.md) · [Snappy format](https://github.com/google/snappy/blob/main/format_description.txt) · [Zstandard RFC 8878](https://www.rfc-editor.org/rfc/rfc8878.html)
+- Brotli's context maps and distance codes are relevant to literal modeling and prefix pricing. LZMA2 exploits a more expensive parse and adaptive probability model. LZFSE combines an LZ front end with finite-state entropy coding. Lizard documents speed and density variants around dictionary matching and optional Huffman coding. These designs motivated testing sequence layouts separately from entropy transitions. [Brotli RFC 7932](https://www.rfc-editor.org/rfc/rfc7932.html) · [XZ format](https://tukaani.org/xz/xz-file-format.txt) · [LZMA SDK](https://www.7-zip.org/sdk.html) · [LZFSE](https://github.com/lzfse/lzfse) · [Lizard](https://github.com/inikep/lizard)
+- ANS offers arithmetic state transitions or their table-driven equivalents. Zstandard's finite-state tables show why refill scheduling and the model descriptor are part of the cost. PPM and context mixing predict through longer contexts and carry a larger probability-update cost per symbol. Grammar induction can capture repeated phrases that fall outside a fixed matching window. These approaches motivate research on modeling gains per CPU cycle and per byte of serialized state. [Duda's ANS paper](https://arxiv.org/abs/1311.2540) · [Data Compression Explained](https://mattmahoney.net/dc/dce.html) · [Sequitur paper](https://doi.org/10.1613/jair.374)
+- Scientific compressors such as zfp exploit correlations between neighboring numerical values. For a lossless codec, every transform must invert exactly, including floating-point bit patterns. Padat's byte planes and modular deltas target this opportunity without interpreting values as floating-point numbers. [zfp](https://github.com/LLNL/zfp)
+
+Padat's implementation is independent Go code. External programs are benchmark references.
+
+## Experiment log
+
+The development set contains six Silesia files totalling 125,439,417 bytes. Each reported codec produced a verified output. Some early samples overlapped other development jobs on separate cores. Timing conclusions rely on paired isolated measurements where available. Trial format labels record the version byte present in each prototype. The different prototype payloads were exercised with their own encoder and decoder. [Experiment source snapshots](results/redesign/experiment-sources.tar.gz) The final evaluation uses the entire corpus and separate held-out groups.
+
+| Trial | Outcome |
+|---|---|
+| Persistent distances with a bounded link ring | Removing dependent walks still required writing separate link records. The trial stored 34.06% versus 33.73%, encoded at 19.28 versus 21.53 MiB/s, and raised peak encode RSS from 16.9 to 22.9 MiB. Rejected. [Measurements](results/redesign/index-dev.md) |
+| Persistent two-way buckets with independent long key | Encoding rose from 35.48 to 44.46 MiB/s and peak encode RSS fell from 16.9 to 12.1 MiB. Storage rose from 33.73% to 34.31%. Widened the buckets to restore useful candidates. [Measurements](results/redesign/online-dev.md) |
+| Four-way and eight-way buckets | The four-way, 1 MiB variant stored 33.65% versus 33.73% and reduced peak encode RSS to 13.5 MiB. The eight-way variant stored 33.33%, but at 26.42 versus 29.73 MiB/s and higher RSS than four-way. Kept four-way. [Four-way](results/redesign/4way-wide-dev.md) · [Eight-way](results/redesign/8way-dev.md) |
+| Two MiB window | Saved 149,255 bytes over the assembled 1 MiB trial on six files. Encoding fell from 34.35 to 33.56 MiB/s. Encoder and decoder RSS rose by 1.0 and 1.1 MiB. Kept a 1 MiB maximum. [Measurements](results/redesign/wide2-dev.md) |
+| Fixed token per match and separate escape lane | Looked simpler in the executor, but added 252,360 bytes and reduced decode throughput in the paired trial. The combined layout with split refill lanes also increased size and reduced measured throughput. Rejected. [Grouped](results/redesign/grouped-dev.md) · [Combined](results/redesign/combined-dev.md) |
+| Independently refillable word rANS | Separate refill cursors removed inter-state input dependence. Headers and independent padding increased storage from 33.731% to 33.749%. The early decode increase was small and timings overlapped other development work. Kept the shared refill stream. [Measurements](results/redesign/split-dev.md) |
+| Table-driven ANS | A 12-bit state table and packed reverse bitstream stored essentially the same number of bytes and reduced both measured throughputs. Rejected. [Measurements](results/redesign/table-dev.md) |
+| Distance prefix alphabet | Folding three top distance bits into the class alphabet saved 7,750 bytes across roughly 42 MB of stored output, with lower speed in both directions. Rejected. [Measurements](results/redesign/prefix-dev.md) |
+| Dense model descriptor and table precision | A presence bitmap with 12-bit frequency precision saved 124,174 bytes at similar measured rates. The 10-bit alternative increased size relative to the control. Kept 12-bit precision and compact descriptors. [12-bit](results/redesign/model12-dev.md) · [10-bit](results/redesign/model10-dev.md) |
+| Reuse position keys | Reused both hash keys between lookup and insertion. On full Silesia it preserved the exact 62,501,833 stored bytes and improved the paired intermediate timings from 36.24 and 211.71 MiB/s to 38.27 and 220.20 MiB/s. Kept. [Measurements](results/redesign/keyreuse-silesia.md) |
+| Fingerprinted buckets | Pack an 11-bit fingerprint and a 21-bit modular position into the same 32-bit slot. On six files the archives differed by one byte and the fixed-pair encode rate rose from 31.48 to 35.01 MiB/s at equal peak RSS. Every accepted candidate still passes exact byte comparison. [Measurements](results/redesign/fingerprint-dev.md) |
+| High-entropy screening | Sample both the current block and existing history before bypassing matching. Preserve sparse index entries for screened raw data. The seven-file sample stored exactly the same 1,130,605 bytes, with encoding at 27.03 versus 18.19 MiB/s. The mode is disabled by full search. [Measurements](results/redesign/screen-dev.md) |
+| Parallel refill decisions | Derive four flags from the bounded rANS states and use prefix sums to select words from the shared refill load. This isolates the new hypothesis from the earlier trial that shifted a single input word through serial mask selection. The three alternating in-memory medians were 120.85 ms for the new loop and 126.95 ms for the control loop, with unchanged allocations and wire bytes. [Samples](results/redesign/refill-ablation.txt) |
+
+The selected format keeps four dictionary lanes, shared-refill word rANS, and bounded raw output for incompressible data. Structuring commands differently and replacing rANS did not improve the tested trade-offs. The format simplifies to one compact command path. Version 2 intentionally has a new model syntax. [Wire specification](FORMAT.md)
+
+## Integrity measurements
+
+A 256 KiB microbenchmark measured median CRC-32C time of 10.99 µs and SHA-256 time of 163.64 µs on the evaluation host. This isolates the two primitives from copies and parsing. The paired Padat timings use equivalent integrity in both revisions. The external reference results use their normal codec checks and the same out-of-band byte comparison and SHA-256. The latter validation runs outside the timed process. [Checksum microbenchmark](results/redesign/integrity.txt) · [Verification boundary](SECURITY.md)
+
+## Reproduce
+
+Use Go 1.25.5, Python 3 with Matplotlib for plots, and the reference CLI tools available on your system. The evaluation pinned one Linux CPU on an Intel Xeon Platinum 8573C. The benchmark-only Go reference pins klauspost/compress v1.18.2. The native Zstandard serial cases use one thread for all processing and cap decode workspace with `-M4MB`.
+
+```sh
+scripts/prepare-datasets.sh datasets
+scripts/generate-optimization-data.py datasets/telemetry
+scripts/reproduce-redesign.sh datasets results/redesign-local 2
+```
+
+Supply a CPU permitted by the process affinity mask. The scripts preserve per-file fingerprints and individual samples. Synthetic data regenerated with system tools and cryptographically random files can have different fingerprints. Use matching fingerprints when comparing exact archive sizes across studies.
+
+To reproduce the encode and decode profiles independently, build the test binary, concatenate `dickens`, `mr`, `sao`, and `xml` into one file, encode it once, and run the two in-memory benchmarks. See the commands in the [profiling guide](OPTIMIZATION.md#independent-profiles). Build the paired control from the frozen source archive linked above.
+
+## Selection and limits
+
+The first assembled version 2 trial stored 62,501,833 bytes at 35.03 MiB/s encoding and 238.20 MiB/s decoding. Brotli dominated that configuration in the measured five dimensions. The final refinements traded 7,591 additional bytes for faster encoding and decoding in the two full runs. Those runs had separate paired controls. The per-feature paired ablations above isolate the changes more directly. [Initial version 2](results/redesign/initial-v2-silesia.md) · [Selected implementation](results/redesign/selected-silesia.md)
+
+The final mode is on the measured Silesia frontier across stored bytes, encode time, decode time, and both RSS peaks. Constrained serial Zstandard 8 encoded and decoded faster and used less peak encoding RSS. Padat's archive was 168,489 bytes smaller. Brotli's archive was 260,516 bytes smaller and it decoded faster at a smaller RSS, with lower encoding throughput in this run. The small differences make Padat's place sensitive to codec settings and timing variation. On individual Silesia files Padat is on the five-dimensional frontier for `dickens`, `mr`, `sao`, `webster`, and `x-ray`. The comparative gains on numerical data depend on whether byte-plane prediction applies. [Per-file frontier](results/redesign/selected-silesia-per-file.md)
+
+The configured memory budget governs worker admission. The default balanced planning estimate for a single worker is 22 MiB, including 2.5 MiB of shared index storage. This estimate includes worst-case working buffers. Measured process peaks depend on the input, Go heap behavior, and the launcher. Decoding retains at most 1 MiB of verified history, in addition to bounded framing and lane storage.
+
+The environment supplied no native ARM64 machine or hardware performance-counter tooling. ARM64 and 386 were verified under emulation for correctness and archive determinism. Native Go machine-word operations and the standard library's available checksum dispatch are used. No SIMD-specific performance claims are made. [Test and portability log](results/redesign/selected-verification.txt)
+
+The final sample profile spends 56.0% of encoding CPU in match lookup and 14.1% in persistent index insertion. Encoder allocation traffic fell from a 15.58 MB median to 11.56 MB per 32.8 MB sample. Median decode allocation traffic rose from 2.68 MB to 2.74 MB. Dictionary execution accounts for 75.6% of decoder CPU inclusively, including 23.4% for word rANS. SHA-256 costs 17.3%, checked match copying 11.9% inclusive, and the distance-bit reader 8.5% inclusive. The final in-memory decode median was slower than the earlier mixed-sample control despite the faster full Silesia CLI measurement. The offset reader and checked copy paths remain candidates for improving both outcomes. [Encode CPU and allocation profiles](results/redesign/selected-EncodeCorpus.txt) · [Decode CPU and allocation profiles](results/redesign/selected-DecodeArchive.txt) · [Compiler bounds-check diagnostics](results/redesign/selected-bounds-checks.txt)
+
+The 2 GiB mixed stream retained the same 268,655,628 stored bytes as the initial version 2 trial. Encoding time fell from 21.90 s to 8.85 s in these single-run pipe measurements. Worker count scaling was unfavorable on this mixed stream. Match discovery is ordered, so additional workers only parallelize the smaller post-parse part of the pipeline. [Initial stream](results/redesign/initial-v2-stream2048.json) · [Final stream](results/redesign/selected-stream2048.json) · [Scaling trials](results/redesign/selected-workers.json)

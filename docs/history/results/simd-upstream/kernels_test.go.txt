@@ -1,0 +1,118 @@
+package padat
+
+import (
+	"bytes"
+	"crypto/sha256"
+	"os"
+	"testing"
+)
+
+var studyDigest [32]byte
+var studyByte byte
+var studyMatch lzMatch
+
+//go:noinline
+func studyScalarFill(data []byte) {
+	x := uint32(17)
+	for i := range data {
+		x = 1664525*x + 1013904223
+		data[i] = byte(x >> 24)
+	}
+}
+
+func BenchmarkStudySHA(b *testing.B) {
+	for _, fill := range []bool{false, true} {
+		name := "SHA256"
+		if fill {
+			name = "ScalarFillThenSHA256"
+		}
+		b.Run(name, func(b *testing.B) {
+			data := make([]byte, 64<<20)
+			studyScalarFill(data)
+			want := sha256.Sum256(data)
+			b.ReportAllocs()
+			b.SetBytes(int64(len(data)))
+			for b.Loop() {
+				if fill {
+					studyScalarFill(data)
+				}
+				studyDigest = sha256.Sum256(data)
+			}
+			if studyDigest != want {
+				b.Fatal("SHA-256 changed")
+			}
+		})
+	}
+}
+
+func BenchmarkStudyBucket(b *testing.B) {
+	for _, hits := range []bool{false, true} {
+		name := "Reject"
+		if hits {
+			name = "Verify"
+		}
+		b.Run(name, func(b *testing.B) {
+			data := bytes.Repeat([]byte("id=17; field=pressure; zone=north; "), 2048)
+			index := onlineIndex{
+				short: make([][onlineWays]uint32, 1<<onlineBucketBits),
+				long:  make([]uint32, 1<<onlineBucketBits),
+			}
+			at := len(data) / 2
+			key, long := onlineKeys(data[at:])
+			if hits {
+				for d := 4; d >= 1; d-- {
+					prior := at - d*len("id=17; field=pressure; zone=north; ")
+					index.put(key, long, uint64(prior))
+				}
+			} else {
+				// Populate plausible positions with nonmatching fingerprints.
+				rejected := (key ^ 1) << onlinePositionBits
+				index.short[key>>(32-onlineBucketBits)] = [onlineWays]uint32{
+					rejected | uint32(at-17), rejected | uint32(at-31),
+					rejected | uint32(at-43), rejected | uint32(at-63),
+				}
+			}
+			cfg := parseOptions{window: at, depth: onlineWays + 1, maxLength: 96}
+			b.ReportAllocs()
+			for b.Loop() {
+				studyMatch = index.lookup(data, at, 0, cfg, 4, key, long)
+			}
+			if (studyMatch.length > 0) != hits {
+				b.Fatal("unexpected lookup result")
+			}
+		})
+	}
+}
+
+func BenchmarkStudyWordANS(b *testing.B) {
+	var original []byte
+	if path := os.Getenv("PADAT_STUDY_ORIGINAL"); path != "" {
+		var err error
+		original, err = os.ReadFile(path)
+		if err != nil {
+			b.Fatal(err)
+		}
+	} else {
+		original = bytes.Repeat([]byte("repeated field literals and a variety of symbols\n"), 2048)
+	}
+	if len(original) > 256<<10 {
+		original = original[:256<<10]
+	}
+	m := makeModel(original)
+	states, lane := encodeANSFour(original, &m, nil, true)
+	out := make([]byte, len(original))
+	table := m.transitions()
+	if !decodeWordANS(out, lane, &table, states) || !bytes.Equal(out, original) {
+		b.Fatal("rANS lane round trip failed")
+	}
+	b.SetBytes(int64(len(original)))
+	b.ReportAllocs()
+	for b.Loop() {
+		if !decodeWordANS(out, lane, &table, states) {
+			b.Fatal("rANS lane rejected")
+		}
+	}
+	if !bytes.Equal(out, original) {
+		b.Fatal("rANS output changed")
+	}
+}

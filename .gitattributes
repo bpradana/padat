@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+# Keep the original line endings in archived results and serialized CSV.
+docs/history/** -text -whitespace
+*.csv -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Unified-diff context and additions retain their significant whitespace.
+*.patch -text -whitespace

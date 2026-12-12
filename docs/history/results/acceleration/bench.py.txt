@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Measure Padat binaries with retained archive hashes and exact restoration."""
+import argparse
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+
+
+def counters(folder):
+    folder.mkdir(parents=True, exist_ok=True)
+    for width, step in [(4, 0x7EB4A759), (8, 0x6D7F227CE684F12B)]:
+        pack = struct.Struct("<" + ("I" if width == 4 else "Q") * 32768)
+        mask = (1 << (8 * width)) - 1
+        with (folder / f"counter-u{8*width}.bin").open("wb") as case:
+            for start in range(0, (8 << 20) // width, 32768):
+                case.write(pack.pack(*((0x40061101 + i * step) & mask
+                                       for i in range(start, start + 32768))))
+
+
+def sha(path):
+    with path.open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def run(args, cases, builds, scratch):
+    env = dict(os.environ, GOMAXPROCS="1", GODEBUG="")
+    archive, restored = scratch / "test.pdt", scratch / "restored"
+    columns = ["path", "strategy", "build", "trial", "input_bytes", "archive_bytes", "archive_sha256",
+               "input_sha256", "phase", "wall_s", "user_s", "system_s", "peak_rss_kib"]
+
+    def timed(*command):
+        return json.loads(subprocess.check_output(
+            ["taskset", "-c", str(args.cpu), args.timer, *command], env=env))
+
+    with args.out.open("w", newline="") as output:
+        writer = csv.DictWriter(output, fieldnames=columns)
+        writer.writeheader()
+        for index, (path, strategy) in enumerate(cases):
+            source_size = path.stat().st_size
+            source_hash = sha(path)
+            for trial in range(args.repeat):
+                shift = (index + trial) % len(builds)
+                for name, exe in builds[shift:] + builds[:shift]:
+                    options = ["--mode", "balanced", "--workers", "1", "--seed", "42"]
+                    if strategy == "planes":
+                        options += ["--strategy", "planes"]
+                    enc = timed(exe, "compress", path, "-o", archive, *options)
+                    dec = timed(exe, "decompress", archive, "-o", restored,
+                                "--max-output", str(max(1, source_size)))
+                    subprocess.run(["cmp", "--", path, restored], check=True)
+                    if sha(restored) != source_hash:
+                        raise RuntimeError(f"SHA-256 mismatch for {path}")
+                    archive_size, archive_hash = archive.stat().st_size, sha(archive)
+                    for phase, measurement in (("encode", enc), ("decode", dec)):
+                        writer.writerow(dict(path=str(path), strategy=strategy, build=name,
+                                             trial=trial+1, input_bytes=source_size,
+                                             archive_bytes=archive_size, archive_sha256=archive_hash,
+                                             input_sha256=source_hash, phase=phase, **measurement))
+                    output.flush()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("phase", choices=["kernels", "corpus"])
+    parser.add_argument("--silesia", type=Path, required=True)
+    parser.add_argument("--heldout", type=Path, required=True)
+    parser.add_argument("--timer", type=Path, required=True)
+    parser.add_argument("--cpu", type=int, required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--repeat", type=int, required=True)
+    parser.add_argument("--build", action="append", required=True, metavar="LABEL=PATH")
+    args = parser.parse_args()
+    if args.repeat < 1 or args.cpu not in os.sched_getaffinity(0):
+        parser.error("use a positive repeat count and a CPU in the local affinity mask")
+    builds = [(item.split("=", 1)[0], Path(item.split("=", 1)[1]).resolve()) for item in args.build]
+    with tempfile.TemporaryDirectory(prefix="padat-accel-") as directory:
+        scratch = Path(directory)
+        if args.phase == "kernels":
+            fixtures = scratch / "fixtures"
+            counters(fixtures)
+            cases = [(p, "balanced") for p in sorted(fixtures.iterdir())]
+            cases += [(args.silesia / "mr", "planes"), (args.silesia / "sao", "planes"),
+                      (args.heldout / "telemetry/float32.bin", "planes")]
+        else:
+            cases = [(p, "balanced") for root in (args.silesia, args.heldout)
+                     for p in sorted(root.rglob("*")) if p.is_file() and not p.name.startswith(".")]
+        run(args, cases, builds, scratch)
+
+
+if __name__ == "__main__":
+    main()

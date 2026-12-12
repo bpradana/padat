@@ -1,0 +1,53 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkDecodeArchive 	      14	 154925672 ns/op	 267.60 MB/s	 1901809 B/op	     347 allocs/op
+PASS
+File: dec7-flag.test
+Build ID: 31b0f5e02113d5c7cb6cb01e364f9ec778f4b672
+Type: cpu
+Time: 2026-12-11 10:31:04 UTC
+Duration: 2.34s, Total samples = 2.32s (99.16%)
+Showing nodes accounting for 2.27s, 97.84% of 2.32s total
+Dropped 26 nodes (cum <= 0.01s)
+      flat  flat%   sum%        cum   cum%
+     0.50s 21.55% 21.55%      1.85s 79.74%  padat.(*decodeWorkspace).decodeLZ
+     0.38s 16.38% 37.93%      0.38s 16.38%  crypto/internal/fips140/sha256.blockSHANI
+     0.32s 13.79% 51.72%      0.42s 18.10%  padat.copyMatch (inline)
+     0.31s 13.36% 65.09%      0.31s 13.36%  padat.(*bitLane).get
+     0.20s  8.62% 73.71%      0.26s 11.21%  padat.decodeWordANS
+     0.15s  6.47% 80.17%      0.21s  9.05%  padat.takePackedCommand
+     0.15s  6.47% 86.64%      0.15s  6.47%  runtime.memmove
+     0.05s  2.16% 88.79%      0.05s  2.16%  padat.(*recentOffsets).push (inline)
+     0.05s  2.16% 90.95%      0.05s  2.16%  padat.ansAdvance (inline)
+     0.04s  1.72% 92.67%      0.04s  1.72%  hash/crc32.castagnoliSSE42Triple
+     0.03s  1.29% 93.97%      0.03s  1.29%  padat.(*cursor).byte (inline)
+     0.03s  1.29% 95.26%      0.03s  1.29%  padat.(*cursor).u
+     0.02s  0.86% 96.12%      0.02s  0.86%  encoding/binary.littleEndian.Uint64 (inline)
+     0.02s  0.86% 96.98%      0.02s  0.86%  internal/runtime/syscall/linux.Syscall6
+     0.02s  0.86% 97.84%      0.02s  0.86%  runtime.asyncPreempt
+         0     0% 97.84%      0.38s 16.38%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 97.84%      0.38s 16.38%  crypto/internal/fips140/sha256.block
+         0     0% 97.84%      0.04s  1.72%  hash/crc32.Checksum (inline)
+         0     0% 97.84%      0.04s  1.72%  hash/crc32.Update (inline)
+         0     0% 97.84%      0.04s  1.72%  hash/crc32.archUpdateCastagnoli
+         0     0% 97.84%      0.04s  1.72%  hash/crc32.update
+         0     0% 97.84%      0.02s  0.86%  internal/poll.(*FD).Read
+         0     0% 97.84%      0.02s  0.86%  internal/poll.ignoringEINTRIO (inline)
+         0     0% 97.84%      0.02s  0.86%  os.(*File).Read
+         0     0% 97.84%      0.02s  0.86%  os.(*File).read (inline)
+         0     0% 97.84%      0.02s  0.86%  os.ReadFile
+         0     0% 97.84%      0.02s  0.86%  os.readFileContents
+         0     0% 97.84%      2.31s 99.57%  padat.BenchmarkDecodeArchive
+         0     0% 97.84%      2.15s 92.67%  padat.Decompress (inline)
+         0     0% 97.84%      0.15s  6.47%  padat.Inspect (inline)
+         0     0% 97.84%      0.27s 11.64%  padat.decodeANSFour
+         0     0% 97.84%      2.30s 99.14%  padat.readContainer
+         0     0% 97.84%      0.27s 11.64%  padat.sectionInto
+         0     0% 97.84%      0.02s  0.86%  syscall.RawSyscall6
+         0     0% 97.84%      0.02s  0.86%  syscall.Read (inline)
+         0     0% 97.84%      0.02s  0.86%  syscall.Syscall
+         0     0% 97.84%      0.02s  0.86%  syscall.read
+         0     0% 97.84%      2.31s 99.57%  testing.(*B).run1.func1
+         0     0% 97.84%      2.31s 99.57%  testing.(*B).runN

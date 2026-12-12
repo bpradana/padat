@@ -1,0 +1,18 @@
+patching file online.go
+patching file online.go
+ok  	padat	1.132s
+ok  	padat/cmd/padat	0.041s
+?   	padat/cmd/padat-datasets	[no test files]
+ok  	padat/internal/bench	0.004s
+/tmp/padat-upstream-check/study/bin/dec10-bucket-fingerprint-only: go1.28-devel_87163380 Wed Dec 9 19:10:11 2026 -0800 X:simd
+	path	padat/cmd/padat
+	mod	padat	(devel)	
+	build	-buildmode=exe
+	build	-compiler=gc
+	build	-trimpath=true
+	build	DefaultGODEBUG=cryptocustomrand=1,httpservecontentmaxranges=1,httptransportcancelrequest=1,netmarshal=0,tlsechgrease=0,tlssecpmlkem=0,tlssigalgscert=1,tlsupki=0,tracebacklabels=0,urlstrictcolons=0,x509sslcertoverrideplatform=0
+	build	CGO_ENABLED=0
+	build	GOARCH=amd64
+	build	GOEXPERIMENT=simd
+	build	GOOS=linux
+	build	GOAMD64=v1

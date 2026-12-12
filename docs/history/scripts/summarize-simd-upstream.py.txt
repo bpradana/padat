@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Summarize complete trial cells from Padat's raw SIMD benchmark data."""
+from collections import defaultdict
+import json
+from pathlib import Path
+from statistics import median
+import sys
+
+
+def load(path):
+    if path.exists():
+        return [json.loads(line) for line in path.read_text().splitlines()]
+
+
+def groups(rows, *fields):
+    result = defaultdict(list)
+    for row in rows:
+        result[tuple(row[field] for field in fields)].append(row)
+    return result
+
+
+def webster(rows):
+    print("## Fixed Webster archive\n")
+    print("| Toolchain | Build | Runtime setting | Trials | Median wall, s | Range, s | MiB/s | Median RSS, MiB |")
+    print("|---|---|---|---:|---:|---:|---:|---:|")
+    for (tool, build, diagnostic), trials in sorted(groups(
+            rows, "toolchain", "variant", "diagnostic").items()):
+        values = [r["wall_s"] for r in trials]
+        rate = trials[0]["original_bytes"] / 2**20 / median(values)
+        rss = median(r["peak_rss_kib"] for r in trials) / 1024
+        print(f"| {tool} | {build} | {diagnostic} | {len(trials)} | {median(values):.3f} | "
+              f"{min(values):.3f}–{max(values):.3f} | {rate:.2f} | {rss:.2f} |")
+    print()
+
+
+def corpus(name, rows):
+    print(f"## {name}\n")
+    files = {row["file"] for row in rows}
+    print("| Toolchain | Build | Files with ≥5 trials | Stored ratio | Encode MiB/s | Decode MiB/s | Max median RSS enc/dec, MiB |")
+    print("|---|---|---:|---:|---:|---:|---:|")
+    for (tool, build), subset in sorted(groups(rows, "toolchain", "variant").items()):
+        per_file = groups(subset, "file", "phase")
+        completed = {file for file in files if
+                     min(len(per_file.get((file, phase), [])) for phase in ("compress", "decompress")) >= 5}
+        if not completed:
+            continue
+        for report in ("compress", "decompress"):
+            cell = [per_file[(file, report)] for file in sorted(completed)]
+            size = sum(t[0]["original_bytes"] for t in cell)
+            stored = sum(t[0]["archive_bytes"] for t in cell)
+            wall = sum(median(r["wall_s"] for r in t) for t in cell)
+            rss = max(median(r["peak_rss_kib"] for r in t) for t in cell) / 1024
+            if report == "compress":
+                enc, enc_rss = size / 2**20 / wall, rss
+            else:
+                dec, dec_rss = size / 2**20 / wall, rss
+        print(f"| {tool} | {build} | {len(completed)}/{len(files)} | {stored / size:.2%} | "
+              f"{enc:.2f} | {dec:.2f} | {enc_rss:.2f}/{dec_rss:.2f} |")
+    print()
+    reference = [r for r in rows if r["variant"] == "default" and r["phase"] == "compress"]
+    changed = []
+    for (file,), trials in sorted(groups(reference, "file").items()):
+        variants = {r["toolchain"]: (r["archive_bytes"], r["archive_sha256"]) for r in trials}
+        if len(set(variants.values())) > 1:
+            changed.append((file, variants))
+    if changed:
+        print("Archive hashes differed across default toolchain builds for these inputs:\n")
+        for file, variants in changed:
+            print(f"- `{file}`")
+            for tool, (size, digest) in sorted(variants.items()):
+                print(f"  - {tool}: {size} bytes, `{digest}`")
+        print()
+
+
+def micro(rows):
+    print("## In-memory tests\n")
+    print("| Toolchain | Build | Benchmark | Trials | Median ns/op | Range ns/op |")
+    print("|---|---|---|---:|---:|---:|")
+    for (tool, build, name), trials in sorted(groups(rows, "toolchain", "variant", "file").items()):
+        ns = [r["ns/op"] for r in trials]
+        print(f"| {tool} | {build} | {name.removeprefix('BenchmarkStudy')} | {len(trials)} | "
+              f"{median(ns):.1f} | {min(ns):.1f}–{max(ns):.1f} |")
+    print()
+
+
+def main(root):
+    print("# SIMD upstream raw-sample summaries\n")
+    print("Corpus rows aggregate per-file median elapsed times. Files with fewer than five "
+          "trials in either direction are excluded from that row. See the research report for expected corpus sizes.\n")
+    if rows := load(root / "webster.jsonl"):
+        webster(rows)
+    for path in sorted(root.glob("corpus-*.jsonl")):
+        if rows := load(path):
+            corpus(path.stem.removeprefix("corpus-"), rows)
+    if rows := load(root / "micro.jsonl"):
+        micro(rows)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]))

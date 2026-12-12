@@ -1,0 +1,35 @@
+goos: linux
+goarch: amd64
+pkg: padat
+cpu: INTEL(R) XEON(R) PLATINUM 8573C
+BenchmarkRestorePlanes/2/raw         	    1128	    153572 ns/op	1706.98 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/raw         	    1230	    154535 ns/op	1696.35 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/raw         	    1189	    151206 ns/op	1733.69 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/raw         	    1104	    154321 ns/op	1698.69 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/raw         	    1165	    152190 ns/op	1722.48 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/delta       	    1702	    104864 ns/op	2499.85 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/delta       	    1592	    112492 ns/op	2330.33 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/delta       	    1707	    124514 ns/op	2105.33 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/delta       	    1722	    116476 ns/op	2250.63 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/2/delta       	    1749	    118184 ns/op	2218.10 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/raw         	    1194	    148377 ns/op	1766.74 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/raw         	    1176	    154772 ns/op	1693.75 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/raw         	    1212	    148503 ns/op	1765.24 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/raw         	    1113	    148127 ns/op	1769.73 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/raw         	    1071	    155643 ns/op	1684.27 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/delta       	    1633	    113422 ns/op	2311.22 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/delta       	    1680	    106888 ns/op	2452.50 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/delta       	    1789	    107619 ns/op	2435.84 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/delta       	    1748	    106193 ns/op	2468.56 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/4/delta       	    1680	    115252 ns/op	2274.54 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/raw         	    1198	    148286 ns/op	1767.83 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/raw         	    1256	    146155 ns/op	1793.61 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/raw         	    1243	    154112 ns/op	1701.00 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/raw         	    1196	    146022 ns/op	1795.24 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/raw         	    1176	    147939 ns/op	1771.97 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/delta       	    1768	    106247 ns/op	2467.31 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/delta       	    1708	    106857 ns/op	2453.22 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/delta       	    1646	    112789 ns/op	2324.20 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/delta       	    1754	    115894 ns/op	2261.93 MB/s	       0 B/op	       0 allocs/op
+BenchmarkRestorePlanes/8/delta       	    1774	    107263 ns/op	2443.94 MB/s	       0 B/op	       0 allocs/op
+PASS

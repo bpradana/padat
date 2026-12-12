@@ -1,0 +1,104 @@
+  584b62:	c5 f5 d4 c8          	vpaddq %ymm0,%ymm1,%ymm1
+  584bce:	c5 f5 74 12          	vpcmpeqb (%rdx),%ymm1,%ymm2
+  584be2:	c5 f8 77             	vzeroupper
+  584bea:	c5 f8 77             	vzeroupper
+  584c3d:	c5 f5 fe c8          	vpaddd %ymm0,%ymm1,%ymm1
+  584ca6:	c5 f5 74 12          	vpcmpeqb (%rdx),%ymm1,%ymm2
+  584cba:	c5 f8 77             	vzeroupper
+  584cc2:	c5 f8 77             	vzeroupper
+  575a27:	c4 e2 79 00 0d 80 cc 	vpshufb 0x1ecc80(%rip),%xmm0,%xmm1        # 7626b0 <padat.planeShift1>
+  575a30:	c5 f9 fc c9          	vpaddb %xmm1,%xmm0,%xmm1
+  575a34:	c4 e2 71 00 15 83 cc 	vpshufb 0x1ecc83(%rip),%xmm1,%xmm2        # 7626c0 <padat.planeShift2>
+  575a3d:	c5 e9 fc c9          	vpaddb %xmm1,%xmm2,%xmm1
+  575a41:	c4 e2 71 00 15 86 cc 	vpshufb 0x1ecc86(%rip),%xmm1,%xmm2        # 7626d0 <padat.planeShift4>
+  575a4a:	c5 e9 fc c9          	vpaddb %xmm1,%xmm2,%xmm1
+  575a4e:	c4 e2 71 00 15 89 cc 	vpshufb 0x1ecc89(%rip),%xmm1,%xmm2        # 7626e0 <padat.planeShift8>
+  575a57:	c5 e9 fc c9          	vpaddb %xmm1,%xmm2,%xmm1
+  575a6a:	c5 e9 fc c1          	vpaddb %xmm1,%xmm2,%xmm0
+  575abc:	c4 e2 71 00 15 eb cb 	vpshufb 0x1ecbeb(%rip),%xmm1,%xmm2        # 7626b0 <padat.planeShift1>
+  575ac5:	c5 f1 fc d2          	vpaddb %xmm2,%xmm1,%xmm2
+  575ac9:	c4 e2 69 00 1d ee cb 	vpshufb 0x1ecbee(%rip),%xmm2,%xmm3        # 7626c0 <padat.planeShift2>
+  575ad2:	c5 e1 fc d2          	vpaddb %xmm2,%xmm3,%xmm2
+  575ad6:	c4 e2 69 00 1d f1 cb 	vpshufb 0x1ecbf1(%rip),%xmm2,%xmm3        # 7626d0 <padat.planeShift4>
+  575adf:	c5 e1 fc d2          	vpaddb %xmm2,%xmm3,%xmm2
+  575ae3:	c4 e2 69 00 1d f4 cb 	vpshufb 0x1ecbf4(%rip),%xmm2,%xmm3        # 7626e0 <padat.planeShift8>
+  575aec:	c5 e1 fc d2          	vpaddb %xmm2,%xmm3,%xmm2
+  575aff:	c5 e1 fc ca          	vpaddb %xmm2,%xmm3,%xmm1
+  575b0d:	c5 f9 60 d1          	vpunpcklbw %xmm1,%xmm0,%xmm2
+  575b11:	c5 f9 68 c1          	vpunpckhbw %xmm1,%xmm0,%xmm0
+  575b9d:	c4 e2 71 00 1d 0a cb 	vpshufb 0x1ecb0a(%rip),%xmm1,%xmm3        # 7626b0 <padat.planeShift1>
+  575ba6:	c5 f1 fc db          	vpaddb %xmm3,%xmm1,%xmm3
+  575baa:	c4 e2 61 00 25 0d cb 	vpshufb 0x1ecb0d(%rip),%xmm3,%xmm4        # 7626c0 <padat.planeShift2>
+  575bb3:	c5 d9 fc db          	vpaddb %xmm3,%xmm4,%xmm3
+  575bb7:	c4 e2 61 00 25 10 cb 	vpshufb 0x1ecb10(%rip),%xmm3,%xmm4        # 7626d0 <padat.planeShift4>
+  575bc0:	c5 d9 fc db          	vpaddb %xmm3,%xmm4,%xmm3
+  575bc4:	c4 e2 61 00 25 13 cb 	vpshufb 0x1ecb13(%rip),%xmm3,%xmm4        # 7626e0 <padat.planeShift8>
+  575bcd:	c5 d9 fc db          	vpaddb %xmm3,%xmm4,%xmm3
+  575be0:	c5 d9 fc cb          	vpaddb %xmm3,%xmm4,%xmm1
+  575c36:	c4 e2 61 00 25 71 ca 	vpshufb 0x1eca71(%rip),%xmm3,%xmm4        # 7626b0 <padat.planeShift1>
+  575c3f:	c5 e1 fc e4          	vpaddb %xmm4,%xmm3,%xmm4
+  575c43:	c4 e2 59 00 2d 74 ca 	vpshufb 0x1eca74(%rip),%xmm4,%xmm5        # 7626c0 <padat.planeShift2>
+  575c4c:	c5 d1 fc e4          	vpaddb %xmm4,%xmm5,%xmm4
+  575c50:	c4 e2 59 00 2d 77 ca 	vpshufb 0x1eca77(%rip),%xmm4,%xmm5        # 7626d0 <padat.planeShift4>
+  575c59:	c5 d1 fc e4          	vpaddb %xmm4,%xmm5,%xmm4
+  575c5d:	c4 e2 59 00 2d 7a ca 	vpshufb 0x1eca7a(%rip),%xmm4,%xmm5        # 7626e0 <padat.planeShift8>
+  575c66:	c5 d1 fc e4          	vpaddb %xmm4,%xmm5,%xmm4
+  575c79:	c5 d1 fc dc          	vpaddb %xmm4,%xmm5,%xmm3
+  575c87:	c5 f1 60 e3          	vpunpcklbw %xmm3,%xmm1,%xmm4
+  575c8b:	c5 f1 68 cb          	vpunpckhbw %xmm3,%xmm1,%xmm1
+  575c8f:	c5 e9 61 dc          	vpunpcklwd %xmm4,%xmm2,%xmm3
+  575c93:	c5 e9 69 d4          	vpunpckhwd %xmm4,%xmm2,%xmm2
+  575c97:	c5 f9 61 e1          	vpunpcklwd %xmm1,%xmm0,%xmm4
+  575c9b:	c5 f9 69 c1          	vpunpckhwd %xmm1,%xmm0,%xmm0
+  575d86:	c4 e2 71 00 2d 21 c9 	vpshufb 0x1ec921(%rip),%xmm1,%xmm5        # 7626b0 <padat.planeShift1>
+  575d8f:	c5 f1 fc ed          	vpaddb %xmm5,%xmm1,%xmm5
+  575d93:	c4 e2 51 00 35 24 c9 	vpshufb 0x1ec924(%rip),%xmm5,%xmm6        # 7626c0 <padat.planeShift2>
+  575d9c:	c5 c9 fc ed          	vpaddb %xmm5,%xmm6,%xmm5
+  575da0:	c4 e2 51 00 35 27 c9 	vpshufb 0x1ec927(%rip),%xmm5,%xmm6        # 7626d0 <padat.planeShift4>
+  575da9:	c5 c9 fc ed          	vpaddb %xmm5,%xmm6,%xmm5
+  575dad:	c4 e2 51 00 35 2a c9 	vpshufb 0x1ec92a(%rip),%xmm5,%xmm6        # 7626e0 <padat.planeShift8>
+  575db6:	c5 c9 fc ed          	vpaddb %xmm5,%xmm6,%xmm5
+  575dc9:	c5 c9 fc cd          	vpaddb %xmm5,%xmm6,%xmm1
+  575e22:	c4 e2 51 00 35 85 c8 	vpshufb 0x1ec885(%rip),%xmm5,%xmm6        # 7626b0 <padat.planeShift1>
+  575e2b:	c5 d1 fc f6          	vpaddb %xmm6,%xmm5,%xmm6
+  575e2f:	c4 e2 49 00 3d 88 c8 	vpshufb 0x1ec888(%rip),%xmm6,%xmm7        # 7626c0 <padat.planeShift2>
+  575e38:	c5 c1 fc f6          	vpaddb %xmm6,%xmm7,%xmm6
+  575e3c:	c4 e2 49 00 3d 8b c8 	vpshufb 0x1ec88b(%rip),%xmm6,%xmm7        # 7626d0 <padat.planeShift4>
+  575e45:	c5 c1 fc f6          	vpaddb %xmm6,%xmm7,%xmm6
+  575e49:	c4 e2 49 00 3d 8e c8 	vpshufb 0x1ec88e(%rip),%xmm6,%xmm7        # 7626e0 <padat.planeShift8>
+  575e52:	c5 c1 fc f6          	vpaddb %xmm6,%xmm7,%xmm6
+  575e65:	c5 c1 fc ee          	vpaddb %xmm6,%xmm7,%xmm5
+  575ec3:	c4 e2 49 00 3d e4 c7 	vpshufb 0x1ec7e4(%rip),%xmm6,%xmm7        # 7626b0 <padat.planeShift1>
+  575ecc:	c5 c9 fc ff          	vpaddb %xmm7,%xmm6,%xmm7
+  575ed0:	c4 62 41 00 05 e7 c7 	vpshufb 0x1ec7e7(%rip),%xmm7,%xmm8        # 7626c0 <padat.planeShift2>
+  575ed9:	c5 b9 fc ff          	vpaddb %xmm7,%xmm8,%xmm7
+  575edd:	c4 62 41 00 05 ea c7 	vpshufb 0x1ec7ea(%rip),%xmm7,%xmm8        # 7626d0 <padat.planeShift4>
+  575ee6:	c5 b9 fc ff          	vpaddb %xmm7,%xmm8,%xmm7
+  575eea:	c4 62 41 00 05 ed c7 	vpshufb 0x1ec7ed(%rip),%xmm7,%xmm8        # 7626e0 <padat.planeShift8>
+  575ef3:	c5 b9 fc ff          	vpaddb %xmm7,%xmm8,%xmm7
+  575f06:	c5 b9 fc f7          	vpaddb %xmm7,%xmm8,%xmm6
+  575f63:	c4 62 41 00 05 44 c7 	vpshufb 0x1ec744(%rip),%xmm7,%xmm8        # 7626b0 <padat.planeShift1>
+  575f6c:	c4 41 41 fc c0       	vpaddb %xmm8,%xmm7,%xmm8
+  575f71:	c4 62 39 00 0d 46 c7 	vpshufb 0x1ec746(%rip),%xmm8,%xmm9        # 7626c0 <padat.planeShift2>
+  575f7a:	c4 41 31 fc c0       	vpaddb %xmm8,%xmm9,%xmm8
+  575f7f:	c4 62 39 00 0d 48 c7 	vpshufb 0x1ec748(%rip),%xmm8,%xmm9        # 7626d0 <padat.planeShift4>
+  575f88:	c4 41 31 fc c0       	vpaddb %xmm8,%xmm9,%xmm8
+  575f8d:	c4 62 39 00 0d 4a c7 	vpshufb 0x1ec74a(%rip),%xmm8,%xmm9        # 7626e0 <padat.planeShift8>
+  575f96:	c4 41 31 fc c0       	vpaddb %xmm8,%xmm9,%xmm8
+  575faa:	c4 c1 31 fc f8       	vpaddb %xmm8,%xmm9,%xmm7
+  575fb9:	c5 71 60 c5          	vpunpcklbw %xmm5,%xmm1,%xmm8
+  575fbd:	c5 49 60 cf          	vpunpcklbw %xmm7,%xmm6,%xmm9
+  575fc1:	c5 f1 68 cd          	vpunpckhbw %xmm5,%xmm1,%xmm1
+  575fc5:	c5 c9 68 ef          	vpunpckhbw %xmm7,%xmm6,%xmm5
+  575fc9:	c4 c1 39 61 f1       	vpunpcklwd %xmm9,%xmm8,%xmm6
+  575fcf:	c4 c1 39 69 f9       	vpunpckhwd %xmm9,%xmm8,%xmm7
+  575fd4:	c5 71 61 c5          	vpunpcklwd %xmm5,%xmm1,%xmm8
+  575fd8:	c5 f1 69 cd          	vpunpckhwd %xmm5,%xmm1,%xmm1
+  575fdc:	c5 e1 62 ee          	vpunpckldq %xmm6,%xmm3,%xmm5
+  576001:	c5 e1 6a de          	vpunpckhdq %xmm6,%xmm3,%xmm3
+  576040:	c5 e9 62 df          	vpunpckldq %xmm7,%xmm2,%xmm3
+  576066:	c5 e9 6a d7          	vpunpckhdq %xmm7,%xmm2,%xmm2
+  5760a0:	c4 c1 59 62 d0       	vpunpckldq %xmm8,%xmm4,%xmm2
+  5760c7:	c4 c1 59 6a d0       	vpunpckhdq %xmm8,%xmm4,%xmm2
+  576100:	c5 f9 62 d1          	vpunpckldq %xmm1,%xmm0,%xmm2
+  576124:	c5 f9 6a c1          	vpunpckhdq %xmm1,%xmm0,%xmm0

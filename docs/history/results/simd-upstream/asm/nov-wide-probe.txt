@@ -1,0 +1,35 @@
+166 17
+
+/tmp/padat-upstream-check/nov-wide-probe:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000049c240 <main.wideThenScalar>:
+  49c240:	49 3b 66 10          	cmp    0x10(%r14),%rsp
+  49c244:	76 33                	jbe    49c279 <main.wideThenScalar+0x39>
+  49c246:	55                   	push   %rbp
+  49c247:	48 89 e5             	mov    %rsp,%rbp
+  49c24a:	48 83 ec 18          	sub    $0x18,%rsp
+  49c24e:	48 89 5c 24 30       	mov    %rbx,0x30(%rsp)
+  49c253:	ba 11 00 00 00       	mov    $0x11,%edx
+  49c258:	c5 f9 6e c2          	vmovd  %edx,%xmm0
+  49c25c:	c4 e2 7d 58 c0       	vpbroadcastd %xmm0,%ymm0
+  49c261:	c5 fd fe 00          	vpaddd (%rax),%ymm0,%ymm0
+  49c265:	c5 fe 7f 00          	vmovdqu %ymm0,(%rax)
+  49c269:	48 89 d8             	mov    %rbx,%rax
+  49c26c:	48 89 cb             	mov    %rcx,%rbx
+  49c26f:	48 89 f9             	mov    %rdi,%rcx
+  49c272:	e8 69 ff ff ff       	call   49c1e0 <main.scalar>
+  49c277:	c9                   	leave
+  49c278:	c3                   	ret
+  49c279:	48 89 44 24 08       	mov    %rax,0x8(%rsp)
+  49c27e:	48 89 5c 24 10       	mov    %rbx,0x10(%rsp)
+  49c283:	48 89 4c 24 18       	mov    %rcx,0x18(%rsp)
+  49c288:	48 89 7c 24 20       	mov    %rdi,0x20(%rsp)
+  49c28d:	e8 4e 35 fe ff       	call   47f7e0 <runtime.morestack_noctxt.abi0>
+  49c292:	48 8b 44 24 08       	mov    0x8(%rsp),%rax
+  49c297:	48 8b 5c 24 10       	mov    0x10(%rsp),%rbx
+  49c29c:	48 8b 4c 24 18       	mov    0x18(%rsp),%rcx
+  49c2a1:	48 8b 7c 24 20       	mov    0x20(%rsp),%rdi
+  49c2a6:	eb 98                	jmp    49c240 <main.wideThenScalar>

@@ -1,0 +1,22 @@
+--- interleaved.go
++++ interleaved.go
+@@ -218,13 +218,13 @@
+ 	i := 0
+ 	for ; i+4 <= len(out) && len(in) >= 8; i += 4 {
+ 		slots := state.And(stateMask)
+-		entries := [4]uint32{
+-			table[slots.GetElem(0)&(scale-1)], table[slots.GetElem(1)&(scale-1)],
+-			table[slots.GetElem(2)&(scale-1)], table[slots.GetElem(3)&(scale-1)],
+-		}
+-		model := archsimd.LoadUint32x4Array(&entries)
++		a := table[slots.GetElem(0)&(scale-1)]
++		b := table[slots.GetElem(1)&(scale-1)]
++		c := table[slots.GetElem(2)&(scale-1)]
++		d := table[slots.GetElem(3)&(scale-1)]
++		model := archsimd.Uint32x4{}.SetElem(0, a).SetElem(1, b).SetElem(2, c).SetElem(3, d)
+ 		dst := out[i : i+4]
+-		dst[0], dst[1], dst[2], dst[3] = byte(entries[0]), byte(entries[1]), byte(entries[2]), byte(entries[3])
++		dst[0], dst[1], dst[2], dst[3] = byte(a), byte(b), byte(c), byte(d)
+ 		state = model.ShiftAllRight(20).Mul(state.ShiftAllRight(scaleBits)).
+ 			Add(model.ShiftAllRight(8).And(stateMask))
+ 		needsRefill := state.AsInt32x4().Less(lower)

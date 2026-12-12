@@ -1,0 +1,87 @@
+--- interleaved.go
++++ interleaved.go
+@@ -2,6 +2,8 @@
+ 
+ import (
+ 	"encoding/binary"
++	"math/bits"
++	"simd/archsimd"
+ 	"slices"
+ )
+ 
+@@ -148,6 +150,10 @@
+ // The four states consume at most eight bytes per group. Check that bound once
+ // for the bulk loop, then validate individual refills at the end of the lane.
+ func decodeWordANS(out, in []byte, table *[scale]uint32, states [4]uint32) bool {
++	if archsimd.X86.AVX2() {
++		count, remaining, next := wordANSVector(out, in, table, states)
++		return wordANSTail(out[count:], remaining, table, next)
++	}
+ 	a, b, c, d := states[0], states[1], states[2], states[3]
+ 	i := 0
+ 	for ; i+4 <= len(out) && len(in) >= 8; i += 4 {
+@@ -168,11 +174,14 @@
+ 		d = d<<(pullD*16) | uint32(uint16(refill>>(pullABC*16)))&(0-pullD)
+ 		in = in[(pullABC+pullD)*2:]
+ 	}
+-	states = [4]uint32{a, b, c, d}
+-	for j := range out[i:] {
++	return wordANSTail(out[i:], in, table, [4]uint32{a, b, c, d})
++}
++
++func wordANSTail(out, in []byte, table *[scale]uint32, states [4]uint32) bool {
++	for j := range out {
+ 		state := states[j&3]
+ 		entry := table[state&(scale-1)]
+-		out[i+j] = byte(entry)
++		out[j] = byte(entry)
+ 		state = ansAdvance(state, entry)
+ 		if state < wordANSLower {
+ 			if len(in) < 2 {
+@@ -185,3 +194,46 @@
+ 	}
+ 	return len(in) == 0 && states == [4]uint32{wordANSLower, wordANSLower, wordANSLower, wordANSLower}
+ }
++
++var wordShuffle = func() (masks [16][16]int8) {
++	for flags := range masks {
++		at := int8(0)
++		for i := range masks[flags] {
++			masks[flags][i] = -1
++		}
++		for lane := range 4 {
++			if flags&(1<<lane) != 0 {
++				masks[flags][lane*4], masks[flags][lane*4+1] = at, at+1
++				at += 2
++			}
++		}
++	}
++	return masks
++}()
++
++func wordANSVector(out, in []byte, table *[scale]uint32, initial [4]uint32) (int, []byte, [4]uint32) {
++	state := archsimd.LoadUint32x4Array(&initial)
++	stateMask := archsimd.BroadcastUint32x4(scale - 1)
++	lower := archsimd.BroadcastInt32x4(wordANSLower)
++	i := 0
++	for ; i+4 <= len(out) && len(in) >= 8; i += 4 {
++		slots := state.And(stateMask)
++		entries := [4]uint32{
++			table[slots.GetElem(0)&(scale-1)], table[slots.GetElem(1)&(scale-1)],
++			table[slots.GetElem(2)&(scale-1)], table[slots.GetElem(3)&(scale-1)],
++		}
++		model := archsimd.LoadUint32x4Array(&entries)
++		dst := out[i : i+4]
++		dst[0], dst[1], dst[2], dst[3] = byte(entries[0]), byte(entries[1]), byte(entries[2]), byte(entries[3])
++		state = model.ShiftAllRight(20).Mul(state.ShiftAllRight(scaleBits)).
++			Add(model.ShiftAllRight(8).And(stateMask))
++		needsRefill := state.AsInt32x4().Less(lower)
++		flags := needsRefill.ToBits()
++		bytes := archsimd.Uint64x2{}.SetElem(0, binary.LittleEndian.Uint64(in)).AsUint8x16()
++		shuffle := archsimd.LoadInt8x16Array(&wordShuffle[flags&15])
++		words := bytes.PermuteOrZero(shuffle).AsUint32x4()
++		state = state.ShiftAllLeft(16).Or(words).IfElse(needsRefill, state)
++		in = in[bits.OnesCount8(flags)*2:]
++	}
++	return i, in, [4]uint32{state.GetElem(0), state.GetElem(1), state.GetElem(2), state.GetElem(3)}
++}

@@ -1,0 +1,40 @@
+{
+  "mode": "balanced",
+  "workers": 1,
+  "repeat_enabled": true,
+  "trials_per_size": 1,
+  "data": [
+    {
+      "frames": 256,
+      "input_bytes": 134217728,
+      "stored_bytes": 527668,
+      "sha256": "c564bbd42d262d30661a28676eb4ccd688e80f40fd3b3ca5ba2eab5573974120",
+      "encode": {
+        "wall_s": 0.130780709,
+        "cpu_s": 0.127614,
+        "peak_rss_kib": 5088
+      },
+      "decode": {
+        "wall_s": 0.82445244,
+        "cpu_s": 0.759426,
+        "peak_rss_kib": 3100
+      }
+    },
+    {
+      "frames": 2048,
+      "input_bytes": 1073741824,
+      "stored_bytes": 550964,
+      "sha256": "62580cd02d66351c4e14e85fed97354f4e021bbb5638fa073d075d73d63491a3",
+      "encode": {
+        "wall_s": 0.850773835,
+        "cpu_s": 0.842673,
+        "peak_rss_kib": 5124
+      },
+      "decode": {
+        "wall_s": 6.357946565,
+        "cpu_s": 5.869773,
+        "peak_rss_kib": 3100
+      }
+    }
+  ]
+}
